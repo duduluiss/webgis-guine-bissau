@@ -1,0 +1,4 @@
+public/downloads/raster
+dist
+node_modules
+.git

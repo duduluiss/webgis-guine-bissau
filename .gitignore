@@ -1,0 +1,25 @@
+# Dependencies & build outputs
+node_modules/
+webgis-app/node_modules/
+webgis-app/dist/
+webgis-app/dist-ssr/
+
+# Local GeoTIFF downloads backup (>1.8 GB, exceeds Git/Pages limits)
+_raster_downloads_tif/
+webgis-app/public/downloads/raster/
+*.tif
+*.TIF
+
+# Raw local scratch/download workspaces
+Raster_Guine/
+novos dados/
+
+# Python / OS / Editor artifacts
+__pycache__/
+*.py[cod]
+*.log
+*.local
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

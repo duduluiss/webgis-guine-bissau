@@ -1,0 +1,3264 @@
+{
+  "generated_at": "2026-12-06",
+  "source": "EOxCloudless 2025 (Sentinel-2 10m)",
+  "total": 49,
+  "models": [
+    {
+      "id": "pais_guine_bissau",
+      "type": "pais",
+      "code": "GW",
+      "name": "Guiné-Bissau",
+      "subtitle": "Território Continental, Insular e Marítimo",
+      "regiao": "Nacional",
+      "match_keys": [],
+      "glb": "/dados/modelo3d/pais/guine_bissau.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/pais/guine_bissau_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/pais/guine_bissau_uso_solo.webp",
+        "risco": "/dados/modelo3d/pais/guine_bissau_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 219.7,
+        "mean": 28.9
+      },
+      "bounds": [
+        [
+          10.6209,
+          -16.94644
+        ],
+        [
+          12.71676,
+          -13.58594
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bissau",
+          "role": "capital_nacional",
+          "regiao": "Setor Autónomo de Bissau",
+          "elev": 8.6,
+          "pos": [
+            -0.0943,
+            0.03032,
+            -0.05807
+          ]
+        },
+        {
+          "name": "Bafatá",
+          "role": "capital_regional",
+          "regiao": "Bafatá",
+          "elev": 25.4,
+          "pos": [
+            0.18173,
+            0.02596,
+            -0.15191
+          ]
+        },
+        {
+          "name": "Quinhámel",
+          "role": "capital_regional",
+          "regiao": "Biombo",
+          "elev": 13.0,
+          "pos": [
+            -0.17411,
+            0.02468,
+            -0.068
+          ]
+        },
+        {
+          "name": "Bolama",
+          "role": "capital_regional",
+          "regiao": "Bolama",
+          "elev": 7.8,
+          "pos": [
+            -0.06223,
+            0.02414,
+            0.02753
+          ]
+        },
+        {
+          "name": "Cacheu",
+          "role": "capital_regional",
+          "regiao": "Cacheu",
+          "elev": 6.1,
+          "pos": [
+            -0.26743,
+            0.02396,
+            -0.18266
+          ]
+        },
+        {
+          "name": "Gabú",
+          "role": "capital_regional",
+          "regiao": "Gabú",
+          "elev": 60.7,
+          "pos": [
+            0.3095,
+            0.02963,
+            -0.18501
+          ]
+        },
+        {
+          "name": "Farim",
+          "role": "capital_regional",
+          "regiao": "Oio",
+          "elev": 12.2,
+          "pos": [
+            0.01386,
+            0.0246,
+            -0.24547
+          ]
+        },
+        {
+          "name": "Buba",
+          "role": "capital_regional",
+          "regiao": "Quinara",
+          "elev": 22.0,
+          "pos": [
+            0.08076,
+            0.02561,
+            0.02318
+          ]
+        },
+        {
+          "name": "Catió",
+          "role": "capital_regional",
+          "regiao": "Tombali",
+          "elev": 6.0,
+          "pos": [
+            0.00342,
+            0.02396,
+            0.11623
+          ]
+        },
+        {
+          "name": "Bambadinca",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 18.6,
+          "pos": [
+            0.12069,
+            0.01948,
+            -0.10701
+          ]
+        },
+        {
+          "name": "Contuboel",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 21.1,
+          "pos": [
+            0.21002,
+            0.01974,
+            -0.21322
+          ]
+        },
+        {
+          "name": "Galomaro",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 43.4,
+          "pos": [
+            0.1872,
+            0.02206,
+            -0.08571
+          ]
+        },
+        {
+          "name": "Gã-Mamudo",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 38.7,
+          "pos": [
+            0.1606,
+            0.02157,
+            -0.18178
+          ]
+        },
+        {
+          "name": "Xitole",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 23.8,
+          "pos": [
+            0.13441,
+            0.02002,
+            -0.01994
+          ]
+        },
+        {
+          "name": "Safim",
+          "role": "sede_setor",
+          "regiao": "Biombo",
+          "elev": 9.2,
+          "pos": [
+            -0.10392,
+            0.01851,
+            -0.07937
+          ]
+        },
+        {
+          "name": "Prabis",
+          "role": "sede_setor",
+          "regiao": "Biombo",
+          "elev": 8.5,
+          "pos": [
+            -0.14105,
+            0.01844,
+            -0.03973
+          ]
+        },
+        {
+          "name": "Bubaque",
+          "role": "sede_setor",
+          "regiao": "Bolama",
+          "elev": 10.3,
+          "pos": [
+            -0.16813,
+            0.01862,
+            0.11126
+          ]
+        },
+        {
+          "name": "Caravela",
+          "role": "sede_setor",
+          "regiao": "Bolama",
+          "elev": 13.6,
+          "pos": [
+            -0.30847,
+            0.01897,
+            0.05296
+          ]
+        },
+        {
+          "name": "Uno",
+          "role": "sede_setor",
+          "regiao": "Bolama",
+          "elev": 9.7,
+          "pos": [
+            -0.26699,
+            0.01856,
+            0.12758
+          ]
+        },
+        {
+          "name": "Canchungo",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 13.6,
+          "pos": [
+            -0.22786,
+            0.01897,
+            -0.11996
+          ]
+        },
+        {
+          "name": "Caió",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 8.1,
+          "pos": [
+            -0.27791,
+            0.01839,
+            -0.07901
+          ]
+        },
+        {
+          "name": "Bula",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 19.7,
+          "pos": [
+            -0.13236,
+            0.0196,
+            -0.13269
+          ]
+        },
+        {
+          "name": "Binar",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 19.7,
+          "pos": [
+            -0.10624,
+            0.0196,
+            -0.1285
+          ]
+        },
+        {
+          "name": "Bigene",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 21.0,
+          "pos": [
+            -0.08011,
+            0.01973,
+            -0.23247
+          ]
+        },
+        {
+          "name": "São Domingos",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 16.5,
+          "pos": [
+            -0.27687,
+            0.01926,
+            -0.22143
+          ]
+        },
+        {
+          "name": "Ingoré",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 17.3,
+          "pos": [
+            -0.15846,
+            0.01935,
+            -0.22294
+          ]
+        },
+        {
+          "name": "Pirada",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 53.2,
+          "pos": [
+            0.33075,
+            0.02307,
+            -0.30012
+          ]
+        },
+        {
+          "name": "Pitche",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 71.6,
+          "pos": [
+            0.39018,
+            0.02498,
+            -0.19832
+          ]
+        },
+        {
+          "name": "Boé",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 82.9,
+          "pos": [
+            0.31403,
+            0.02615,
+            -0.02371
+          ]
+        },
+        {
+          "name": "Sonaco",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 32.2,
+          "pos": [
+            0.23282,
+            0.02089,
+            -0.21916
+          ]
+        },
+        {
+          "name": "Mansôa",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 10.2,
+          "pos": [
+            -0.01491,
+            0.01861,
+            -0.12002
+          ]
+        },
+        {
+          "name": "Mansabá",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 37.0,
+          "pos": [
+            0.02824,
+            0.0214,
+            -0.18893
+          ]
+        },
+        {
+          "name": "Bissorã",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 16.6,
+          "pos": [
+            -0.05491,
+            0.01927,
+            -0.16736
+          ]
+        },
+        {
+          "name": "Nhacra",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 19.5,
+          "pos": [
+            -0.08085,
+            0.01958,
+            -0.08752
+          ]
+        },
+        {
+          "name": "Empada",
+          "role": "sede_setor",
+          "regiao": "Quinara",
+          "elev": 20.2,
+          "pos": [
+            0.01151,
+            0.01965,
+            0.03851
+          ]
+        },
+        {
+          "name": "Fulacunda",
+          "role": "sede_setor",
+          "regiao": "Quinara",
+          "elev": 22.9,
+          "pos": [
+            0.028,
+            0.01993,
+            -0.032
+          ]
+        },
+        {
+          "name": "Tite",
+          "role": "sede_setor",
+          "regiao": "Quinara",
+          "elev": 8.7,
+          "pos": [
+            -0.03967,
+            0.01845,
+            -0.03363
+          ]
+        },
+        {
+          "name": "Bedanda",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 5.1,
+          "pos": [
+            0.04666,
+            0.01808,
+            0.0962
+          ]
+        },
+        {
+          "name": "Cacine",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 5.1,
+          "pos": [
+            0.07323,
+            0.01808,
+            0.16285
+          ]
+        },
+        {
+          "name": "Quebo",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 47.2,
+          "pos": [
+            0.14831,
+            0.02245,
+            0.0392
+          ]
+        },
+        {
+          "name": "Como",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 7.9,
+          "pos": [
+            -0.02003,
+            0.01837,
+            0.14254
+          ]
+        }
+      ],
+      "stats": {
+        "pessoas": 2241216,
+        "regioes": 9,
+        "setores": 39
+      }
+    },
+    {
+      "id": "regiao_01",
+      "type": "regiao",
+      "code": "01",
+      "name": "Região de Tombali",
+      "subtitle": "Região Administrativa · Cód. 01",
+      "regiao": "Tombali",
+      "match_keys": [
+        "tombali",
+        "01",
+        "regiao de tombali"
+      ],
+      "glb": "/dados/modelo3d/regioes/regiao_01.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/regioes/regiao_01_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/regioes/regiao_01_uso_solo.webp",
+        "risco": "/dados/modelo3d/regioes/regiao_01_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 74.2,
+        "mean": 18.5
+      },
+      "bounds": [
+        [
+          10.87962,
+          -15.4618
+        ],
+        [
+          11.71333,
+          -14.39577
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Catió",
+          "role": "capital_regional",
+          "regiao": "Tombali",
+          "elev": 8.5,
+          "pos": [
+            -0.30573,
+            0.03017,
+            0.01223
+          ]
+        },
+        {
+          "name": "Bedanda",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 3.9,
+          "pos": [
+            -0.16943,
+            0.0224,
+            -0.05084
+          ]
+        },
+        {
+          "name": "Cacine",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 5.0,
+          "pos": [
+            -0.08566,
+            0.02253,
+            0.15899
+          ]
+        },
+        {
+          "name": "Quebo",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 48.3,
+          "pos": [
+            0.15101,
+            0.02763,
+            -0.23028
+          ]
+        },
+        {
+          "name": "Como",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 11.7,
+          "pos": [
+            -0.37965,
+            0.02331,
+            0.09506
+          ]
+        }
+      ],
+      "stats": {
+        "pessoas": 128520,
+        "agregados": 16593,
+        "edificios": 23901,
+        "pct_pop_nacional": 5.73
+      }
+    },
+    {
+      "id": "regiao_02",
+      "type": "regiao",
+      "code": "02",
+      "name": "Região de Quinara",
+      "subtitle": "Região Administrativa · Cód. 02",
+      "regiao": "Quinara",
+      "match_keys": [
+        "quinara",
+        "regiao de quinara",
+        "02"
+      ],
+      "glb": "/dados/modelo3d/regioes/regiao_02.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/regioes/regiao_02_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/regioes/regiao_02_uso_solo.webp",
+        "risco": "/dados/modelo3d/regioes/regiao_02_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 45.5,
+        "mean": 11.7
+      },
+      "bounds": [
+        [
+          11.29706,
+          -15.6259
+        ],
+        [
+          11.96711,
+          -14.81176
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Buba",
+          "role": "capital_regional",
+          "regiao": "Quinara",
+          "elev": 15.2,
+          "pos": [
+            0.27517,
+            0.03096,
+            0.04992
+          ]
+        },
+        {
+          "name": "Empada",
+          "role": "sede_setor",
+          "regiao": "Quinara",
+          "elev": 23.9,
+          "pos": [
+            -0.01066,
+            0.02476,
+            0.11318
+          ]
+        },
+        {
+          "name": "Fulacunda",
+          "role": "sede_setor",
+          "regiao": "Quinara",
+          "elev": 30.6,
+          "pos": [
+            0.05739,
+            0.02555,
+            -0.17784
+          ]
+        },
+        {
+          "name": "Tite",
+          "role": "sede_setor",
+          "regiao": "Quinara",
+          "elev": 12.1,
+          "pos": [
+            -0.22192,
+            0.02336,
+            -0.18456
+          ]
+        }
+      ],
+      "stats": {
+        "pessoas": 94562,
+        "agregados": 12096,
+        "edificios": 15525,
+        "pct_pop_nacional": 4.22
+      }
+    },
+    {
+      "id": "regiao_03",
+      "type": "regiao",
+      "code": "03",
+      "name": "Região de Oio",
+      "subtitle": "Região Administrativa · Cód. 03",
+      "regiao": "Oio",
+      "match_keys": [
+        "03",
+        "oio",
+        "regiao de oio"
+      ],
+      "glb": "/dados/modelo3d/regioes/regiao_03.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/regioes/regiao_03_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/regioes/regiao_03_uso_solo.webp",
+        "risco": "/dados/modelo3d/regioes/regiao_03_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 60.9,
+        "mean": 22.5
+      },
+      "bounds": [
+        [
+          11.87819,
+          -15.77078
+        ],
+        [
+          12.69795,
+          -14.83255
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Farim",
+          "role": "capital_regional",
+          "regiao": "Oio",
+          "elev": 8.1,
+          "pos": [
+            0.08747,
+            0.03013,
+            -0.2105
+          ]
+        },
+        {
+          "name": "Binar",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 23.5,
+          "pos": [
+            -0.3427,
+            0.02471,
+            0.20945
+          ]
+        },
+        {
+          "name": "Mansôa",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 7.9,
+          "pos": [
+            -0.0156,
+            0.02288,
+            0.23989
+          ]
+        },
+        {
+          "name": "Mansabá",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 40.1,
+          "pos": [
+            0.13895,
+            0.02666,
+            -0.00751
+          ]
+        },
+        {
+          "name": "Bissorã",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 12.9,
+          "pos": [
+            -0.15885,
+            0.02346,
+            0.06994
+          ]
+        },
+        {
+          "name": "Nhacra",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 23.4,
+          "pos": [
+            -0.25179,
+            0.0247,
+            0.35655
+          ]
+        }
+      ],
+      "stats": {
+        "pessoas": 341767,
+        "agregados": 33681,
+        "edificios": 43729,
+        "pct_pop_nacional": 15.25
+      }
+    },
+    {
+      "id": "regiao_04",
+      "type": "regiao",
+      "code": "04",
+      "name": "Região de Biombo",
+      "subtitle": "Região Administrativa · Cód. 04",
+      "regiao": "Biombo",
+      "match_keys": [
+        "04",
+        "regiao de biombo",
+        "biombo"
+      ],
+      "glb": "/dados/modelo3d/regioes/regiao_04.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/regioes/regiao_04_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/regioes/regiao_04_uso_solo.webp",
+        "risco": "/dados/modelo3d/regioes/regiao_04_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 35.7,
+        "mean": 7.1
+      },
+      "bounds": [
+        [
+          11.72998,
+          -15.97341
+        ],
+        [
+          12.03338,
+          -15.59204
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Quinhámel",
+          "role": "capital_regional",
+          "regiao": "Biombo",
+          "elev": 19.8,
+          "pos": [
+            -0.17981,
+            0.03393,
+            -0.03331
+          ]
+        },
+        {
+          "name": "Safim",
+          "role": "sede_setor",
+          "regiao": "Biombo",
+          "elev": 13.2,
+          "pos": [
+            0.43876,
+            0.02513,
+            -0.13362
+          ]
+        },
+        {
+          "name": "Prabis",
+          "role": "sede_setor",
+          "regiao": "Biombo",
+          "elev": 17.7,
+          "pos": [
+            0.11151,
+            0.02621,
+            0.21601
+          ]
+        }
+      ],
+      "stats": {
+        "pessoas": 185764,
+        "agregados": 30135,
+        "edificios": 33907,
+        "pct_pop_nacional": 8.29
+      }
+    },
+    {
+      "id": "regiao_05",
+      "type": "regiao",
+      "code": "05",
+      "name": "Região de Bolama / Bijagós",
+      "subtitle": "Região Administrativa · Cód. 05",
+      "regiao": "Bolama / Bijagós",
+      "match_keys": [
+        "bolama / bijagos",
+        "regiao de bolama / bijagos",
+        "05"
+      ],
+      "glb": "/dados/modelo3d/regioes/regiao_05.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/regioes/regiao_05_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/regioes/regiao_05_uso_solo.webp",
+        "risco": "/dados/modelo3d/regioes/regiao_05_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 26.9,
+        "mean": 5.1
+      },
+      "bounds": [
+        [
+          10.8479,
+          -16.50622
+        ],
+        [
+          11.71044,
+          -15.29332
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bolama",
+          "role": "capital_regional",
+          "regiao": "Bolama",
+          "elev": 8.4,
+          "pos": [
+            0.34996,
+            0.03015,
+            -0.24914
+          ]
+        },
+        {
+          "name": "Bubaque",
+          "role": "sede_setor",
+          "regiao": "Bolama",
+          "elev": 12.2,
+          "pos": [
+            0.05653,
+            0.02338,
+            -0.01748
+          ]
+        },
+        {
+          "name": "Caravela",
+          "role": "sede_setor",
+          "regiao": "Bolama",
+          "elev": 17.1,
+          "pos": [
+            -0.33229,
+            0.02396,
+            -0.17876
+          ]
+        },
+        {
+          "name": "Uno",
+          "role": "sede_setor",
+          "regiao": "Bolama",
+          "elev": 11.4,
+          "pos": [
+            -0.21736,
+            0.02328,
+            0.02769
+          ]
+        }
+      ],
+      "stats": {
+        "pessoas": 40070,
+        "agregados": 7445,
+        "edificios": 9990,
+        "pct_pop_nacional": 1.79
+      }
+    },
+    {
+      "id": "regiao_06",
+      "type": "regiao",
+      "code": "06",
+      "name": "Região de Bafatá",
+      "subtitle": "Região Administrativa · Cód. 06",
+      "regiao": "Bafatá",
+      "match_keys": [
+        "regiao de bafata",
+        "06",
+        "bafata"
+      ],
+      "glb": "/dados/modelo3d/regioes/regiao_06.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/regioes/regiao_06_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/regioes/regiao_06_uso_solo.webp",
+        "risco": "/dados/modelo3d/regioes/regiao_06_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 84.1,
+        "mean": 36.0
+      },
+      "bounds": [
+        [
+          11.57365,
+          -15.08387
+        ],
+        [
+          12.6961,
+          -14.30763
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bafatá",
+          "role": "capital_regional",
+          "regiao": "Bafatá",
+          "elev": 30.2,
+          "pos": [
+            0.03531,
+            0.03272,
+            -0.03334
+          ]
+        },
+        {
+          "name": "Bambadinca",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 19.2,
+          "pos": [
+            -0.1446,
+            0.0242,
+            0.09922
+          ]
+        },
+        {
+          "name": "Contuboel",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 19.9,
+          "pos": [
+            0.11872,
+            0.02428,
+            -0.21437
+          ]
+        },
+        {
+          "name": "Galomaro",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 40.7,
+          "pos": [
+            0.05145,
+            0.02673,
+            0.16212
+          ]
+        },
+        {
+          "name": "Gã-Mamudo",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 36.4,
+          "pos": [
+            -0.02697,
+            0.02622,
+            -0.12154
+          ]
+        },
+        {
+          "name": "Xitole",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 23.2,
+          "pos": [
+            -0.10416,
+            0.02467,
+            0.35634
+          ]
+        }
+      ],
+      "stats": {
+        "pessoas": 310337,
+        "agregados": 32565,
+        "edificios": 49989,
+        "pct_pop_nacional": 13.85
+      }
+    },
+    {
+      "id": "regiao_07",
+      "type": "regiao",
+      "code": "07",
+      "name": "Região de Gabu",
+      "subtitle": "Região Administrativa · Cód. 07",
+      "regiao": "Gabu",
+      "match_keys": [
+        "regiao de gabu",
+        "07",
+        "gabu"
+      ],
+      "glb": "/dados/modelo3d/regioes/regiao_07.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/regioes/regiao_07_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/regioes/regiao_07_uso_solo.webp",
+        "risco": "/dados/modelo3d/regioes/regiao_07_risco.webp"
+      },
+      "elevation": {
+        "min": 12.6,
+        "max": 235.8,
+        "mean": 69.9
+      },
+      "bounds": [
+        [
+          11.53994,
+          -14.56684
+        ],
+        [
+          12.69412,
+          -13.6211
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Gabú",
+          "role": "capital_regional",
+          "regiao": "Gabú",
+          "elev": 60.0,
+          "pos": [
+            -0.11272,
+            0.03623,
+            -0.14293
+          ]
+        },
+        {
+          "name": "Pirada",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 53.5,
+          "pos": [
+            -0.05181,
+            0.02823,
+            -0.47347
+          ]
+        },
+        {
+          "name": "Pitche",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 72.1,
+          "pos": [
+            0.11856,
+            0.03042,
+            -0.18114
+          ]
+        },
+        {
+          "name": "Boé",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 79.8,
+          "pos": [
+            -0.09975,
+            0.03133,
+            0.32025
+          ]
+        },
+        {
+          "name": "Sonaco",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 28.8,
+          "pos": [
+            -0.33256,
+            0.02533,
+            -0.24101
+          ]
+        }
+      ],
+      "stats": {
+        "pessoas": 303719,
+        "agregados": 35141,
+        "edificios": 60534,
+        "pct_pop_nacional": 13.55
+      }
+    },
+    {
+      "id": "regiao_08",
+      "type": "regiao",
+      "code": "08",
+      "name": "Região de Cacheu",
+      "subtitle": "Região Administrativa · Cód. 08",
+      "regiao": "Cacheu",
+      "match_keys": [
+        "08",
+        "cacheu",
+        "regiao de cacheu"
+      ],
+      "glb": "/dados/modelo3d/regioes/regiao_08.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/regioes/regiao_08_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/regioes/regiao_08_uso_solo.webp",
+        "risco": "/dados/modelo3d/regioes/regiao_08_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 43.8,
+        "mean": 7.8
+      },
+      "bounds": [
+        [
+          11.74568,
+          -16.73582
+        ],
+        [
+          12.52671,
+          -15.46141
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Cacheu",
+          "role": "capital_regional",
+          "regiao": "Cacheu",
+          "elev": 6.5,
+          "pos": [
+            -0.05201,
+            0.02993,
+            -0.10999
+          ]
+        },
+        {
+          "name": "Canchungo",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 14.6,
+          "pos": [
+            0.05235,
+            0.02366,
+            0.05563
+          ]
+        },
+        {
+          "name": "Caió",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 9.9,
+          "pos": [
+            -0.07963,
+            0.02311,
+            0.16378
+          ]
+        },
+        {
+          "name": "Bula",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 21.1,
+          "pos": [
+            0.30415,
+            0.02443,
+            0.022
+          ]
+        },
+        {
+          "name": "Bigene",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 20.7,
+          "pos": [
+            0.44194,
+            0.02438,
+            -0.24157
+          ]
+        },
+        {
+          "name": "São Domingos",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 15.3,
+          "pos": [
+            -0.07689,
+            0.02374,
+            -0.2124
+          ]
+        },
+        {
+          "name": "Ingoré",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 12.6,
+          "pos": [
+            0.23534,
+            0.02342,
+            -0.21639
+          ]
+        }
+      ],
+      "stats": {
+        "pessoas": 260721,
+        "agregados": 38178,
+        "edificios": 44738,
+        "pct_pop_nacional": 11.63
+      }
+    },
+    {
+      "id": "regiao_10",
+      "type": "regiao",
+      "code": "10",
+      "name": "Setor Autônomo de Bissau (SAB)",
+      "subtitle": "Região Administrativa · Cód. 10",
+      "regiao": "Setor Autônomo de Bissau",
+      "match_keys": [
+        "bissau",
+        "bissau (sab)",
+        "10"
+      ],
+      "glb": "/dados/modelo3d/regioes/regiao_10.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/regioes/regiao_10_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/regioes/regiao_10_uso_solo.webp",
+        "risco": "/dados/modelo3d/regioes/regiao_10_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 39.9,
+        "mean": 11.2
+      },
+      "bounds": [
+        [
+          11.79288,
+          -15.66345
+        ],
+        [
+          11.94726,
+          -15.5366
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bissau",
+          "role": "capital_nacional",
+          "regiao": "Setor Autónomo de Bissau",
+          "elev": 15.7,
+          "pos": [
+            0.10804,
+            0.04601,
+            0.05681
+          ]
+        }
+      ],
+      "stats": {
+        "pessoas": 575756,
+        "agregados": 99058,
+        "edificios": 65565,
+        "pct_pop_nacional": 25.69
+      }
+    },
+    {
+      "id": "setor_17068",
+      "type": "setor",
+      "code": "17068",
+      "name": "Setor de Bafatá",
+      "subtitle": "Região de Bafatá",
+      "regiao": "Bafatá",
+      "match_keys": [
+        "17068",
+        "bafata"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17068.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17068_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17068_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17068_risco.webp"
+      },
+      "elevation": {
+        "min": 6.0,
+        "max": 63.8,
+        "mean": 31.6
+      },
+      "bounds": [
+        [
+          12.10216,
+          -14.70286
+        ],
+        [
+          12.47243,
+          -14.4364
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bafatá",
+          "role": "capital_regional",
+          "regiao": "Bafatá",
+          "elev": 43.0,
+          "pos": [
+            -0.22821,
+            0.04291,
+            0.31058
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1385"
+      }
+    },
+    {
+      "id": "setor_17069",
+      "type": "setor",
+      "code": "17069",
+      "name": "Setor de Bambadinca",
+      "subtitle": "Região de Bafatá",
+      "regiao": "Bafatá",
+      "match_keys": [
+        "bambadinca",
+        "17069"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17069.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17069_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17069_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17069_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 46.8,
+        "mean": 23.5
+      },
+      "bounds": [
+        [
+          11.78948,
+          -15.0779
+        ],
+        [
+          12.21103,
+          -14.71166
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bambadinca",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 25.3,
+          "pos": [
+            0.07987,
+            0.02981,
+            -0.05514
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1385"
+      }
+    },
+    {
+      "id": "setor_17070",
+      "type": "setor",
+      "code": "17070",
+      "name": "Setor de Contuboel",
+      "subtitle": "Região de Bafatá",
+      "regiao": "Bafatá",
+      "match_keys": [
+        "17070",
+        "contuboel"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17070.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17070_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17070_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17070_risco.webp"
+      },
+      "elevation": {
+        "min": 10.9,
+        "max": 64.2,
+        "mean": 38.2
+      },
+      "bounds": [
+        [
+          12.30667,
+          -14.92181
+        ],
+        [
+          12.68527,
+          -14.31003
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Contuboel",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 20.1,
+          "pos": [
+            0.09075,
+            0.02741,
+            0.20028
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1385"
+      }
+    },
+    {
+      "id": "setor_17071",
+      "type": "setor",
+      "code": "17071",
+      "name": "Setor de Galomaro / Cossé",
+      "subtitle": "Região de Bafatá",
+      "regiao": "Bafatá",
+      "match_keys": [
+        "galomaro/cosse",
+        "17071",
+        "galomaro / cosse",
+        "galomaro"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17071.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17071_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17071_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17071_risco.webp"
+      },
+      "elevation": {
+        "min": 4.8,
+        "max": 75.8,
+        "mean": 37.9
+      },
+      "bounds": [
+        [
+          11.80756,
+          -14.84121
+        ],
+        [
+          12.16989,
+          -14.46442
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Galomaro",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 38.0,
+          "pos": [
+            0.04171,
+            0.03365,
+            0.09652
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1385"
+      }
+    },
+    {
+      "id": "setor_17072",
+      "type": "setor",
+      "code": "17072",
+      "name": "Setor de Gã-Mamudo / Ganadu",
+      "subtitle": "Região de Bafatá",
+      "regiao": "Bafatá",
+      "match_keys": [
+        "ga-mamudo / ganadu",
+        "17072",
+        "ga-mamudo",
+        "gamamudo/ganadu"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17072.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17072_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17072_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17072_risco.webp"
+      },
+      "elevation": {
+        "min": 4.8,
+        "max": 61.7,
+        "mean": 31.2
+      },
+      "bounds": [
+        [
+          12.09289,
+          -14.98132
+        ],
+        [
+          12.52129,
+          -14.646
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Gã-Mamudo",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 30.8,
+          "pos": [
+            0.20019,
+            0.03088,
+            0.08355
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1385"
+      }
+    },
+    {
+      "id": "setor_17073",
+      "type": "setor",
+      "code": "17073",
+      "name": "Setor de Xitole",
+      "subtitle": "Região de Bafatá",
+      "regiao": "Bafatá",
+      "match_keys": [
+        "xitole",
+        "17073"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17073.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17073_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17073_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17073_risco.webp"
+      },
+      "elevation": {
+        "min": 3.2,
+        "max": 101.1,
+        "mean": 41.2
+      },
+      "bounds": [
+        [
+          11.58503,
+          -15.00983
+        ],
+        [
+          11.93729,
+          -14.43524
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Xitole",
+          "role": "sede_setor",
+          "regiao": "Bafatá",
+          "elev": 23.7,
+          "pos": [
+            -0.16006,
+            0.02816,
+            0.04636
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1385"
+      }
+    },
+    {
+      "id": "setor_17074",
+      "type": "setor",
+      "code": "17074",
+      "name": "Setor de Prabis",
+      "subtitle": "Região de Biombo",
+      "regiao": "Biombo",
+      "match_keys": [
+        "17074",
+        "prabis"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17074.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17074_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17074_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17074_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 34.8,
+        "mean": 8.0
+      },
+      "bounds": [
+        [
+          11.74156,
+          -15.83294
+        ],
+        [
+          11.87605,
+          -15.64872
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Prabis",
+          "role": "sede_setor",
+          "regiao": "Biombo",
+          "elev": 19.0,
+          "pos": [
+            0.00342,
+            0.03383,
+            0.04575
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1386"
+      }
+    },
+    {
+      "id": "setor_17075",
+      "type": "setor",
+      "code": "17075",
+      "name": "Setor de Quinhamel",
+      "subtitle": "Região de Biombo",
+      "regiao": "Biombo",
+      "match_keys": [
+        "quinhamel",
+        "17075"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17075.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17075_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17075_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17075_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 29.8,
+        "mean": 6.0
+      },
+      "bounds": [
+        [
+          11.73016,
+          -15.97174
+        ],
+        [
+          12.02132,
+          -15.70735
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Quinhámel",
+          "role": "capital_regional",
+          "regiao": "Biombo",
+          "elev": 20.2,
+          "pos": [
+            -0.03978,
+            0.03869,
+            -0.0634
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1386"
+      }
+    },
+    {
+      "id": "setor_17076",
+      "type": "setor",
+      "code": "17076",
+      "name": "Setor de Safim",
+      "subtitle": "Região de Biombo",
+      "regiao": "Biombo",
+      "match_keys": [
+        "17076",
+        "safim"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17076.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17076_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17076_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17076_risco.webp"
+      },
+      "elevation": {
+        "min": 0.1,
+        "max": 39.0,
+        "mean": 9.5
+      },
+      "bounds": [
+        [
+          11.85524,
+          -15.73059
+        ],
+        [
+          12.03153,
+          -15.5958
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Safim",
+          "role": "sede_setor",
+          "regiao": "Biombo",
+          "elev": 18.2,
+          "pos": [
+            0.26711,
+            0.03373,
+            0.06516
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1386"
+      }
+    },
+    {
+      "id": "setor_17077",
+      "type": "setor",
+      "code": "17077",
+      "name": "Setor de Bolama",
+      "subtitle": "Região de Bolama / Bijagós",
+      "regiao": "Bolama / Bijagós",
+      "match_keys": [
+        "17077",
+        "bolama"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17077.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17077_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17077_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17077_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 27.0,
+        "mean": 5.6
+      },
+      "bounds": [
+        [
+          11.35888,
+          -15.81533
+        ],
+        [
+          11.70289,
+          -15.30353
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bolama",
+          "role": "capital_regional",
+          "regiao": "Bolama",
+          "elev": 10.0,
+          "pos": [
+            0.16438,
+            0.0342,
+            -0.09251
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1387"
+      }
+    },
+    {
+      "id": "setor_17078",
+      "type": "setor",
+      "code": "17078",
+      "name": "Setor de Bubaque",
+      "subtitle": "Região de Bolama / Bijagós",
+      "regiao": "Bolama / Bijagós",
+      "match_keys": [
+        "bubaque",
+        "17078"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17078.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17078_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17078_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17078_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 32.1,
+        "mean": 6.1
+      },
+      "bounds": [
+        [
+          10.85128,
+          -16.0687
+        ],
+        [
+          11.48119,
+          -15.54639
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bubaque",
+          "role": "sede_setor",
+          "regiao": "Bolama",
+          "elev": 14.3,
+          "pos": [
+            -0.0371,
+            0.02644,
+            -0.21252
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1387"
+      }
+    },
+    {
+      "id": "setor_17079",
+      "type": "setor",
+      "code": "17079",
+      "name": "Setor de Caravela",
+      "subtitle": "Região de Bolama / Bijagós",
+      "regiao": "Bolama / Bijagós",
+      "match_keys": [
+        "caravela",
+        "17079"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17079.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17079_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17079_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17079_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 29.9,
+        "mean": 4.1
+      },
+      "bounds": [
+        [
+          11.17801,
+          -16.49901
+        ],
+        [
+          11.63535,
+          -15.78125
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Caravela",
+          "role": "sede_setor",
+          "regiao": "Bolama",
+          "elev": 19.6,
+          "pos": [
+            -0.22664,
+            0.02688,
+            -0.12226
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1387"
+      }
+    },
+    {
+      "id": "setor_17080",
+      "type": "setor",
+      "code": "17080",
+      "name": "Setor de Uno",
+      "subtitle": "Região de Bolama / Bijagós",
+      "regiao": "Bolama / Bijagós",
+      "match_keys": [
+        "17080",
+        "uno"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17080.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17080_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17080_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17080_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 24.4,
+        "mean": 4.5
+      },
+      "bounds": [
+        [
+          10.97643,
+          -16.39075
+        ],
+        [
+          11.41148,
+          -15.94496
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Uno",
+          "role": "sede_setor",
+          "regiao": "Bolama",
+          "elev": 8.6,
+          "pos": [
+            0.00999,
+            0.02614,
+            -0.11818
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1387"
+      }
+    },
+    {
+      "id": "setor_17081",
+      "type": "setor",
+      "code": "17081",
+      "name": "Setor de Bigene",
+      "subtitle": "Região de Cacheu",
+      "regiao": "Cacheu",
+      "match_keys": [
+        "bigene",
+        "17081"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17081.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17081_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17081_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17081_risco.webp"
+      },
+      "elevation": {
+        "min": 0.8,
+        "max": 45.7,
+        "mean": 15.3
+      },
+      "bounds": [
+        [
+          12.21391,
+          -16.09383
+        ],
+        [
+          12.51979,
+          -15.47088
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bigene",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 18.6,
+          "pos": [
+            0.39643,
+            0.02712,
+            -0.11823
+          ]
+        },
+        {
+          "name": "Ingoré",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 10.5,
+          "pos": [
+            -0.02624,
+            0.02593,
+            -0.06666
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1388"
+      }
+    },
+    {
+      "id": "setor_17082",
+      "type": "setor",
+      "code": "17082",
+      "name": "Setor de Bula",
+      "subtitle": "Região de Cacheu",
+      "regiao": "Cacheu",
+      "match_keys": [
+        "bula",
+        "17082"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17082.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17082_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17082_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17082_risco.webp"
+      },
+      "elevation": {
+        "min": 0.3,
+        "max": 32.0,
+        "mean": 10.0
+      },
+      "bounds": [
+        [
+          11.96885,
+          -15.95247
+        ],
+        [
+          12.31974,
+          -15.61637
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bula",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 24.0,
+          "pos": [
+            0.20599,
+            0.03056,
+            0.10174
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1388"
+      }
+    },
+    {
+      "id": "setor_17083",
+      "type": "setor",
+      "code": "17083",
+      "name": "Setor de Cacheu / Calequisse",
+      "subtitle": "Região de Cacheu",
+      "regiao": "Cacheu",
+      "match_keys": [
+        "cacheu/calequisse",
+        "cacheu",
+        "17083",
+        "cacheu / calequisse"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17083.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17083_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17083_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17083_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 30.6,
+        "mean": 7.2
+      },
+      "bounds": [
+        [
+          11.99097,
+          -16.40449
+        ],
+        [
+          12.35567,
+          -15.91242
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Cacheu",
+          "role": "capital_regional",
+          "regiao": "Cacheu",
+          "elev": 8.0,
+          "pos": [
+            -0.0131,
+            0.0339,
+            -0.20826
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1388"
+      }
+    },
+    {
+      "id": "setor_17084",
+      "type": "setor",
+      "code": "17084",
+      "name": "Setor de Caió",
+      "subtitle": "Região de Cacheu",
+      "regiao": "Cacheu",
+      "match_keys": [
+        "caio",
+        "17084"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17084.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17084_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17084_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17084_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 25.4,
+        "mean": 4.3
+      },
+      "bounds": [
+        [
+          11.7529,
+          -16.36672
+        ],
+        [
+          12.03855,
+          -15.97164
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Caió",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 16.2,
+          "pos": [
+            -0.07826,
+            0.02814,
+            -0.08984
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1388"
+      }
+    },
+    {
+      "id": "setor_17085",
+      "type": "setor",
+      "code": "17085",
+      "name": "Setor de Canchungo",
+      "subtitle": "Região de Cacheu",
+      "regiao": "Cacheu",
+      "match_keys": [
+        "canchungo",
+        "17085"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17085.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17085_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17085_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17085_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 30.1,
+        "mean": 10.0
+      },
+      "bounds": [
+        [
+          11.89006,
+          -16.20172
+        ],
+        [
+          12.23116,
+          -15.82653
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Canchungo",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 14.9,
+          "pos": [
+            -0.04737,
+            0.02802,
+            -0.01567
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1388"
+      }
+    },
+    {
+      "id": "setor_17086",
+      "type": "setor",
+      "code": "17086",
+      "name": "Setor de São Domingos",
+      "subtitle": "Região de Cacheu",
+      "regiao": "Cacheu",
+      "match_keys": [
+        "sao domingos",
+        "17086"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17086.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17086_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17086_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17086_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 30.5,
+        "mean": 7.9
+      },
+      "bounds": [
+        [
+          12.13827,
+          -16.72768
+        ],
+        [
+          12.47739,
+          -16.01184
+        ]
+      ],
+      "markers": [
+        {
+          "name": "São Domingos",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 13.6,
+          "pos": [
+            0.2419,
+            0.02612,
+            -0.1347
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1388"
+      }
+    },
+    {
+      "id": "setor_17087",
+      "type": "setor",
+      "code": "17087",
+      "name": "Setor de Madina do Boé",
+      "subtitle": "Região de Gabu",
+      "regiao": "Gabu",
+      "match_keys": [
+        "madina do boe",
+        "17087",
+        "boe"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17087.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17087_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17087_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17087_risco.webp"
+      },
+      "elevation": {
+        "min": 45.5,
+        "max": 241.6,
+        "mean": 91.6
+      },
+      "bounds": [
+        [
+          11.54785,
+          -14.44756
+        ],
+        [
+          12.15895,
+          -13.68525
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Boé",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 80.4,
+          "pos": [
+            -0.18955,
+            0.03405,
+            0.14108
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1389"
+      }
+    },
+    {
+      "id": "setor_17088",
+      "type": "setor",
+      "code": "17088",
+      "name": "Setor de Gabu",
+      "subtitle": "Região de Gabu",
+      "regiao": "Gabu",
+      "match_keys": [
+        "gabu",
+        "17088"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17088.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17088_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17088_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17088_risco.webp"
+      },
+      "elevation": {
+        "min": 27.2,
+        "max": 110.0,
+        "mean": 58.1
+      },
+      "bounds": [
+        [
+          11.59631,
+          -14.55437
+        ],
+        [
+          12.46619,
+          -13.96929
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Gabú",
+          "role": "capital_regional",
+          "regiao": "Gabú",
+          "elev": 60.1,
+          "pos": [
+            0.04046,
+            0.03948,
+            -0.28826
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1389"
+      }
+    },
+    {
+      "id": "setor_17089",
+      "type": "setor",
+      "code": "17089",
+      "name": "Setor de Pirada",
+      "subtitle": "Região de Gabu",
+      "regiao": "Gabu",
+      "match_keys": [
+        "pirada",
+        "17089"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17089.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17089_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17089_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17089_risco.webp"
+      },
+      "elevation": {
+        "min": 20.6,
+        "max": 74.9,
+        "mean": 50.2
+      },
+      "bounds": [
+        [
+          12.40463,
+          -14.35761
+        ],
+        [
+          12.6813,
+          -13.8369
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Pirada",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 53.6,
+          "pos": [
+            -0.11032,
+            0.03385,
+            -0.23548
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1389"
+      }
+    },
+    {
+      "id": "setor_17090",
+      "type": "setor",
+      "code": "17090",
+      "name": "Setor de Pitche",
+      "subtitle": "Região de Gabu",
+      "regiao": "Gabu",
+      "match_keys": [
+        "pitche",
+        "17090"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17090.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17090_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17090_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17090_risco.webp"
+      },
+      "elevation": {
+        "min": 39.2,
+        "max": 110.7,
+        "mean": 67.1
+      },
+      "bounds": [
+        [
+          12.11546,
+          -14.18247
+        ],
+        [
+          12.68561,
+          -13.62679
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Pitche",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 72.0,
+          "pos": [
+            -0.08689,
+            0.0358,
+            0.13055
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1389"
+      }
+    },
+    {
+      "id": "setor_17091",
+      "type": "setor",
+      "code": "17091",
+      "name": "Setor de Sonaco",
+      "subtitle": "Região de Gabu",
+      "regiao": "Gabu",
+      "match_keys": [
+        "sonaco",
+        "17091"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17091.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17091_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17091_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17091_risco.webp"
+      },
+      "elevation": {
+        "min": 9.6,
+        "max": 68.2,
+        "mean": 37.6
+      },
+      "bounds": [
+        [
+          12.12962,
+          -14.55782
+        ],
+        [
+          12.6504,
+          -14.23072
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Sonaco",
+          "role": "sede_setor",
+          "regiao": "Gabú",
+          "elev": 25.2,
+          "pos": [
+            -0.16909,
+            0.02876,
+            -0.00997
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1389"
+      }
+    },
+    {
+      "id": "setor_17092",
+      "type": "setor",
+      "code": "17092",
+      "name": "Setor de Bissorã",
+      "subtitle": "Região de Oio",
+      "regiao": "Oio",
+      "match_keys": [
+        "bissora",
+        "17092"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17092.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17092_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17092_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17092_risco.webp"
+      },
+      "elevation": {
+        "min": 1.7,
+        "max": 44.5,
+        "mean": 16.1
+      },
+      "bounds": [
+        [
+          12.13135,
+          -15.76422
+        ],
+        [
+          12.41729,
+          -15.27638
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bissorã",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 11.7,
+          "pos": [
+            0.14267,
+            0.02658,
+            0.10586
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1390"
+      }
+    },
+    {
+      "id": "setor_17093",
+      "type": "setor",
+      "code": "17093",
+      "name": "Setor de Farim",
+      "subtitle": "Região de Oio",
+      "regiao": "Oio",
+      "match_keys": [
+        "farim",
+        "17093"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17093.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17093_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17093_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17093_risco.webp"
+      },
+      "elevation": {
+        "min": 1.7,
+        "max": 61.9,
+        "mean": 29.9
+      },
+      "bounds": [
+        [
+          12.37245,
+          -15.49631
+        ],
+        [
+          12.69088,
+          -14.8366
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Farim",
+          "role": "capital_regional",
+          "regiao": "Oio",
+          "elev": 7.4,
+          "pos": [
+            -0.08056,
+            0.03344,
+            0.07596
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1390"
+      }
+    },
+    {
+      "id": "setor_17094",
+      "type": "setor",
+      "code": "17094",
+      "name": "Setor de Mansabá",
+      "subtitle": "Região de Oio",
+      "regiao": "Oio",
+      "match_keys": [
+        "mansaba",
+        "17094"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17094.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17094_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17094_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17094_risco.webp"
+      },
+      "elevation": {
+        "min": 1.7,
+        "max": 54.7,
+        "mean": 24.4
+      },
+      "bounds": [
+        [
+          12.17045,
+          -15.46753
+        ],
+        [
+          12.48756,
+          -14.92788
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Mansabá",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 41.0,
+          "pos": [
+            0.04893,
+            0.03136,
+            0.06405
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1390"
+      }
+    },
+    {
+      "id": "setor_17095",
+      "type": "setor",
+      "code": "17095",
+      "name": "Setor de Mansôa",
+      "subtitle": "Região de Oio",
+      "regiao": "Oio",
+      "match_keys": [
+        "17095",
+        "mansoa"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17095.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17095_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17095_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17095_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 47.0,
+        "mean": 15.7
+      },
+      "bounds": [
+        [
+          11.90375,
+          -15.46703
+        ],
+        [
+          12.2134,
+          -14.93276
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Mansôa",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 6.8,
+          "pos": [
+            -0.21788,
+            0.02556,
+            -0.01525
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1390"
+      }
+    },
+    {
+      "id": "setor_17096",
+      "type": "setor",
+      "code": "17096",
+      "name": "Setor de Nhacra",
+      "subtitle": "Região de Oio",
+      "regiao": "Oio",
+      "match_keys": [
+        "nhacra",
+        "17096"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17096.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17096_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17096_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17096_risco.webp"
+      },
+      "elevation": {
+        "min": 0.1,
+        "max": 41.7,
+        "mean": 13.8
+      },
+      "bounds": [
+        [
+          11.88522,
+          -15.68119
+        ],
+        [
+          12.22218,
+          -15.38936
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Binar",
+          "role": "sede_setor",
+          "regiao": "Cacheu",
+          "elev": 26.8,
+          "pos": [
+            -0.25699,
+            0.03158,
+            -0.12169
+          ]
+        },
+        {
+          "name": "Nhacra",
+          "role": "sede_setor",
+          "regiao": "Oio",
+          "elev": 29.0,
+          "pos": [
+            -0.00768,
+            0.03217,
+            0.28133
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1390"
+      }
+    },
+    {
+      "id": "setor_17097",
+      "type": "setor",
+      "code": "17097",
+      "name": "Setor de Buba",
+      "subtitle": "Região de Quinara",
+      "regiao": "Quinara",
+      "match_keys": [
+        "buba",
+        "17097"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17097.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17097_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17097_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17097_risco.webp"
+      },
+      "elevation": {
+        "min": 1.6,
+        "max": 50.9,
+        "mean": 18.9
+      },
+      "bounds": [
+        [
+          11.39966,
+          -15.1318
+        ],
+        [
+          11.80147,
+          -14.81906
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Buba",
+          "role": "capital_regional",
+          "regiao": "Quinara",
+          "elev": 14.8,
+          "pos": [
+            -0.04756,
+            0.03574,
+            0.02132
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1391"
+      }
+    },
+    {
+      "id": "setor_17098",
+      "type": "setor",
+      "code": "17098",
+      "name": "Setor de Empada",
+      "subtitle": "Região de Quinara",
+      "regiao": "Quinara",
+      "match_keys": [
+        "17098",
+        "empada"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17098.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17098_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17098_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17098_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 34.2,
+        "mean": 9.7
+      },
+      "bounds": [
+        [
+          11.30172,
+          -15.51029
+        ],
+        [
+          11.65179,
+          -15.06119
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Empada",
+          "role": "sede_setor",
+          "regiao": "Quinara",
+          "elev": 26.1,
+          "pos": [
+            0.12968,
+            0.0297,
+            -0.1454
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1391"
+      }
+    },
+    {
+      "id": "setor_17099",
+      "type": "setor",
+      "code": "17099",
+      "name": "Setor de Fulacunda",
+      "subtitle": "Região de Quinara",
+      "regiao": "Quinara",
+      "match_keys": [
+        "17099",
+        "fulacunda"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17099.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17099_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17099_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17099_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 41.4,
+        "mean": 14.0
+      },
+      "bounds": [
+        [
+          11.62148,
+          -15.30521
+        ],
+        [
+          11.96225,
+          -14.99697
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Fulacunda",
+          "role": "sede_setor",
+          "regiao": "Quinara",
+          "elev": 34.9,
+          "pos": [
+            -0.06078,
+            0.03366,
+            0.04978
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1391"
+      }
+    },
+    {
+      "id": "setor_17100",
+      "type": "setor",
+      "code": "17100",
+      "name": "Setor de Tite",
+      "subtitle": "Região de Quinara",
+      "regiao": "Quinara",
+      "match_keys": [
+        "tite",
+        "17100"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17100.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17100_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17100_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17100_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 33.4,
+        "mean": 7.3
+      },
+      "bounds": [
+        [
+          11.60278,
+          -15.61934
+        ],
+        [
+          11.89558,
+          -15.25523
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Tite",
+          "role": "sede_setor",
+          "regiao": "Quinara",
+          "elev": 14.9,
+          "pos": [
+            0.10377,
+            0.02813,
+            -0.08669
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1391"
+      }
+    },
+    {
+      "id": "setor_17101",
+      "type": "setor",
+      "code": "17101",
+      "name": "Sector Autonomo De Bissau",
+      "subtitle": "Sector Autonomo De Bissau",
+      "regiao": "Sector Autonomo De Bissau",
+      "match_keys": [
+        "bissau",
+        "17101"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17101.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17101_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17101_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17101_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 39.3,
+        "mean": 10.7
+      },
+      "bounds": [
+        [
+          11.79288,
+          -15.66345
+        ],
+        [
+          11.94726,
+          -15.5366
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bissau",
+          "role": "capital_nacional",
+          "regiao": "Setor Autónomo de Bissau",
+          "elev": 15.6,
+          "pos": [
+            0.10804,
+            0.05,
+            0.05681
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1392"
+      }
+    },
+    {
+      "id": "setor_17102",
+      "type": "setor",
+      "code": "17102",
+      "name": "Setor de Bedanda",
+      "subtitle": "Região de Tombali",
+      "regiao": "Tombali",
+      "match_keys": [
+        "bedanda",
+        "17102"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17102.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17102_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17102_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17102_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 37.4,
+        "mean": 10.2
+      },
+      "bounds": [
+        [
+          10.9769,
+          -15.27906
+        ],
+        [
+          11.44757,
+          -14.78054
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Bedanda",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 4.0,
+          "pos": [
+            -0.15968,
+            0.02512,
+            -0.27975
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1393"
+      }
+    },
+    {
+      "id": "setor_17103",
+      "type": "setor",
+      "code": "17103",
+      "name": "Setor de Cacine",
+      "subtitle": "Região de Tombali",
+      "regiao": "Tombali",
+      "match_keys": [
+        "17103",
+        "cacine"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17103.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17103_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17103_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17103_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 33.5,
+        "mean": 8.7
+      },
+      "bounds": [
+        [
+          10.88588,
+          -15.16122
+        ],
+        [
+          11.28995,
+          -14.81038
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Cacine",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 5.2,
+          "pos": [
+            -0.0839,
+            0.02555,
+            -0.10192
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1393"
+      }
+    },
+    {
+      "id": "setor_17104",
+      "type": "setor",
+      "code": "17104",
+      "name": "Setor de Catió",
+      "subtitle": "Região de Tombali",
+      "regiao": "Tombali",
+      "match_keys": [
+        "catio",
+        "17104"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17104.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17104_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17104_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17104_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 29.2,
+        "mean": 6.7
+      },
+      "bounds": [
+        [
+          11.20263,
+          -15.45167
+        ],
+        [
+          11.4839,
+          -15.08087
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Catió",
+          "role": "capital_regional",
+          "regiao": "Tombali",
+          "elev": 11.5,
+          "pos": [
+            0.0312,
+            0.03525,
+            0.16296
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1393"
+      }
+    },
+    {
+      "id": "setor_17105",
+      "type": "setor",
+      "code": "17105",
+      "name": "Setor de Komo",
+      "subtitle": "Região de Tombali",
+      "regiao": "Tombali",
+      "match_keys": [
+        "17105",
+        "komo"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17105.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17105_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17105_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17105_risco.webp"
+      },
+      "elevation": {
+        "min": 0.0,
+        "max": 26.4,
+        "mean": 3.1
+      },
+      "bounds": [
+        [
+          11.10222,
+          -15.41113
+        ],
+        [
+          11.27863,
+          -15.1917
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Como",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 13.1,
+          "pos": [
+            -0.14624,
+            0.02986,
+            -0.02754
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1393"
+      }
+    },
+    {
+      "id": "setor_17106",
+      "type": "setor",
+      "code": "17106",
+      "name": "Setor de Quebo",
+      "subtitle": "Região de Tombali",
+      "regiao": "Tombali",
+      "match_keys": [
+        "17106",
+        "quebo"
+      ],
+      "glb": "/dados/modelo3d/setores/setor_17106.glb",
+      "textures": {
+        "hipsometria": "/dados/modelo3d/setores/setor_17106_hipsometria.webp",
+        "uso_solo": "/dados/modelo3d/setores/setor_17106_uso_solo.webp",
+        "risco": "/dados/modelo3d/setores/setor_17106_risco.webp"
+      },
+      "elevation": {
+        "min": 3.6,
+        "max": 77.9,
+        "mean": 42.0
+      },
+      "bounds": [
+        [
+          11.32281,
+          -14.96386
+        ],
+        [
+          11.70678,
+          -14.40313
+        ]
+      ],
+      "markers": [
+        {
+          "name": "Quebo",
+          "role": "sede_setor",
+          "regiao": "Tombali",
+          "elev": 47.9,
+          "pos": [
+            -0.15035,
+            0.03221,
+            -0.04356
+          ]
+        }
+      ],
+      "stats": {
+        "regiao_codigo": "1393"
+      }
+    }
+  ]
+}

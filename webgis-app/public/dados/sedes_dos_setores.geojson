@@ -1,0 +1,582 @@
+{
+  "type": "FeatureCollection",
+  "name": "Sedes_dos_Setores_Guine_Bissau",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Bambadinca",
+        "regiao": "Bafatá",
+        "setor": "Bambadinca",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.0235,
+        "longitude": -14.8606
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.8606,
+          12.0235
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Contuboel",
+        "regiao": "Bafatá",
+        "setor": "Contuboel",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.3755,
+        "longitude": -14.5604
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.5604,
+          12.3755
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Galomaro",
+        "regiao": "Bafatá",
+        "setor": "Galomaro",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.9529,
+        "longitude": -14.6371
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.6371,
+          11.9529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Gã-Mamudo",
+        "regiao": "Bafatá",
+        "setor": "Gã-Mamudo",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.2713,
+        "longitude": -14.7265
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.7265,
+          12.2713
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Xitole",
+        "regiao": "Bafatá",
+        "setor": "Xitole (Cossé)",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.7349,
+        "longitude": -14.8145
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.8145,
+          11.7349
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Safim",
+        "regiao": "Biombo",
+        "setor": "Safim",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.9319,
+        "longitude": -15.6154
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.6154,
+          11.9319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Prabis",
+        "regiao": "Biombo",
+        "setor": "Prabis",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.8005,
+        "longitude": -15.7402
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.7402,
+          11.8005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Bubaque",
+        "regiao": "Bolama",
+        "setor": "Bubaque",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.3001,
+        "longitude": -15.8312
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.8312,
+          11.3001
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Caravela",
+        "regiao": "Bolama",
+        "setor": "Caravela",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.4933,
+        "longitude": -16.3028
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.3028,
+          11.4933
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Uno",
+        "regiao": "Bolama",
+        "setor": "Uno",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.246,
+        "longitude": -16.1634
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.1634,
+          11.246
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Canchungo",
+        "regiao": "Cacheu",
+        "setor": "Canchungo",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.0664,
+        "longitude": -16.0319
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.0319,
+          12.0664
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Caió",
+        "regiao": "Cacheu",
+        "setor": "Caió",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.9307,
+        "longitude": -16.2001
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.2001,
+          11.9307
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Bula",
+        "regiao": "Cacheu",
+        "setor": "Bula",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.1086,
+        "longitude": -15.711
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.711,
+          12.1086
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Binar",
+        "regiao": "Cacheu",
+        "setor": "Binar",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.0947,
+        "longitude": -15.6232
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.6232,
+          12.0947
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Bigene",
+        "regiao": "Cacheu",
+        "setor": "Bigene",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.4393,
+        "longitude": -15.5354
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.5354,
+          12.4393
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "São Domingos",
+        "regiao": "Cacheu",
+        "setor": "São Domingos",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.4027,
+        "longitude": -16.1966
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.1966,
+          12.4027
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Ingoré",
+        "regiao": "Cacheu",
+        "setor": "Ingoré",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.4077,
+        "longitude": -15.7987
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.7987,
+          12.4077
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Pirada",
+        "regiao": "Gabú",
+        "setor": "Pirada",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.6635,
+        "longitude": -14.1547
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.1547,
+          12.6635
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Pitche",
+        "regiao": "Gabú",
+        "setor": "Pitche",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.3261,
+        "longitude": -13.955
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.955,
+          12.3261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Boé",
+        "regiao": "Gabú",
+        "setor": "Boé (Madina do Boé)",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.7474,
+        "longitude": -14.2109
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.2109,
+          11.7474
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Sonaco",
+        "regiao": "Gabú",
+        "setor": "Sonaco",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.3952,
+        "longitude": -14.4838
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.4838,
+          12.3952
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Mansôa",
+        "regiao": "Oio",
+        "setor": "Mansôa",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.0666,
+        "longitude": -15.3163
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.3163,
+          12.0666
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Mansabá",
+        "regiao": "Oio",
+        "setor": "Mansabá",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.295,
+        "longitude": -15.1713
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.1713,
+          12.295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Bissorã",
+        "regiao": "Oio",
+        "setor": "Bissorã",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 12.2235,
+        "longitude": -15.4507
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.4507,
+          12.2235
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Nhacra",
+        "regiao": "Oio",
+        "setor": "Nhacra",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.9589,
+        "longitude": -15.5379
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.5379,
+          11.9589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Empada",
+        "regiao": "Quinara",
+        "setor": "Empada",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.5412,
+        "longitude": -15.2275
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.2275,
+          11.5412
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Fulacunda",
+        "regiao": "Quinara",
+        "setor": "Fulacunda",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.7749,
+        "longitude": -15.1721
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.1721,
+          11.7749
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Tite",
+        "regiao": "Quinara",
+        "setor": "Tite",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.7803,
+        "longitude": -15.3995
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.3995,
+          11.7803
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Bedanda",
+        "regiao": "Tombali",
+        "setor": "Bedanda",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.35,
+        "longitude": -15.1094
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.1094,
+          11.35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Cacine",
+        "regiao": "Tombali",
+        "setor": "Cacine",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.1291,
+        "longitude": -15.0201
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.0201,
+          11.1291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Quebo",
+        "regiao": "Tombali",
+        "setor": "Quebo",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.5389,
+        "longitude": -14.7678
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.7678,
+          11.5389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Como",
+        "regiao": "Tombali",
+        "setor": "Como (Komo)",
+        "tipo_administrativo": "Sede de Setor",
+        "latitude": 11.1964,
+        "longitude": -15.3335
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.3335,
+          11.1964
+        ]
+      }
+    }
+  ]
+}

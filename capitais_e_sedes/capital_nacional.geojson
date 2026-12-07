@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "name": "Capital_Nacional_Guine_Bissau",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Bissau",
+        "funcao": "Capital Nacional da República da Guiné-Bissau",
+        "regiao": "Sector Autónomo de Bissau",
+        "setor": "Bissau",
+        "tipo_administrativo": "Capital Nacional",
+        "latitude": 11.8613,
+        "longitude": -15.5831
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.5831,
+          11.8613
+        ]
+      }
+    }
+  ]
+}

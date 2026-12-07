@@ -1,0 +1,56 @@
+{
+  "bounds": [
+    [
+      10.860138899999992,
+      -16.711527788888887
+    ],
+    [
+      12.680694455555546,
+      -13.632083344444444
+    ]
+  ],
+  "intervals": [
+    {
+      "min": 0,
+      "max": 10,
+      "color": "#1b4332",
+      "label": "0 – 10 m (Litoral / Baixadas)"
+    },
+    {
+      "min": 10,
+      "max": 25,
+      "color": "#40916c",
+      "label": "10 – 25 m"
+    },
+    {
+      "min": 25,
+      "max": 50,
+      "color": "#95d5b2",
+      "label": "25 – 50 m (Planícies Interiores)"
+    },
+    {
+      "min": 50,
+      "max": 75,
+      "color": "#e9c46a",
+      "label": "50 – 75 m (Colinas Suaves)"
+    },
+    {
+      "min": 75,
+      "max": 120,
+      "color": "#f4a261",
+      "label": "75 – 120 m (Planaltos)"
+    },
+    {
+      "min": 120,
+      "max": 180,
+      "color": "#e76f51",
+      "label": "120 – 180 m (Serras)"
+    },
+    {
+      "min": 180,
+      "max": 300,
+      "color": "#6b2d20",
+      "label": "> 180 m (Montes de Boé)"
+    }
+  ]
+}

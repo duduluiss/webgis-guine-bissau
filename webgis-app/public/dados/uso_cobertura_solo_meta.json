@@ -1,0 +1,68 @@
+{
+  "bounds": [
+    [
+      10.6515,
+      -16.8975
+    ],
+    [
+      12.686166666666667,
+      -13.634916666666667
+    ]
+  ],
+  "classes": [
+    {
+      "id": 10,
+      "color": "#006400",
+      "label_pt": "Árvores / Florestas",
+      "label_krl": "Arvis / Matu"
+    },
+    {
+      "id": 20,
+      "color": "#ffbb22",
+      "label_pt": "Arbustos / Savana",
+      "label_krl": "Matu basu / Savana"
+    },
+    {
+      "id": 30,
+      "color": "#ffff4c",
+      "label_pt": "Gramíneas / Pastagens",
+      "label_krl": "Pasto / Padja"
+    },
+    {
+      "id": 40,
+      "color": "#f096ff",
+      "label_pt": "Agricultura / Lavouras",
+      "label_krl": "Kultura / Bolanha / Txon di sidi"
+    },
+    {
+      "id": 50,
+      "color": "#fa0000",
+      "label_pt": "Área Urbana / Construída",
+      "label_krl": "Sidadis / Kazas"
+    },
+    {
+      "id": 60,
+      "color": "#b4b4b4",
+      "label_pt": "Solo Exposto / Rochas",
+      "label_krl": "Txon seku / Pedras"
+    },
+    {
+      "id": 80,
+      "color": "#0064c8",
+      "label_pt": "Corpos d'Água",
+      "label_krl": "Iagu / Rius"
+    },
+    {
+      "id": 90,
+      "color": "#0096a0",
+      "label_pt": "Áreas Úmidas Herbáceas",
+      "label_krl": "Zonas modjadu / Tarrafis"
+    },
+    {
+      "id": 95,
+      "color": "#00cf75",
+      "label_pt": "Manguezais",
+      "label_krl": "Tarrafi di mangu"
+    }
+  ]
+}

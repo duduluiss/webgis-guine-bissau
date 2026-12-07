@@ -1,0 +1,158 @@
+{
+  "type": "FeatureCollection",
+  "name": "Capitais_Regionais_Guine_Bissau",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Bafatá",
+        "regiao": "Bafatá",
+        "setor": "Bafatá",
+        "funcao": "Capital da Região de Bafatá",
+        "tipo_administrativo": "Capital Regional",
+        "latitude": 12.1723,
+        "longitude": -14.6555
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.6555,
+          12.1723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Quinhámel",
+        "regiao": "Biombo",
+        "setor": "Quinhámel",
+        "funcao": "Capital da Região de Biombo",
+        "tipo_administrativo": "Capital Regional",
+        "latitude": 11.8942,
+        "longitude": -15.8513
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.8513,
+          11.8942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Bolama",
+        "regiao": "Bolama",
+        "setor": "Bolama",
+        "funcao": "Capital da Região de Bolama / Bijagós",
+        "tipo_administrativo": "Capital Regional",
+        "latitude": 11.5776,
+        "longitude": -15.4753
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.4753,
+          11.5776
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Cacheu",
+        "regiao": "Cacheu",
+        "setor": "Cacheu",
+        "funcao": "Capital da Região de Cacheu",
+        "tipo_administrativo": "Capital Regional",
+        "latitude": 12.2742,
+        "longitude": -16.1649
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.1649,
+          12.2742
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Gabú",
+        "regiao": "Gabú",
+        "setor": "Gabú",
+        "funcao": "Capital da Região de Gabú",
+        "tipo_administrativo": "Capital Regional",
+        "latitude": 12.282,
+        "longitude": -14.2261
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.2261,
+          12.282
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Farim",
+        "regiao": "Oio",
+        "setor": "Farim",
+        "funcao": "Capital da Região de Oio",
+        "tipo_administrativo": "Capital Regional",
+        "latitude": 12.4824,
+        "longitude": -15.2196
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.2196,
+          12.4824
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Buba",
+        "regiao": "Quinara",
+        "setor": "Buba",
+        "funcao": "Capital da Região de Quinara",
+        "tipo_administrativo": "Capital Regional",
+        "latitude": 11.592,
+        "longitude": -14.9948
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.9948,
+          11.592
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Catió",
+        "regiao": "Tombali",
+        "setor": "Catió",
+        "funcao": "Capital da Região de Tombali",
+        "tipo_administrativo": "Capital Regional",
+        "latitude": 11.2836,
+        "longitude": -15.2547
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.2547,
+          11.2836
+        ]
+      }
+    }
+  ]
+}

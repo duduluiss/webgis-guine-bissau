@@ -1,0 +1,4527 @@
+{
+  "years": [
+    1981,
+    1982,
+    1983,
+    1984,
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "bounds": [
+    [
+      10.5714215,
+      -16.977500999999997
+    ],
+    [
+      12.7662384,
+      -13.5548777
+    ]
+  ],
+  "series": {
+    "1981": {
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1981/chirps_1981_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1981/chirps_1981_04.png",
+        "min": 0.2,
+        "max": 5.3,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1981/chirps_1981_01.png",
+        "min": 0.1,
+        "max": 1.8,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1981/chirps_1981_03.png",
+        "min": 0.0,
+        "max": 1.8,
+        "mean": 0.5,
+        "median": 0.4
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1981/chirps_1981_06.png",
+        "min": 47.2,
+        "max": 179.6,
+        "mean": 118.0,
+        "median": 115.8
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1981/chirps_1981_05.png",
+        "min": 3.2,
+        "max": 124.7,
+        "mean": 28.9,
+        "median": 18.9
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1981/chirps_1981_07.png",
+        "min": 235.8,
+        "max": 710.6,
+        "mean": 478.2,
+        "median": 484.8
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1981/chirps_1981_08.png",
+        "min": 292.3,
+        "max": 687.2,
+        "mean": 453.9,
+        "median": 449.0
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1981/chirps_1981_09.png",
+        "min": 189.4,
+        "max": 518.0,
+        "mean": 349.4,
+        "median": 345.5
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1981/chirps_1981_12.png",
+        "min": 0.9,
+        "max": 5.8,
+        "mean": 2.4,
+        "median": 2.2
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1981/chirps_1981_10.png",
+        "min": 29.6,
+        "max": 229.4,
+        "mean": 134.6,
+        "median": 136.3
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1981/chirps_1981_11.png",
+        "min": 3.1,
+        "max": 34.1,
+        "mean": 16.3,
+        "median": 16.5
+      }
+    },
+    "1982": {
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1982/chirps_1982_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1982/chirps_1982_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1982/chirps_1982_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1982/chirps_1982_04.png",
+        "min": 0.2,
+        "max": 4.3,
+        "mean": 1.4,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1982/chirps_1982_05.png",
+        "min": 2.9,
+        "max": 65.7,
+        "mean": 17.7,
+        "median": 11.6
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1982/chirps_1982_06.png",
+        "min": 57.4,
+        "max": 198.3,
+        "mean": 152.1,
+        "median": 155.7
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1982/chirps_1982_07.png",
+        "min": 219.6,
+        "max": 506.1,
+        "mean": 373.4,
+        "median": 379.9
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1982/chirps_1982_08.png",
+        "min": 311.0,
+        "max": 823.7,
+        "mean": 526.1,
+        "median": 524.8
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1982/chirps_1982_09.png",
+        "min": 166.6,
+        "max": 404.0,
+        "mean": 293.1,
+        "median": 292.1
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1982/chirps_1982_10.png",
+        "min": 83.8,
+        "max": 351.6,
+        "mean": 192.3,
+        "median": 190.0
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1982/chirps_1982_12.png",
+        "min": 1.1,
+        "max": 6.0,
+        "mean": 2.4,
+        "median": 2.2
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1982/chirps_1982_11.png",
+        "min": 2.0,
+        "max": 32.6,
+        "mean": 11.4,
+        "median": 9.7
+      }
+    },
+    "1983": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1983/chirps_1983_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1983/chirps_1983_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1983/chirps_1983_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1983/chirps_1983_04.png",
+        "min": 0.2,
+        "max": 6.1,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1983/chirps_1983_05.png",
+        "min": 2.5,
+        "max": 101.7,
+        "mean": 26.3,
+        "median": 23.3
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1983/chirps_1983_06.png",
+        "min": 69.6,
+        "max": 333.9,
+        "mean": 202.0,
+        "median": 185.0
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1983/chirps_1983_07.png",
+        "min": 218.7,
+        "max": 510.8,
+        "mean": 327.0,
+        "median": 324.0
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1983/chirps_1983_08.png",
+        "min": 203.9,
+        "max": 861.3,
+        "mean": 523.0,
+        "median": 520.3
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1983/chirps_1983_09.png",
+        "min": 171.9,
+        "max": 354.5,
+        "mean": 271.4,
+        "median": 281.6
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1983/chirps_1983_10.png",
+        "min": 32.7,
+        "max": 193.7,
+        "mean": 108.4,
+        "median": 112.7
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1983/chirps_1983_11.png",
+        "min": 1.9,
+        "max": 17.1,
+        "mean": 5.9,
+        "median": 5.3
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1983/chirps_1983_12.png",
+        "min": 0.9,
+        "max": 5.8,
+        "mean": 2.3,
+        "median": 2.1
+      }
+    },
+    "1984": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1984/chirps_1984_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1984/chirps_1984_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1984/chirps_1984_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1984/chirps_1984_04.png",
+        "min": 0.2,
+        "max": 4.7,
+        "mean": 1.4,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1984/chirps_1984_05.png",
+        "min": 3.2,
+        "max": 145.7,
+        "mean": 40.8,
+        "median": 32.6
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1984/chirps_1984_06.png",
+        "min": 114.1,
+        "max": 239.1,
+        "mean": 169.3,
+        "median": 171.0
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1984/chirps_1984_07.png",
+        "min": 249.3,
+        "max": 664.5,
+        "mean": 419.4,
+        "median": 408.1
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1984/chirps_1984_08.png",
+        "min": 236.8,
+        "max": 547.4,
+        "mean": 375.1,
+        "median": 372.4
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1984/chirps_1984_09.png",
+        "min": 186.7,
+        "max": 372.0,
+        "mean": 269.5,
+        "median": 270.7
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1984/chirps_1984_10.png",
+        "min": 62.2,
+        "max": 226.7,
+        "mean": 125.1,
+        "median": 119.7
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1984/chirps_1984_11.png",
+        "min": 3.7,
+        "max": 27.6,
+        "mean": 12.6,
+        "median": 12.1
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1984/chirps_1984_12.png",
+        "min": 0.9,
+        "max": 5.8,
+        "mean": 2.3,
+        "median": 2.1
+      }
+    },
+    "1985": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1985/chirps_1985_01.png",
+        "min": 0.1,
+        "max": 2.2,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1985/chirps_1985_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1985/chirps_1985_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1985/chirps_1985_04.png",
+        "min": 0.2,
+        "max": 4.6,
+        "mean": 1.4,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1985/chirps_1985_05.png",
+        "min": 2.2,
+        "max": 19.5,
+        "mean": 6.4,
+        "median": 6.0
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1985/chirps_1985_06.png",
+        "min": 71.6,
+        "max": 190.8,
+        "mean": 124.8,
+        "median": 122.7
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1985/chirps_1985_07.png",
+        "min": 169.8,
+        "max": 570.1,
+        "mean": 341.6,
+        "median": 343.7
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1985/chirps_1985_08.png",
+        "min": 275.7,
+        "max": 749.9,
+        "mean": 504.9,
+        "median": 518.5
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1985/chirps_1985_09.png",
+        "min": 240.8,
+        "max": 508.1,
+        "mean": 380.1,
+        "median": 377.9
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1985/chirps_1985_10.png",
+        "min": 30.6,
+        "max": 141.7,
+        "mean": 77.2,
+        "median": 77.6
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1985/chirps_1985_11.png",
+        "min": 2.4,
+        "max": 26.1,
+        "mean": 11.6,
+        "median": 11.3
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1985/chirps_1985_12.png",
+        "min": 0.9,
+        "max": 6.1,
+        "mean": 2.4,
+        "median": 2.2
+      }
+    },
+    "1986": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1986/chirps_1986_01.png",
+        "min": 0.1,
+        "max": 2.1,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1986/chirps_1986_02.png",
+        "min": 0.0,
+        "max": 3.2,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1986/chirps_1986_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1986/chirps_1986_04.png",
+        "min": 0.2,
+        "max": 19.4,
+        "mean": 1.9,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1986/chirps_1986_05.png",
+        "min": 2.0,
+        "max": 119.9,
+        "mean": 30.2,
+        "median": 29.0
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1986/chirps_1986_06.png",
+        "min": 45.3,
+        "max": 229.8,
+        "mean": 153.5,
+        "median": 157.7
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1986/chirps_1986_07.png",
+        "min": 152.8,
+        "max": 531.8,
+        "mean": 297.0,
+        "median": 274.8
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1986/chirps_1986_08.png",
+        "min": 297.7,
+        "max": 689.8,
+        "mean": 437.0,
+        "median": 419.9
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1986/chirps_1986_09.png",
+        "min": 256.8,
+        "max": 458.9,
+        "mean": 337.7,
+        "median": 330.8
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1986/chirps_1986_10.png",
+        "min": 72.9,
+        "max": 246.1,
+        "mean": 176.6,
+        "median": 181.4
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1986/chirps_1986_11.png",
+        "min": 2.6,
+        "max": 18.7,
+        "mean": 8.3,
+        "median": 7.7
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1986/chirps_1986_12.png",
+        "min": 0.9,
+        "max": 5.9,
+        "mean": 2.2,
+        "median": 2.0
+      }
+    },
+    "1987": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1987/chirps_1987_01.png",
+        "min": 0.1,
+        "max": 2.5,
+        "mean": 0.5,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1987/chirps_1987_02.png",
+        "min": 0.0,
+        "max": 3.3,
+        "mean": 0.8,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1987/chirps_1987_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1987/chirps_1987_04.png",
+        "min": 0.3,
+        "max": 9.2,
+        "mean": 1.6,
+        "median": 1.4
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1987/chirps_1987_05.png",
+        "min": 2.0,
+        "max": 80.6,
+        "mean": 16.3,
+        "median": 15.4
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1987/chirps_1987_06.png",
+        "min": 117.2,
+        "max": 302.6,
+        "mean": 214.9,
+        "median": 206.9
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1987/chirps_1987_07.png",
+        "min": 192.6,
+        "max": 543.1,
+        "mean": 341.7,
+        "median": 339.5
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1987/chirps_1987_08.png",
+        "min": 271.8,
+        "max": 702.0,
+        "mean": 496.5,
+        "median": 507.9
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1987/chirps_1987_09.png",
+        "min": 218.7,
+        "max": 566.5,
+        "mean": 425.1,
+        "median": 429.0
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1987/chirps_1987_10.png",
+        "min": 70.0,
+        "max": 238.2,
+        "mean": 150.4,
+        "median": 146.4
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1987/chirps_1987_11.png",
+        "min": 2.8,
+        "max": 18.2,
+        "mean": 7.5,
+        "median": 6.9
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1987/chirps_1987_12.png",
+        "min": 1.0,
+        "max": 6.0,
+        "mean": 2.4,
+        "median": 2.1
+      }
+    },
+    "1988": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1988/chirps_1988_01.png",
+        "min": 0.1,
+        "max": 2.2,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1988/chirps_1988_02.png",
+        "min": 0.0,
+        "max": 3.2,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1988/chirps_1988_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1988/chirps_1988_04.png",
+        "min": 0.2,
+        "max": 11.1,
+        "mean": 1.6,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1988/chirps_1988_05.png",
+        "min": 3.2,
+        "max": 82.5,
+        "mean": 26.9,
+        "median": 26.8
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1988/chirps_1988_06.png",
+        "min": 57.2,
+        "max": 167.3,
+        "mean": 106.1,
+        "median": 103.6
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1988/chirps_1988_07.png",
+        "min": 238.5,
+        "max": 645.6,
+        "mean": 441.9,
+        "median": 419.6
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1988/chirps_1988_08.png",
+        "min": 397.9,
+        "max": 916.7,
+        "mean": 645.1,
+        "median": 640.7
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1988/chirps_1988_09.png",
+        "min": 174.4,
+        "max": 510.2,
+        "mean": 388.5,
+        "median": 405.2
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1988/chirps_1988_10.png",
+        "min": 29.4,
+        "max": 199.1,
+        "mean": 119.5,
+        "median": 121.1
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1988/chirps_1988_11.png",
+        "min": 3.1,
+        "max": 33.5,
+        "mean": 10.9,
+        "median": 10.1
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1988/chirps_1988_12.png",
+        "min": 0.8,
+        "max": 5.9,
+        "mean": 2.2,
+        "median": 2.0
+      }
+    },
+    "1989": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1989/chirps_1989_01.png",
+        "min": 0.1,
+        "max": 2.0,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1989/chirps_1989_02.png",
+        "min": 0.0,
+        "max": 3.3,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1989/chirps_1989_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1989/chirps_1989_04.png",
+        "min": 0.3,
+        "max": 4.7,
+        "mean": 1.4,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1989/chirps_1989_05.png",
+        "min": 2.7,
+        "max": 49.9,
+        "mean": 13.5,
+        "median": 11.7
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1989/chirps_1989_06.png",
+        "min": 131.3,
+        "max": 295.4,
+        "mean": 203.9,
+        "median": 208.3
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1989/chirps_1989_07.png",
+        "min": 257.5,
+        "max": 688.2,
+        "mean": 481.7,
+        "median": 484.5
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1989/chirps_1989_08.png",
+        "min": 248.4,
+        "max": 938.7,
+        "mean": 542.4,
+        "median": 526.4
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1989/chirps_1989_09.png",
+        "min": 212.1,
+        "max": 560.8,
+        "mean": 385.8,
+        "median": 391.4
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1989/chirps_1989_10.png",
+        "min": 104.3,
+        "max": 339.7,
+        "mean": 213.1,
+        "median": 207.4
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1989/chirps_1989_11.png",
+        "min": 2.8,
+        "max": 19.5,
+        "mean": 10.0,
+        "median": 9.6
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1989/chirps_1989_12.png",
+        "min": 0.8,
+        "max": 7.1,
+        "mean": 2.6,
+        "median": 2.4
+      }
+    },
+    "1990": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1990/chirps_1990_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1990/chirps_1990_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1990/chirps_1990_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1990/chirps_1990_04.png",
+        "min": 0.2,
+        "max": 4.7,
+        "mean": 1.4,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1990/chirps_1990_05.png",
+        "min": 2.3,
+        "max": 44.0,
+        "mean": 10.4,
+        "median": 9.3
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1990/chirps_1990_06.png",
+        "min": 35.8,
+        "max": 176.2,
+        "mean": 87.4,
+        "median": 84.4
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1990/chirps_1990_07.png",
+        "min": 184.8,
+        "max": 726.1,
+        "mean": 429.0,
+        "median": 420.2
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1990/chirps_1990_09.png",
+        "min": 157.5,
+        "max": 381.9,
+        "mean": 299.2,
+        "median": 309.0
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1990/chirps_1990_08.png",
+        "min": 355.9,
+        "max": 735.0,
+        "mean": 533.3,
+        "median": 528.4
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1990/chirps_1990_10.png",
+        "min": 86.7,
+        "max": 249.6,
+        "mean": 159.4,
+        "median": 156.8
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1990/chirps_1990_11.png",
+        "min": 1.9,
+        "max": 25.8,
+        "mean": 7.7,
+        "median": 6.1
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1990/chirps_1990_12.png",
+        "min": 0.8,
+        "max": 6.5,
+        "mean": 2.3,
+        "median": 2.0
+      }
+    },
+    "1991": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1991/chirps_1991_01.png",
+        "min": 0.1,
+        "max": 2.0,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1991/chirps_1991_02.png",
+        "min": 0.0,
+        "max": 3.5,
+        "mean": 0.8,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1991/chirps_1991_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1991/chirps_1991_04.png",
+        "min": 0.2,
+        "max": 4.2,
+        "mean": 1.4,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1991/chirps_1991_05.png",
+        "min": 2.2,
+        "max": 15.6,
+        "mean": 5.9,
+        "median": 5.8
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1991/chirps_1991_06.png",
+        "min": 19.8,
+        "max": 238.0,
+        "mean": 108.2,
+        "median": 100.8
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1991/chirps_1991_07.png",
+        "min": 164.7,
+        "max": 718.1,
+        "mean": 468.9,
+        "median": 468.7
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1991/chirps_1991_08.png",
+        "min": 275.6,
+        "max": 765.8,
+        "mean": 515.3,
+        "median": 533.3
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1991/chirps_1991_09.png",
+        "min": 189.4,
+        "max": 474.3,
+        "mean": 326.3,
+        "median": 313.8
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1991/chirps_1991_10.png",
+        "min": 106.0,
+        "max": 391.8,
+        "mean": 261.9,
+        "median": 283.2
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1991/chirps_1991_11.png",
+        "min": 2.0,
+        "max": 23.9,
+        "mean": 8.0,
+        "median": 6.9
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1991/chirps_1991_12.png",
+        "min": 1.1,
+        "max": 6.5,
+        "mean": 2.4,
+        "median": 2.2
+      }
+    },
+    "1992": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1992/chirps_1992_01.png",
+        "min": 0.1,
+        "max": 2.3,
+        "mean": 0.5,
+        "median": 0.4
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1992/chirps_1992_02.png",
+        "min": 0.0,
+        "max": 4.0,
+        "mean": 0.9,
+        "median": 0.7
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1992/chirps_1992_03.png",
+        "min": 0.0,
+        "max": 1.9,
+        "mean": 0.5,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1992/chirps_1992_04.png",
+        "min": 0.4,
+        "max": 5.0,
+        "mean": 1.6,
+        "median": 1.4
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1992/chirps_1992_05.png",
+        "min": 3.7,
+        "max": 125.2,
+        "mean": 35.3,
+        "median": 34.5
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1992/chirps_1992_06.png",
+        "min": 18.7,
+        "max": 320.5,
+        "mean": 161.7,
+        "median": 152.0
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1992/chirps_1992_07.png",
+        "min": 217.7,
+        "max": 585.4,
+        "mean": 385.1,
+        "median": 385.5
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1992/chirps_1992_08.png",
+        "min": 283.3,
+        "max": 985.6,
+        "mean": 567.8,
+        "median": 535.3
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1992/chirps_1992_09.png",
+        "min": 196.5,
+        "max": 527.5,
+        "mean": 334.7,
+        "median": 312.0
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1992/chirps_1992_10.png",
+        "min": 36.1,
+        "max": 305.7,
+        "mean": 148.0,
+        "median": 136.6
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1992/chirps_1992_11.png",
+        "min": 3.0,
+        "max": 27.8,
+        "mean": 10.0,
+        "median": 8.6
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1992/chirps_1992_12.png",
+        "min": 0.8,
+        "max": 6.2,
+        "mean": 2.3,
+        "median": 2.0
+      }
+    },
+    "1993": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1993/chirps_1993_01.png",
+        "min": 0.1,
+        "max": 2.0,
+        "mean": 0.5,
+        "median": 0.4
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1993/chirps_1993_02.png",
+        "min": 0.0,
+        "max": 3.3,
+        "mean": 0.8,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1993/chirps_1993_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1993/chirps_1993_04.png",
+        "min": 0.2,
+        "max": 6.0,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1993/chirps_1993_05.png",
+        "min": 2.0,
+        "max": 46.4,
+        "mean": 16.3,
+        "median": 14.1
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1993/chirps_1993_06.png",
+        "min": 68.9,
+        "max": 230.5,
+        "mean": 156.1,
+        "median": 155.8
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1993/chirps_1993_07.png",
+        "min": 345.4,
+        "max": 817.6,
+        "mean": 562.1,
+        "median": 551.6
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1993/chirps_1993_08.png",
+        "min": 257.8,
+        "max": 763.2,
+        "mean": 498.9,
+        "median": 500.1
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1993/chirps_1993_09.png",
+        "min": 193.0,
+        "max": 528.2,
+        "mean": 340.1,
+        "median": 339.0
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1993/chirps_1993_10.png",
+        "min": 67.8,
+        "max": 297.0,
+        "mean": 171.7,
+        "median": 168.7
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1993/chirps_1993_11.png",
+        "min": 2.4,
+        "max": 28.2,
+        "mean": 9.2,
+        "median": 8.6
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1993/chirps_1993_12.png",
+        "min": 0.8,
+        "max": 6.2,
+        "mean": 2.3,
+        "median": 2.0
+      }
+    },
+    "1994": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1994/chirps_1994_01.png",
+        "min": 0.1,
+        "max": 2.0,
+        "mean": 0.5,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1994/chirps_1994_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1994/chirps_1994_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1994/chirps_1994_04.png",
+        "min": 0.2,
+        "max": 4.7,
+        "mean": 1.4,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1994/chirps_1994_05.png",
+        "min": 4.7,
+        "max": 73.9,
+        "mean": 25.9,
+        "median": 26.7
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1994/chirps_1994_06.png",
+        "min": 82.7,
+        "max": 244.3,
+        "mean": 177.9,
+        "median": 173.8
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1994/chirps_1994_07.png",
+        "min": 181.2,
+        "max": 690.0,
+        "mean": 410.9,
+        "median": 385.2
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1994/chirps_1994_08.png",
+        "min": 267.2,
+        "max": 566.5,
+        "mean": 365.9,
+        "median": 362.2
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1994/chirps_1994_09.png",
+        "min": 311.0,
+        "max": 746.1,
+        "mean": 502.7,
+        "median": 498.7
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1994/chirps_1994_10.png",
+        "min": 136.0,
+        "max": 517.9,
+        "mean": 300.1,
+        "median": 285.1
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1994/chirps_1994_11.png",
+        "min": 3.1,
+        "max": 110.8,
+        "mean": 42.1,
+        "median": 35.2
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1994/chirps_1994_12.png",
+        "min": 1.0,
+        "max": 6.7,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "1995": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1995/chirps_1995_01.png",
+        "min": 0.1,
+        "max": 1.8,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1995/chirps_1995_02.png",
+        "min": 0.0,
+        "max": 3.3,
+        "mean": 0.8,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1995/chirps_1995_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1995/chirps_1995_04.png",
+        "min": 0.2,
+        "max": 9.5,
+        "mean": 1.7,
+        "median": 1.4
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1995/chirps_1995_05.png",
+        "min": 2.5,
+        "max": 72.8,
+        "mean": 19.8,
+        "median": 18.0
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1995/chirps_1995_06.png",
+        "min": 79.0,
+        "max": 320.6,
+        "mean": 207.7,
+        "median": 211.5
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1995/chirps_1995_07.png",
+        "min": 189.6,
+        "max": 407.7,
+        "mean": 282.2,
+        "median": 276.6
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1995/chirps_1995_08.png",
+        "min": 289.8,
+        "max": 647.9,
+        "mean": 467.9,
+        "median": 478.0
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1995/chirps_1995_09.png",
+        "min": 162.6,
+        "max": 455.2,
+        "mean": 316.0,
+        "median": 319.7
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1995/chirps_1995_10.png",
+        "min": 36.1,
+        "max": 305.1,
+        "mean": 154.0,
+        "median": 140.9
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1995/chirps_1995_11.png",
+        "min": 2.4,
+        "max": 39.6,
+        "mean": 15.2,
+        "median": 13.5
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1995/chirps_1995_12.png",
+        "min": 1.0,
+        "max": 7.4,
+        "mean": 2.8,
+        "median": 2.5
+      }
+    },
+    "1996": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1996/chirps_1996_01.png",
+        "min": 0.1,
+        "max": 2.0,
+        "mean": 0.5,
+        "median": 0.4
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1996/chirps_1996_02.png",
+        "min": 0.0,
+        "max": 3.3,
+        "mean": 0.8,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1996/chirps_1996_03.png",
+        "min": 0.0,
+        "max": 1.7,
+        "mean": 0.5,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1996/chirps_1996_04.png",
+        "min": 0.2,
+        "max": 4.2,
+        "mean": 1.4,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1996/chirps_1996_05.png",
+        "min": 4.6,
+        "max": 89.0,
+        "mean": 33.4,
+        "median": 31.9
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1996/chirps_1996_06.png",
+        "min": 38.5,
+        "max": 256.7,
+        "mean": 148.4,
+        "median": 149.5
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1996/chirps_1996_07.png",
+        "min": 148.2,
+        "max": 377.3,
+        "mean": 243.0,
+        "median": 242.2
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1996/chirps_1996_08.png",
+        "min": 299.7,
+        "max": 760.6,
+        "mean": 461.3,
+        "median": 450.2
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1996/chirps_1996_09.png",
+        "min": 173.7,
+        "max": 401.8,
+        "mean": 262.1,
+        "median": 249.7
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1996/chirps_1996_10.png",
+        "min": 61.6,
+        "max": 314.0,
+        "mean": 199.4,
+        "median": 203.8
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1996/chirps_1996_11.png",
+        "min": 3.1,
+        "max": 52.9,
+        "mean": 20.2,
+        "median": 18.7
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1996/chirps_1996_12.png",
+        "min": 0.9,
+        "max": 7.2,
+        "mean": 2.6,
+        "median": 2.3
+      }
+    },
+    "1997": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1997/chirps_1997_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1997/chirps_1997_02.png",
+        "min": 0.0,
+        "max": 3.3,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1997/chirps_1997_03.png",
+        "min": 0.0,
+        "max": 2.0,
+        "mean": 0.5,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1997/chirps_1997_04.png",
+        "min": 0.3,
+        "max": 6.7,
+        "mean": 1.6,
+        "median": 1.4
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1997/chirps_1997_05.png",
+        "min": 2.4,
+        "max": 119.1,
+        "mean": 28.9,
+        "median": 24.6
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1997/chirps_1997_06.png",
+        "min": 134.4,
+        "max": 383.0,
+        "mean": 253.6,
+        "median": 253.3
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1997/chirps_1997_07.png",
+        "min": 169.3,
+        "max": 550.7,
+        "mean": 292.9,
+        "median": 285.9
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1997/chirps_1997_08.png",
+        "min": 317.4,
+        "max": 813.8,
+        "mean": 452.9,
+        "median": 426.1
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1997/chirps_1997_09.png",
+        "min": 296.9,
+        "max": 596.9,
+        "mean": 450.6,
+        "median": 442.0
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1997/chirps_1997_10.png",
+        "min": 62.3,
+        "max": 255.0,
+        "mean": 169.1,
+        "median": 177.9
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1997/chirps_1997_11.png",
+        "min": 2.4,
+        "max": 32.9,
+        "mean": 11.8,
+        "median": 9.4
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1997/chirps_1997_12.png",
+        "min": 1.0,
+        "max": 7.1,
+        "mean": 2.6,
+        "median": 2.3
+      }
+    },
+    "1998": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1998/chirps_1998_01.png",
+        "min": 0.1,
+        "max": 1.9,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1998/chirps_1998_02.png",
+        "min": 0.0,
+        "max": 3.4,
+        "mean": 0.8,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1998/chirps_1998_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.5,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1998/chirps_1998_04.png",
+        "min": 0.3,
+        "max": 4.8,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1998/chirps_1998_05.png",
+        "min": 2.0,
+        "max": 31.9,
+        "mean": 10.2,
+        "median": 9.6
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1998/chirps_1998_06.png",
+        "min": 60.7,
+        "max": 215.4,
+        "mean": 143.9,
+        "median": 148.8
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1998/chirps_1998_07.png",
+        "min": 179.8,
+        "max": 663.1,
+        "mean": 330.1,
+        "median": 298.8
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1998/chirps_1998_08.png",
+        "min": 310.5,
+        "max": 869.3,
+        "mean": 561.2,
+        "median": 538.4
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1998/chirps_1998_09.png",
+        "min": 323.1,
+        "max": 554.6,
+        "mean": 441.8,
+        "median": 442.4
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1998/chirps_1998_10.png",
+        "min": 54.0,
+        "max": 356.6,
+        "mean": 191.8,
+        "median": 187.8
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1998/chirps_1998_11.png",
+        "min": 2.6,
+        "max": 20.9,
+        "mean": 11.9,
+        "median": 12.2
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1998/chirps_1998_12.png",
+        "min": 0.9,
+        "max": 7.0,
+        "mean": 2.6,
+        "median": 2.3
+      }
+    },
+    "1999": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/1999/chirps_1999_01.png",
+        "min": 0.1,
+        "max": 1.9,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/1999/chirps_1999_02.png",
+        "min": 0.0,
+        "max": 3.2,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/1999/chirps_1999_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/1999/chirps_1999_04.png",
+        "min": 0.3,
+        "max": 10.4,
+        "mean": 1.8,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/1999/chirps_1999_05.png",
+        "min": 2.3,
+        "max": 113.8,
+        "mean": 21.6,
+        "median": 16.1
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/1999/chirps_1999_06.png",
+        "min": 95.2,
+        "max": 273.1,
+        "mean": 172.7,
+        "median": 176.0
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/1999/chirps_1999_07.png",
+        "min": 225.1,
+        "max": 692.3,
+        "mean": 408.7,
+        "median": 377.8
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/1999/chirps_1999_08.png",
+        "min": 390.2,
+        "max": 891.6,
+        "mean": 636.1,
+        "median": 629.1
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/1999/chirps_1999_09.png",
+        "min": 288.1,
+        "max": 583.3,
+        "mean": 456.9,
+        "median": 466.8
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/1999/chirps_1999_10.png",
+        "min": 180.6,
+        "max": 526.8,
+        "mean": 348.6,
+        "median": 357.9
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/1999/chirps_1999_11.png",
+        "min": 2.6,
+        "max": 42.1,
+        "mean": 16.0,
+        "median": 13.7
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/1999/chirps_1999_12.png",
+        "min": 0.9,
+        "max": 7.0,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2000": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2000/chirps_2000_01.png",
+        "min": 0.1,
+        "max": 1.8,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2000/chirps_2000_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2000/chirps_2000_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2000/chirps_2000_04.png",
+        "min": 0.3,
+        "max": 15.4,
+        "mean": 1.7,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2000/chirps_2000_05.png",
+        "min": 2.1,
+        "max": 43.7,
+        "mean": 14.0,
+        "median": 12.4
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2000/chirps_2000_06.png",
+        "min": 110.9,
+        "max": 337.6,
+        "mean": 209.8,
+        "median": 212.5
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2000/chirps_2000_07.png",
+        "min": 270.6,
+        "max": 754.0,
+        "mean": 488.6,
+        "median": 476.5
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2000/chirps_2000_08.png",
+        "min": 361.8,
+        "max": 948.3,
+        "mean": 610.0,
+        "median": 604.9
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2000/chirps_2000_09.png",
+        "min": 199.0,
+        "max": 471.0,
+        "mean": 357.0,
+        "median": 366.3
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2000/chirps_2000_10.png",
+        "min": 97.6,
+        "max": 409.9,
+        "mean": 250.5,
+        "median": 256.1
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2000/chirps_2000_11.png",
+        "min": 3.5,
+        "max": 66.2,
+        "mean": 24.8,
+        "median": 22.3
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2000/chirps_2000_12.png",
+        "min": 0.8,
+        "max": 7.0,
+        "mean": 2.4,
+        "median": 2.1
+      }
+    },
+    "2001": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2001/chirps_2001_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2001/chirps_2001_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2001/chirps_2001_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2001/chirps_2001_04.png",
+        "min": 0.2,
+        "max": 4.2,
+        "mean": 1.4,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2001/chirps_2001_05.png",
+        "min": 2.2,
+        "max": 85.1,
+        "mean": 12.7,
+        "median": 10.0
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2001/chirps_2001_06.png",
+        "min": 126.5,
+        "max": 382.6,
+        "mean": 226.0,
+        "median": 211.6
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2001/chirps_2001_07.png",
+        "min": 184.8,
+        "max": 624.7,
+        "mean": 355.4,
+        "median": 333.7
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2001/chirps_2001_08.png",
+        "min": 265.0,
+        "max": 671.3,
+        "mean": 435.7,
+        "median": 434.2
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2001/chirps_2001_09.png",
+        "min": 184.1,
+        "max": 451.8,
+        "mean": 345.3,
+        "median": 367.8
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2001/chirps_2001_10.png",
+        "min": 62.1,
+        "max": 265.4,
+        "mean": 144.1,
+        "median": 137.4
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2001/chirps_2001_11.png",
+        "min": 4.1,
+        "max": 50.4,
+        "mean": 20.7,
+        "median": 17.6
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2001/chirps_2001_12.png",
+        "min": 1.1,
+        "max": 8.0,
+        "mean": 2.7,
+        "median": 2.4
+      }
+    },
+    "2002": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2002/chirps_2002_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2002/chirps_2002_02.png",
+        "min": 0.0,
+        "max": 2.9,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2002/chirps_2002_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2002/chirps_2002_04.png",
+        "min": 0.2,
+        "max": 5.2,
+        "mean": 1.3,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2002/chirps_2002_05.png",
+        "min": 1.6,
+        "max": 40.9,
+        "mean": 7.3,
+        "median": 5.9
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2002/chirps_2002_06.png",
+        "min": 49.8,
+        "max": 204.9,
+        "mean": 118.9,
+        "median": 116.1
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2002/chirps_2002_07.png",
+        "min": 176.3,
+        "max": 513.0,
+        "mean": 279.2,
+        "median": 266.8
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2002/chirps_2002_08.png",
+        "min": 238.9,
+        "max": 791.7,
+        "mean": 446.4,
+        "median": 432.7
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2002/chirps_2002_09.png",
+        "min": 197.8,
+        "max": 481.7,
+        "mean": 352.1,
+        "median": 348.7
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2002/chirps_2002_10.png",
+        "min": 114.1,
+        "max": 292.7,
+        "mean": 203.3,
+        "median": 201.6
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2002/chirps_2002_11.png",
+        "min": 1.8,
+        "max": 17.9,
+        "mean": 7.4,
+        "median": 6.7
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2002/chirps_2002_12.png",
+        "min": 1.1,
+        "max": 6.4,
+        "mean": 2.2,
+        "median": 1.9
+      }
+    },
+    "2003": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2003/chirps_2003_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2003/chirps_2003_02.png",
+        "min": 0.0,
+        "max": 2.8,
+        "mean": 0.7,
+        "median": 0.5
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2003/chirps_2003_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2003/chirps_2003_04.png",
+        "min": 0.3,
+        "max": 9.4,
+        "mean": 1.4,
+        "median": 1.1
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2003/chirps_2003_05.png",
+        "min": 2.1,
+        "max": 26.9,
+        "mean": 7.0,
+        "median": 6.8
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2003/chirps_2003_06.png",
+        "min": 116.1,
+        "max": 286.0,
+        "mean": 206.1,
+        "median": 203.2
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2003/chirps_2003_07.png",
+        "min": 307.9,
+        "max": 859.2,
+        "mean": 567.9,
+        "median": 554.6
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2003/chirps_2003_08.png",
+        "min": 360.5,
+        "max": 887.9,
+        "mean": 598.2,
+        "median": 585.4
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2003/chirps_2003_09.png",
+        "min": 214.9,
+        "max": 549.8,
+        "mean": 386.7,
+        "median": 381.1
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2003/chirps_2003_10.png",
+        "min": 87.6,
+        "max": 381.2,
+        "mean": 221.3,
+        "median": 214.3
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2003/chirps_2003_11.png",
+        "min": 1.9,
+        "max": 23.7,
+        "mean": 10.3,
+        "median": 9.5
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2003/chirps_2003_12.png",
+        "min": 0.8,
+        "max": 7.8,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2004": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2004/chirps_2004_01.png",
+        "min": 0.1,
+        "max": 1.8,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2004/chirps_2004_02.png",
+        "min": 0.0,
+        "max": 2.8,
+        "mean": 0.7,
+        "median": 0.5
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2004/chirps_2004_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2004/chirps_2004_04.png",
+        "min": 0.2,
+        "max": 6.3,
+        "mean": 1.3,
+        "median": 1.1
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2004/chirps_2004_05.png",
+        "min": 1.8,
+        "max": 55.1,
+        "mean": 20.2,
+        "median": 20.9
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2004/chirps_2004_06.png",
+        "min": 40.9,
+        "max": 211.6,
+        "mean": 146.3,
+        "median": 142.6
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2004/chirps_2004_07.png",
+        "min": 255.2,
+        "max": 717.3,
+        "mean": 479.2,
+        "median": 474.3
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2004/chirps_2004_08.png",
+        "min": 280.5,
+        "max": 671.6,
+        "mean": 487.0,
+        "median": 491.0
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2004/chirps_2004_09.png",
+        "min": 185.7,
+        "max": 474.5,
+        "mean": 320.4,
+        "median": 313.0
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2004/chirps_2004_10.png",
+        "min": 57.7,
+        "max": 234.7,
+        "mean": 156.9,
+        "median": 157.1
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2004/chirps_2004_11.png",
+        "min": 2.3,
+        "max": 26.7,
+        "mean": 10.8,
+        "median": 10.1
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2004/chirps_2004_12.png",
+        "min": 0.8,
+        "max": 7.8,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2005": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2005/chirps_2005_01.png",
+        "min": 0.1,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2005/chirps_2005_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2005/chirps_2005_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2005/chirps_2005_04.png",
+        "min": 0.2,
+        "max": 8.6,
+        "mean": 1.6,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2005/chirps_2005_05.png",
+        "min": 3.4,
+        "max": 87.9,
+        "mean": 32.1,
+        "median": 32.5
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2005/chirps_2005_06.png",
+        "min": 78.7,
+        "max": 255.6,
+        "mean": 159.4,
+        "median": 156.0
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2005/chirps_2005_07.png",
+        "min": 255.8,
+        "max": 632.0,
+        "mean": 388.9,
+        "median": 381.1
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2005/chirps_2005_09.png",
+        "min": 233.5,
+        "max": 453.6,
+        "mean": 331.3,
+        "median": 324.1
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2005/chirps_2005_08.png",
+        "min": 303.1,
+        "max": 883.8,
+        "mean": 550.0,
+        "median": 545.7
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2005/chirps_2005_10.png",
+        "min": 119.4,
+        "max": 436.5,
+        "mean": 291.2,
+        "median": 298.2
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2005/chirps_2005_11.png",
+        "min": 1.8,
+        "max": 17.6,
+        "mean": 7.7,
+        "median": 7.0
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2005/chirps_2005_12.png",
+        "min": 0.7,
+        "max": 7.8,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2006": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2006/chirps_2006_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2006/chirps_2006_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2006/chirps_2006_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2006/chirps_2006_04.png",
+        "min": 0.2,
+        "max": 6.4,
+        "mean": 1.4,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2006/chirps_2006_05.png",
+        "min": 2.5,
+        "max": 70.0,
+        "mean": 22.1,
+        "median": 19.0
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2006/chirps_2006_06.png",
+        "min": 98.6,
+        "max": 243.4,
+        "mean": 176.4,
+        "median": 172.2
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2006/chirps_2006_07.png",
+        "min": 175.6,
+        "max": 606.4,
+        "mean": 406.9,
+        "median": 440.2
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2006/chirps_2006_08.png",
+        "min": 309.5,
+        "max": 1069.6,
+        "mean": 652.3,
+        "median": 640.8
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2006/chirps_2006_09.png",
+        "min": 273.8,
+        "max": 506.2,
+        "mean": 381.8,
+        "median": 380.0
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2006/chirps_2006_10.png",
+        "min": 99.4,
+        "max": 501.2,
+        "mean": 302.6,
+        "median": 289.7
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2006/chirps_2006_11.png",
+        "min": 1.8,
+        "max": 30.0,
+        "mean": 11.3,
+        "median": 9.3
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2006/chirps_2006_12.png",
+        "min": 0.7,
+        "max": 7.3,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2007": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2007/chirps_2007_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2007/chirps_2007_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2007/chirps_2007_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2007/chirps_2007_04.png",
+        "min": 0.2,
+        "max": 4.9,
+        "mean": 1.4,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2007/chirps_2007_05.png",
+        "min": 2.2,
+        "max": 68.1,
+        "mean": 16.5,
+        "median": 12.5
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2007/chirps_2007_06.png",
+        "min": 31.0,
+        "max": 155.0,
+        "mean": 87.3,
+        "median": 84.9
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2007/chirps_2007_07.png",
+        "min": 147.9,
+        "max": 530.8,
+        "mean": 306.9,
+        "median": 296.4
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2007/chirps_2007_08.png",
+        "min": 359.0,
+        "max": 762.0,
+        "mean": 503.3,
+        "median": 494.7
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2007/chirps_2007_09.png",
+        "min": 158.1,
+        "max": 464.4,
+        "mean": 315.7,
+        "median": 324.4
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2007/chirps_2007_10.png",
+        "min": 40.8,
+        "max": 254.8,
+        "mean": 157.5,
+        "median": 158.0
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2007/chirps_2007_11.png",
+        "min": 2.6,
+        "max": 25.9,
+        "mean": 11.7,
+        "median": 10.9
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2007/chirps_2007_12.png",
+        "min": 0.8,
+        "max": 7.8,
+        "mean": 2.6,
+        "median": 2.2
+      }
+    },
+    "2008": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2008/chirps_2008_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2008/chirps_2008_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2008/chirps_2008_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2008/chirps_2008_04.png",
+        "min": 0.2,
+        "max": 5.4,
+        "mean": 1.4,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2008/chirps_2008_05.png",
+        "min": 3.7,
+        "max": 87.3,
+        "mean": 22.5,
+        "median": 19.6
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2008/chirps_2008_06.png",
+        "min": 82.5,
+        "max": 305.4,
+        "mean": 194.6,
+        "median": 207.2
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2008/chirps_2008_07.png",
+        "min": 148.8,
+        "max": 826.6,
+        "mean": 513.5,
+        "median": 560.5
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2008/chirps_2008_08.png",
+        "min": 381.1,
+        "max": 1197.4,
+        "mean": 706.9,
+        "median": 706.1
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2008/chirps_2008_09.png",
+        "min": 202.8,
+        "max": 436.1,
+        "mean": 331.3,
+        "median": 327.2
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2008/chirps_2008_10.png",
+        "min": 106.4,
+        "max": 377.9,
+        "mean": 253.3,
+        "median": 260.4
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2008/chirps_2008_11.png",
+        "min": 1.8,
+        "max": 24.1,
+        "mean": 9.5,
+        "median": 8.7
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2008/chirps_2008_12.png",
+        "min": 0.7,
+        "max": 7.3,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2009": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2009/chirps_2009_01.png",
+        "min": 0.1,
+        "max": 2.1,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2009/chirps_2009_02.png",
+        "min": 0.0,
+        "max": 2.9,
+        "mean": 0.7,
+        "median": 0.5
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2009/chirps_2009_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2009/chirps_2009_04.png",
+        "min": 0.2,
+        "max": 4.2,
+        "mean": 1.4,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2009/chirps_2009_05.png",
+        "min": 1.8,
+        "max": 51.0,
+        "mean": 11.3,
+        "median": 8.9
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2009/chirps_2009_06.png",
+        "min": 45.6,
+        "max": 185.8,
+        "mean": 115.9,
+        "median": 111.1
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2009/chirps_2009_07.png",
+        "min": 214.0,
+        "max": 658.1,
+        "mean": 371.5,
+        "median": 344.2
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2009/chirps_2009_08.png",
+        "min": 494.0,
+        "max": 994.1,
+        "mean": 726.9,
+        "median": 739.7
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2009/chirps_2009_09.png",
+        "min": 230.9,
+        "max": 430.5,
+        "mean": 347.6,
+        "median": 349.6
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2009/chirps_2009_10.png",
+        "min": 41.9,
+        "max": 217.8,
+        "mean": 120.8,
+        "median": 118.3
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2009/chirps_2009_11.png",
+        "min": 3.7,
+        "max": 56.3,
+        "mean": 24.7,
+        "median": 23.6
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2009/chirps_2009_12.png",
+        "min": 0.8,
+        "max": 7.0,
+        "mean": 2.4,
+        "median": 2.1
+      }
+    },
+    "2010": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2010/chirps_2010_01.png",
+        "min": 0.1,
+        "max": 1.9,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2010/chirps_2010_02.png",
+        "min": 0.0,
+        "max": 2.9,
+        "mean": 0.7,
+        "median": 0.5
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2010/chirps_2010_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2010/chirps_2010_04.png",
+        "min": 0.2,
+        "max": 11.6,
+        "mean": 1.5,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2010/chirps_2010_05.png",
+        "min": 2.2,
+        "max": 91.7,
+        "mean": 24.4,
+        "median": 21.3
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2010/chirps_2010_06.png",
+        "min": 97.9,
+        "max": 270.1,
+        "mean": 176.3,
+        "median": 172.7
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2010/chirps_2010_07.png",
+        "min": 246.7,
+        "max": 583.1,
+        "mean": 430.0,
+        "median": 442.5
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2010/chirps_2010_08.png",
+        "min": 375.7,
+        "max": 914.3,
+        "mean": 584.2,
+        "median": 577.8
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2010/chirps_2010_09.png",
+        "min": 293.2,
+        "max": 609.0,
+        "mean": 460.9,
+        "median": 482.2
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2010/chirps_2010_10.png",
+        "min": 69.0,
+        "max": 312.9,
+        "mean": 209.3,
+        "median": 212.0
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2010/chirps_2010_11.png",
+        "min": 1.9,
+        "max": 26.3,
+        "mean": 10.8,
+        "median": 10.0
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2010/chirps_2010_12.png",
+        "min": 0.8,
+        "max": 7.0,
+        "mean": 2.4,
+        "median": 2.1
+      }
+    },
+    "2011": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2011/chirps_2011_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2011/chirps_2011_02.png",
+        "min": 0.0,
+        "max": 2.9,
+        "mean": 0.7,
+        "median": 0.5
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2011/chirps_2011_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2011/chirps_2011_04.png",
+        "min": 0.2,
+        "max": 6.7,
+        "mean": 1.4,
+        "median": 1.2
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2011/chirps_2011_05.png",
+        "min": 2.3,
+        "max": 60.2,
+        "mean": 18.4,
+        "median": 16.3
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2011/chirps_2011_06.png",
+        "min": 75.8,
+        "max": 235.6,
+        "mean": 154.4,
+        "median": 151.6
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2011/chirps_2011_07.png",
+        "min": 193.6,
+        "max": 668.2,
+        "mean": 392.8,
+        "median": 380.9
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2011/chirps_2011_08.png",
+        "min": 393.1,
+        "max": 1178.0,
+        "mean": 713.0,
+        "median": 708.4
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2011/chirps_2011_09.png",
+        "min": 210.1,
+        "max": 466.7,
+        "mean": 338.0,
+        "median": 347.6
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2011/chirps_2011_10.png",
+        "min": 52.4,
+        "max": 280.3,
+        "mean": 158.6,
+        "median": 160.2
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2011/chirps_2011_11.png",
+        "min": 1.8,
+        "max": 18.0,
+        "mean": 7.5,
+        "median": 6.7
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2011/chirps_2011_12.png",
+        "min": 0.7,
+        "max": 7.3,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2012": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2012/chirps_2012_01.png",
+        "min": 0.1,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2012/chirps_2012_02.png",
+        "min": 0.0,
+        "max": 3.4,
+        "mean": 0.8,
+        "median": 0.7
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2012/chirps_2012_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2012/chirps_2012_04.png",
+        "min": 0.2,
+        "max": 5.9,
+        "mean": 1.4,
+        "median": 1.2
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2012/chirps_2012_06.png",
+        "min": 75.1,
+        "max": 203.0,
+        "mean": 140.0,
+        "median": 139.4
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2012/chirps_2012_05.png",
+        "min": 2.8,
+        "max": 133.3,
+        "mean": 31.6,
+        "median": 24.6
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2012/chirps_2012_07.png",
+        "min": 229.4,
+        "max": 702.4,
+        "mean": 375.4,
+        "median": 363.2
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2012/chirps_2012_08.png",
+        "min": 240.6,
+        "max": 927.1,
+        "mean": 553.5,
+        "median": 567.8
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2012/chirps_2012_10.png",
+        "min": 56.6,
+        "max": 254.6,
+        "mean": 147.7,
+        "median": 146.1
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2012/chirps_2012_09.png",
+        "min": 301.7,
+        "max": 577.2,
+        "mean": 442.9,
+        "median": 449.1
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2012/chirps_2012_11.png",
+        "min": 3.4,
+        "max": 69.7,
+        "mean": 28.2,
+        "median": 25.9
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2012/chirps_2012_12.png",
+        "min": 0.7,
+        "max": 7.3,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2013": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2013/chirps_2013_01.png",
+        "min": 0.1,
+        "max": 2.2,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2013/chirps_2013_02.png",
+        "min": 0.0,
+        "max": 3.2,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2013/chirps_2013_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2013/chirps_2013_04.png",
+        "min": 0.2,
+        "max": 4.4,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2013/chirps_2013_05.png",
+        "min": 3.6,
+        "max": 83.7,
+        "mean": 29.1,
+        "median": 26.3
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2013/chirps_2013_06.png",
+        "min": 33.1,
+        "max": 177.0,
+        "mean": 104.7,
+        "median": 105.5
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2013/chirps_2013_07.png",
+        "min": 164.1,
+        "max": 603.3,
+        "mean": 359.1,
+        "median": 354.6
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2013/chirps_2013_08.png",
+        "min": 349.4,
+        "max": 1069.2,
+        "mean": 607.6,
+        "median": 589.0
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2013/chirps_2013_09.png",
+        "min": 212.0,
+        "max": 490.5,
+        "mean": 361.2,
+        "median": 362.0
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2013/chirps_2013_10.png",
+        "min": 103.2,
+        "max": 423.1,
+        "mean": 274.2,
+        "median": 286.8
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2013/chirps_2013_12.png",
+        "min": 0.8,
+        "max": 7.1,
+        "mean": 2.5,
+        "median": 2.2
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2013/chirps_2013_11.png",
+        "min": 2.5,
+        "max": 35.8,
+        "mean": 14.4,
+        "median": 13.0
+      }
+    },
+    "2014": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2014/chirps_2014_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2014/chirps_2014_02.png",
+        "min": 0.0,
+        "max": 3.2,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2014/chirps_2014_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2014/chirps_2014_04.png",
+        "min": 0.2,
+        "max": 4.8,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2014/chirps_2014_05.png",
+        "min": 2.4,
+        "max": 101.1,
+        "mean": 22.7,
+        "median": 20.9
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2014/chirps_2014_06.png",
+        "min": 45.6,
+        "max": 162.4,
+        "mean": 104.9,
+        "median": 104.6
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2014/chirps_2014_07.png",
+        "min": 134.0,
+        "max": 473.1,
+        "mean": 254.2,
+        "median": 237.5
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2014/chirps_2014_08.png",
+        "min": 218.3,
+        "max": 1049.7,
+        "mean": 664.9,
+        "median": 763.9
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2014/chirps_2014_10.png",
+        "min": 61.9,
+        "max": 286.3,
+        "mean": 169.7,
+        "median": 159.8
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2014/chirps_2014_09.png",
+        "min": 210.3,
+        "max": 505.3,
+        "mean": 384.0,
+        "median": 415.0
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2014/chirps_2014_11.png",
+        "min": 1.9,
+        "max": 35.2,
+        "mean": 11.9,
+        "median": 9.8
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2014/chirps_2014_12.png",
+        "min": 0.8,
+        "max": 7.3,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2015": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2015/chirps_2015_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2015/chirps_2015_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2015/chirps_2015_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2015/chirps_2015_04.png",
+        "min": 0.2,
+        "max": 5.9,
+        "mean": 1.5,
+        "median": 1.4
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2015/chirps_2015_05.png",
+        "min": 1.5,
+        "max": 75.3,
+        "mean": 17.0,
+        "median": 13.4
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2015/chirps_2015_06.png",
+        "min": 25.4,
+        "max": 134.0,
+        "mean": 72.5,
+        "median": 67.6
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2015/chirps_2015_07.png",
+        "min": 233.3,
+        "max": 764.4,
+        "mean": 492.8,
+        "median": 478.3
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2015/chirps_2015_08.png",
+        "min": 321.4,
+        "max": 822.7,
+        "mean": 520.4,
+        "median": 503.0
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2015/chirps_2015_09.png",
+        "min": 321.0,
+        "max": 534.0,
+        "mean": 446.2,
+        "median": 452.5
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2015/chirps_2015_10.png",
+        "min": 177.5,
+        "max": 558.1,
+        "mean": 370.8,
+        "median": 381.7
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2015/chirps_2015_11.png",
+        "min": 4.3,
+        "max": 37.3,
+        "mean": 18.3,
+        "median": 18.6
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2015/chirps_2015_12.png",
+        "min": 0.9,
+        "max": 7.1,
+        "mean": 2.6,
+        "median": 2.3
+      }
+    },
+    "2016": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2016/chirps_2016_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2016/chirps_2016_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2016/chirps_2016_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2016/chirps_2016_04.png",
+        "min": 0.2,
+        "max": 5.0,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2016/chirps_2016_05.png",
+        "min": 7.3,
+        "max": 72.0,
+        "mean": 31.4,
+        "median": 31.4
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2016/chirps_2016_06.png",
+        "min": 38.5,
+        "max": 143.9,
+        "mean": 76.7,
+        "median": 72.2
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2016/chirps_2016_07.png",
+        "min": 236.4,
+        "max": 728.2,
+        "mean": 449.8,
+        "median": 432.1
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2016/chirps_2016_08.png",
+        "min": 204.5,
+        "max": 676.4,
+        "mean": 408.7,
+        "median": 414.2
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2016/chirps_2016_09.png",
+        "min": 315.9,
+        "max": 590.8,
+        "mean": 468.4,
+        "median": 474.5
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2016/chirps_2016_10.png",
+        "min": 46.9,
+        "max": 185.8,
+        "mean": 118.7,
+        "median": 122.2
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2016/chirps_2016_11.png",
+        "min": 2.2,
+        "max": 20.7,
+        "mean": 10.4,
+        "median": 10.1
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2016/chirps_2016_12.png",
+        "min": 0.8,
+        "max": 7.1,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2017": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2017/chirps_2017_01.png",
+        "min": 0.1,
+        "max": 2.0,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2017/chirps_2017_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2017/chirps_2017_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2017/chirps_2017_04.png",
+        "min": 0.3,
+        "max": 4.8,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2017/chirps_2017_05.png",
+        "min": 2.4,
+        "max": 96.3,
+        "mean": 24.1,
+        "median": 19.0
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2017/chirps_2017_06.png",
+        "min": 70.6,
+        "max": 198.2,
+        "mean": 127.6,
+        "median": 131.6
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2017/chirps_2017_07.png",
+        "min": 270.6,
+        "max": 516.3,
+        "mean": 372.3,
+        "median": 363.7
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2017/chirps_2017_08.png",
+        "min": 513.7,
+        "max": 1226.3,
+        "mean": 823.9,
+        "median": 825.5
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2017/chirps_2017_09.png",
+        "min": 153.7,
+        "max": 502.7,
+        "mean": 308.8,
+        "median": 292.9
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2017/chirps_2017_10.png",
+        "min": 36.4,
+        "max": 154.7,
+        "mean": 93.3,
+        "median": 87.5
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2017/chirps_2017_11.png",
+        "min": 1.9,
+        "max": 29.0,
+        "mean": 11.6,
+        "median": 10.0
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2017/chirps_2017_12.png",
+        "min": 0.8,
+        "max": 7.1,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2018": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2018/chirps_2018_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2018/chirps_2018_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2018/chirps_2018_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2018/chirps_2018_04.png",
+        "min": 0.2,
+        "max": 4.3,
+        "mean": 1.4,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2018/chirps_2018_05.png",
+        "min": 1.4,
+        "max": 19.1,
+        "mean": 5.3,
+        "median": 4.9
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2018/chirps_2018_06.png",
+        "min": 37.9,
+        "max": 176.3,
+        "mean": 102.7,
+        "median": 97.0
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2018/chirps_2018_07.png",
+        "min": 243.8,
+        "max": 587.2,
+        "mean": 402.0,
+        "median": 388.0
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2018/chirps_2018_08.png",
+        "min": 321.0,
+        "max": 843.9,
+        "mean": 551.8,
+        "median": 555.6
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2018/chirps_2018_09.png",
+        "min": 282.5,
+        "max": 510.7,
+        "mean": 412.9,
+        "median": 422.5
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2018/chirps_2018_10.png",
+        "min": 59.8,
+        "max": 345.1,
+        "mean": 215.6,
+        "median": 210.5
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2018/chirps_2018_11.png",
+        "min": 2.0,
+        "max": 28.0,
+        "mean": 11.2,
+        "median": 9.6
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2018/chirps_2018_12.png",
+        "min": 0.8,
+        "max": 7.1,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2019": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2019/chirps_2019_01.png",
+        "min": 0.1,
+        "max": 2.3,
+        "mean": 0.5,
+        "median": 0.4
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2019/chirps_2019_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2019/chirps_2019_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2019/chirps_2019_04.png",
+        "min": 0.2,
+        "max": 5.1,
+        "mean": 1.6,
+        "median": 1.5
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2019/chirps_2019_05.png",
+        "min": 1.4,
+        "max": 27.8,
+        "mean": 5.9,
+        "median": 5.2
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2019/chirps_2019_06.png",
+        "min": 21.3,
+        "max": 166.3,
+        "mean": 99.4,
+        "median": 102.6
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2019/chirps_2019_07.png",
+        "min": 170.1,
+        "max": 794.4,
+        "mean": 424.0,
+        "median": 406.1
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2019/chirps_2019_08.png",
+        "min": 297.1,
+        "max": 996.8,
+        "mean": 513.8,
+        "median": 483.1
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2019/chirps_2019_09.png",
+        "min": 278.1,
+        "max": 491.6,
+        "mean": 384.4,
+        "median": 378.7
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2019/chirps_2019_10.png",
+        "min": 90.7,
+        "max": 304.2,
+        "mean": 208.4,
+        "median": 212.2
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2019/chirps_2019_11.png",
+        "min": 1.9,
+        "max": 35.4,
+        "mean": 11.4,
+        "median": 8.9
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2019/chirps_2019_12.png",
+        "min": 0.8,
+        "max": 7.4,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2020": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2020/chirps_2020_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2020/chirps_2020_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2020/chirps_2020_03.png",
+        "min": 0.0,
+        "max": 1.9,
+        "mean": 0.5,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2020/chirps_2020_04.png",
+        "min": 0.2,
+        "max": 13.1,
+        "mean": 1.7,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2020/chirps_2020_05.png",
+        "min": 1.5,
+        "max": 28.5,
+        "mean": 8.6,
+        "median": 8.4
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2020/chirps_2020_06.png",
+        "min": 83.5,
+        "max": 208.6,
+        "mean": 153.4,
+        "median": 152.6
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2020/chirps_2020_07.png",
+        "min": 272.3,
+        "max": 1170.2,
+        "mean": 683.1,
+        "median": 683.4
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2020/chirps_2020_08.png",
+        "min": 375.5,
+        "max": 1152.1,
+        "mean": 730.3,
+        "median": 786.3
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2020/chirps_2020_09.png",
+        "min": 384.9,
+        "max": 707.2,
+        "mean": 534.3,
+        "median": 532.1
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2020/chirps_2020_10.png",
+        "min": 96.4,
+        "max": 309.4,
+        "mean": 190.9,
+        "median": 183.2
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2020/chirps_2020_11.png",
+        "min": 1.9,
+        "max": 25.7,
+        "mean": 8.2,
+        "median": 6.6
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2020/chirps_2020_12.png",
+        "min": 0.8,
+        "max": 7.1,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2021": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2021/chirps_2021_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2021/chirps_2021_02.png",
+        "min": 0.0,
+        "max": 3.0,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2021/chirps_2021_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2021/chirps_2021_04.png",
+        "min": 0.2,
+        "max": 4.4,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2021/chirps_2021_05.png",
+        "min": 1.4,
+        "max": 26.4,
+        "mean": 6.4,
+        "median": 5.5
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2021/chirps_2021_06.png",
+        "min": 59.2,
+        "max": 176.3,
+        "mean": 114.2,
+        "median": 108.8
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2021/chirps_2021_07.png",
+        "min": 250.3,
+        "max": 727.6,
+        "mean": 429.7,
+        "median": 414.9
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2021/chirps_2021_08.png",
+        "min": 411.0,
+        "max": 1046.3,
+        "mean": 640.2,
+        "median": 628.5
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2021/chirps_2021_09.png",
+        "min": 256.5,
+        "max": 538.7,
+        "mean": 403.1,
+        "median": 401.7
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2021/chirps_2021_10.png",
+        "min": 71.4,
+        "max": 239.9,
+        "mean": 159.6,
+        "median": 157.4
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2021/chirps_2021_11.png",
+        "min": 2.0,
+        "max": 23.4,
+        "mean": 8.9,
+        "median": 8.0
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2021/chirps_2021_12.png",
+        "min": 0.8,
+        "max": 7.3,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2022": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2022/chirps_2022_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2022/chirps_2022_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2022/chirps_2022_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2022/chirps_2022_04.png",
+        "min": 0.2,
+        "max": 4.8,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2022/chirps_2022_05.png",
+        "min": 11.7,
+        "max": 96.8,
+        "mean": 50.9,
+        "median": 51.7
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2022/chirps_2022_06.png",
+        "min": 103.2,
+        "max": 246.4,
+        "mean": 167.9,
+        "median": 163.1
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2022/chirps_2022_07.png",
+        "min": 174.4,
+        "max": 662.3,
+        "mean": 377.1,
+        "median": 376.8
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2022/chirps_2022_08.png",
+        "min": 319.0,
+        "max": 1089.6,
+        "mean": 688.4,
+        "median": 722.4
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2022/chirps_2022_09.png",
+        "min": 266.2,
+        "max": 548.4,
+        "mean": 426.6,
+        "median": 443.6
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2022/chirps_2022_10.png",
+        "min": 148.3,
+        "max": 381.8,
+        "mean": 271.6,
+        "median": 265.2
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2022/chirps_2022_11.png",
+        "min": 1.8,
+        "max": 26.8,
+        "mean": 9.4,
+        "median": 7.8
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2022/chirps_2022_12.png",
+        "min": 0.9,
+        "max": 10.0,
+        "mean": 3.3,
+        "median": 3.0
+      }
+    },
+    "2023": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2023/chirps_2023_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2023/chirps_2023_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2023/chirps_2023_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2023/chirps_2023_04.png",
+        "min": 0.2,
+        "max": 4.9,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2023/chirps_2023_05.png",
+        "min": 3.3,
+        "max": 69.9,
+        "mean": 17.4,
+        "median": 15.5
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2023/chirps_2023_06.png",
+        "min": 116.9,
+        "max": 249.2,
+        "mean": 182.3,
+        "median": 175.4
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2023/chirps_2023_07.png",
+        "min": 259.7,
+        "max": 753.2,
+        "mean": 468.4,
+        "median": 444.6
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2023/chirps_2023_08.png",
+        "min": 313.7,
+        "max": 1129.7,
+        "mean": 684.2,
+        "median": 706.1
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2023/chirps_2023_09.png",
+        "min": 247.5,
+        "max": 449.6,
+        "mean": 331.9,
+        "median": 328.4
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2023/chirps_2023_10.png",
+        "min": 124.8,
+        "max": 355.6,
+        "mean": 252.1,
+        "median": 261.8
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2023/chirps_2023_11.png",
+        "min": 1.8,
+        "max": 28.9,
+        "mean": 8.0,
+        "median": 6.2
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2023/chirps_2023_12.png",
+        "min": 0.8,
+        "max": 7.3,
+        "mean": 2.5,
+        "median": 2.2
+      }
+    },
+    "2024": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2024/chirps_2024_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2024/chirps_2024_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2024/chirps_2024_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2024/chirps_2024_04.png",
+        "min": 0.2,
+        "max": 5.1,
+        "mean": 1.5,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2024/chirps_2024_05.png",
+        "min": 5.2,
+        "max": 50.5,
+        "mean": 24.8,
+        "median": 26.5
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2024/chirps_2024_06.png",
+        "min": 72.8,
+        "max": 265.3,
+        "mean": 145.1,
+        "median": 126.5
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2024/chirps_2024_07.png",
+        "min": 273.5,
+        "max": 1086.4,
+        "mean": 608.6,
+        "median": 596.4
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2024/chirps_2024_08.png",
+        "min": 300.7,
+        "max": 959.5,
+        "mean": 547.3,
+        "median": 531.7
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2024/chirps_2024_09.png",
+        "min": 354.7,
+        "max": 679.5,
+        "mean": 527.2,
+        "median": 535.6
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2024/chirps_2024_10.png",
+        "min": 124.5,
+        "max": 614.4,
+        "mean": 363.2,
+        "median": 343.1
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2024/chirps_2024_11.png",
+        "min": 1.9,
+        "max": 24.3,
+        "mean": 7.8,
+        "median": 6.1
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2024/chirps_2024_12.png",
+        "min": 1.2,
+        "max": 7.6,
+        "mean": 2.8,
+        "median": 2.5
+      }
+    },
+    "2025": {
+      "01": {
+        "month": 1,
+        "png": "/dados/chirps/2025/chirps_2025_01.png",
+        "min": 0.1,
+        "max": 1.7,
+        "mean": 0.4,
+        "median": 0.3
+      },
+      "02": {
+        "month": 2,
+        "png": "/dados/chirps/2025/chirps_2025_02.png",
+        "min": 0.0,
+        "max": 3.1,
+        "mean": 0.7,
+        "median": 0.6
+      },
+      "03": {
+        "month": 3,
+        "png": "/dados/chirps/2025/chirps_2025_03.png",
+        "min": 0.0,
+        "max": 1.6,
+        "mean": 0.4,
+        "median": 0.4
+      },
+      "04": {
+        "month": 4,
+        "png": "/dados/chirps/2025/chirps_2025_04.png",
+        "min": 0.2,
+        "max": 9.2,
+        "mean": 1.6,
+        "median": 1.3
+      },
+      "05": {
+        "month": 5,
+        "png": "/dados/chirps/2025/chirps_2025_05.png",
+        "min": 1.7,
+        "max": 124.3,
+        "mean": 24.9,
+        "median": 18.7
+      },
+      "06": {
+        "month": 6,
+        "png": "/dados/chirps/2025/chirps_2025_06.png",
+        "min": 47.8,
+        "max": 210.6,
+        "mean": 128.0,
+        "median": 124.2
+      },
+      "07": {
+        "month": 7,
+        "png": "/dados/chirps/2025/chirps_2025_07.png",
+        "min": 237.4,
+        "max": 752.7,
+        "mean": 441.3,
+        "median": 421.2
+      },
+      "09": {
+        "month": 9,
+        "png": "/dados/chirps/2025/chirps_2025_09.png",
+        "min": 216.9,
+        "max": 546.6,
+        "mean": 408.6,
+        "median": 424.5
+      },
+      "08": {
+        "month": 8,
+        "png": "/dados/chirps/2025/chirps_2025_08.png",
+        "min": 327.7,
+        "max": 830.5,
+        "mean": 564.6,
+        "median": 574.7
+      },
+      "10": {
+        "month": 10,
+        "png": "/dados/chirps/2025/chirps_2025_10.png",
+        "min": 83.6,
+        "max": 351.7,
+        "mean": 201.9,
+        "median": 199.5
+      },
+      "11": {
+        "month": 11,
+        "png": "/dados/chirps/2025/chirps_2025_11.png",
+        "min": 3.6,
+        "max": 94.0,
+        "mean": 34.4,
+        "median": 30.2
+      },
+      "12": {
+        "month": 12,
+        "png": "/dados/chirps/2025/chirps_2025_12.png",
+        "min": 0.8,
+        "max": 7.3,
+        "mean": 2.5,
+        "median": 2.3
+      }
+    }
+  },
+  "metadata": {
+    "source": "CHIRPS v2.0 Monthly Global Precipitation (1981 - 2025)",
+    "unit": "mm/mês",
+    "interpolation": "Continuous Multiscale Atmospheric Diffusion",
+    "max_scale": 750.0,
+    "intervals": [
+      {
+        "min": 0,
+        "max": 10,
+        "color": "#fffff5",
+        "label": "< 10 mm (Estiagem / Seco)"
+      },
+      {
+        "min": 10,
+        "max": 35,
+        "color": "#e0f3f8",
+        "label": "10 – 35 mm (Baixa Pluviosidade)"
+      },
+      {
+        "min": 35,
+        "max": 75,
+        "color": "#c7e9c0",
+        "label": "35 – 75 mm (Início das Chuvas)"
+      },
+      {
+        "min": 75,
+        "max": 150,
+        "color": "#7bccc4",
+        "label": "75 – 150 mm (Transição)"
+      },
+      {
+        "min": 150,
+        "max": 250,
+        "color": "#43a2ca",
+        "label": "150 – 250 mm (Chuvoso)"
+      },
+      {
+        "min": 250,
+        "max": 380,
+        "color": "#1d91c0",
+        "label": "250 – 380 mm (Chuva Intensa)"
+      },
+      {
+        "min": 380,
+        "max": 520,
+        "color": "#08519c",
+        "label": "380 – 520 mm (Pico Monçónico)"
+      },
+      {
+        "min": 520,
+        "max": 750,
+        "color": "#54278f",
+        "label": "> 520 mm (Máximos Costeiros e Sul)"
+      }
+    ]
+  }
+}
