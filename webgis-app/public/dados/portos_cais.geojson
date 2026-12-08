@@ -1,1 +1,845 @@
-{"type": "FeatureCollection", "name": "portos_cais", "crs": {"type": "name", "properties": {"name": "urn:ogc:crs:OGC:1.3:CRS84"}}, "features": [{"type": "Feature", "properties": {"id": "portos_cais_001", "nome": "Porto Pidjiguiti", "categoria": "Transporte Hidroviário", "tipo": "Porto Marítimo Principal", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.855835, "longitude": -15.578458}, "geometry": {"type": "Point", "coordinates": [-15.578458, 11.855835]}}, {"type": "Feature", "properties": {"id": "portos_cais_002", "nome": "Porto de Bissau", "categoria": "Transporte Hidroviário", "tipo": "Porto Marítimo Principal", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858764, "longitude": -15.575879}, "geometry": {"type": "Point", "coordinates": [-15.575879, 11.858764]}}, {"type": "Feature", "properties": {"id": "portos_cais_003", "nome": "Autoridade Maritima de Cacheu", "categoria": "Transporte Hidroviário", "tipo": "Porto / Terminal Marítimo-Fluvial", "setor": "Cacheu", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.278531, "longitude": -16.16499}, "geometry": {"type": "Point", "coordinates": [-16.16499, 12.278531]}}, {"type": "Feature", "properties": {"id": "portos_cais_004", "nome": "Port Authority - Capitania", "categoria": "Transporte Hidroviário", "tipo": "Porto / Terminal Marítimo-Fluvial", "setor": "São Domingos", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.399286, "longitude": -16.195927}, "geometry": {"type": "Point", "coordinates": [-16.195927, 12.399286]}}, {"type": "Feature", "properties": {"id": "portos_cais_005", "nome": "Porto de Canchungo", "categoria": "Transporte Hidroviário", "tipo": "Porto / Terminal Marítimo-Fluvial", "setor": "Canchungo", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.058068, "longitude": -16.017134}, "geometry": {"type": "Point", "coordinates": [-16.017134, 12.058068]}}, {"type": "Feature", "properties": {"id": "portos_cais_006", "nome": "Porto di Anghane", "categoria": "Transporte Hidroviário", "tipo": "Porto / Terminal Marítimo-Fluvial", "setor": "Uno", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.289433, "longitude": -16.169582}, "geometry": {"type": "Point", "coordinates": [-16.169582, 11.289433]}}, {"type": "Feature", "properties": {"id": "portos_cais_007", "nome": "Porto de Bafatá", "categoria": "Transporte Hidroviário", "tipo": "Porto / Terminal Marítimo-Fluvial", "setor": "Bafatá", "regiao": "Bafatá", "fonte": "OpenStreetMap", "latitude": 12.164153, "longitude": -14.664658}, "geometry": {"type": "Point", "coordinates": [-14.664658, 12.164153]}}, {"type": "Feature", "properties": {"id": "portos_cais_008", "nome": "Ilha de Pecixe", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Caió", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 11.866539, "longitude": -16.075382}, "geometry": {"type": "Point", "coordinates": [-16.075382, 11.866539]}}, {"type": "Feature", "properties": {"id": "portos_cais_009", "nome": "Ilha do Rei", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.855769, "longitude": -15.564716}, "geometry": {"type": "Point", "coordinates": [-15.564716, 11.855769]}}, {"type": "Feature", "properties": {"id": "portos_cais_010", "nome": "São João", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Bolama", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.586274, "longitude": -15.456221}, "geometry": {"type": "Point", "coordinates": [-15.456221, 11.586274]}}, {"type": "Feature", "properties": {"id": "portos_cais_011", "nome": "Bubaque", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Bubaque", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.300029, "longitude": -15.82633}, "geometry": {"type": "Point", "coordinates": [-15.82633, 11.300029]}}, {"type": "Feature", "properties": {"id": "portos_cais_012", "nome": "Bolama", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Bolama", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.579746, "longitude": -15.471073}, "geometry": {"type": "Point", "coordinates": [-15.471073, 11.579746]}}, {"type": "Feature", "properties": {"id": "portos_cais_013", "nome": "Cacine", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Cacine", "regiao": "Tombali", "fonte": "OpenStreetMap", "latitude": 11.131508, "longitude": -15.023309}, "geometry": {"type": "Point", "coordinates": [-15.023309, 11.131508]}}, {"type": "Feature", "properties": {"id": "portos_cais_014", "nome": "Farim", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Farim", "regiao": "Oio", "fonte": "OpenStreetMap", "latitude": 12.479382, "longitude": -15.222096}, "geometry": {"type": "Point", "coordinates": [-15.222096, 12.479382]}}, {"type": "Feature", "properties": {"id": "portos_cais_015", "nome": "Catió", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Catió", "regiao": "Tombali", "fonte": "OpenStreetMap", "latitude": 11.269687, "longitude": -15.281253}, "geometry": {"type": "Point", "coordinates": [-15.281253, 11.269687]}}, {"type": "Feature", "properties": {"id": "portos_cais_016", "nome": "Komo", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Komo", "regiao": "Tombali", "fonte": "OpenStreetMap", "latitude": 11.23787, "longitude": -15.299586}, "geometry": {"type": "Point", "coordinates": [-15.299586, 11.23787]}}, {"type": "Feature", "properties": {"id": "portos_cais_017", "nome": "Abu", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Caravela", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.461884, "longitude": -15.909771}, "geometry": {"type": "Point", "coordinates": [-15.909771, 11.461884]}}, {"type": "Feature", "properties": {"id": "portos_cais_018", "nome": "Fulacunda", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Fulacunda", "regiao": "Quinara", "fonte": "OpenStreetMap", "latitude": 11.740501, "longitude": -15.188677}, "geometry": {"type": "Point", "coordinates": [-15.188677, 11.740501]}}, {"type": "Feature", "properties": {"id": "portos_cais_019", "nome": "Old Port", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Bubaque", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.301666, "longitude": -15.8315}, "geometry": {"type": "Point", "coordinates": [-15.8315, 11.301666]}}, {"type": "Feature", "properties": {"id": "portos_cais_020", "nome": "Cais / Travessia (Madina do Boé)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Madina do Boé", "regiao": "Gabu", "fonte": "OpenStreetMap", "latitude": 11.930085, "longitude": -14.213592}, "geometry": {"type": "Point", "coordinates": [-14.213592, 11.930085]}}, {"type": "Feature", "properties": {"id": "portos_cais_021", "nome": "Cais / Travessia (São Domingos)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "São Domingos", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.359941, "longitude": -16.670224}, "geometry": {"type": "Point", "coordinates": [-16.670224, 12.359941]}}, {"type": "Feature", "properties": {"id": "portos_cais_022", "nome": "Cais / Travessia (Galomaro)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Galomaro", "regiao": "Bafatá", "fonte": "OpenStreetMap", "latitude": 12.131219, "longitude": -14.568605}, "geometry": {"type": "Point", "coordinates": [-14.568605, 12.131219]}}, {"type": "Feature", "properties": {"id": "portos_cais_023", "nome": "Cais / Travessia (Mansabá)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Mansabá", "regiao": "Oio", "fonte": "OpenStreetMap", "latitude": 12.420616, "longitude": -15.312611}, "geometry": {"type": "Point", "coordinates": [-15.312611, 12.420616]}}, {"type": "Feature", "properties": {"id": "portos_cais_024", "nome": "Cais / Travessia (Mansabá)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Mansabá", "regiao": "Oio", "fonte": "OpenStreetMap", "latitude": 12.47681, "longitude": -15.222675}, "geometry": {"type": "Point", "coordinates": [-15.222675, 12.47681]}}, {"type": "Feature", "properties": {"id": "portos_cais_025", "nome": "Cais / Travessia (Bedanda)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Bedanda", "regiao": "Tombali", "fonte": "OpenStreetMap", "latitude": 11.362088, "longitude": -15.142023}, "geometry": {"type": "Point", "coordinates": [-15.142023, 11.362088]}}, {"type": "Feature", "properties": {"id": "portos_cais_026", "nome": "Cais / Travessia (Empada)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Empada", "regiao": "Quinara", "fonte": "OpenStreetMap", "latitude": 11.487036, "longitude": -15.199291}, "geometry": {"type": "Point", "coordinates": [-15.199291, 11.487036]}}, {"type": "Feature", "properties": {"id": "portos_cais_027", "nome": "Cais / Travessia (Pitche)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Pitche", "regiao": "Gabu", "fonte": "OpenStreetMap", "latitude": 12.235987, "longitude": -13.898853}, "geometry": {"type": "Point", "coordinates": [-13.898853, 12.235987]}}, {"type": "Feature", "properties": {"id": "portos_cais_028", "nome": "Cais / Travessia (Pitche)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Pitche", "regiao": "Gabu", "fonte": "OpenStreetMap", "latitude": 12.258698, "longitude": -13.697183}, "geometry": {"type": "Point", "coordinates": [-13.697183, 12.258698]}}, {"type": "Feature", "properties": {"id": "portos_cais_029", "nome": "Cais / Travessia (Nhacra)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Nhacra", "regiao": "Oio", "fonte": "OpenStreetMap", "latitude": 11.945101, "longitude": -15.597669}, "geometry": {"type": "Point", "coordinates": [-15.597669, 11.945101]}}, {"type": "Feature", "properties": {"id": "portos_cais_030", "nome": "Cais / Travessia (Catió)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Catió", "regiao": "Tombali", "fonte": "OpenStreetMap", "latitude": 11.320482, "longitude": -15.256613}, "geometry": {"type": "Point", "coordinates": [-15.256613, 11.320482]}}, {"type": "Feature", "properties": {"id": "portos_cais_031", "nome": "Cais / Travessia (Tite)", "categoria": "Transporte Hidroviário", "tipo": "Terminal de Travessia / Balsa", "setor": "Tite", "regiao": "Quinara", "fonte": "OpenStreetMap", "latitude": 11.836364, "longitude": -15.425512}, "geometry": {"type": "Point", "coordinates": [-15.425512, 11.836364]}}, {"type": "Feature", "properties": {"id": "portos_cais_032", "nome": "Cais / Travessia (Bambadinca)", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Bambadinca", "regiao": "Bafatá", "fonte": "OpenStreetMap", "latitude": 11.970309, "longitude": -14.944082}, "geometry": {"type": "Point", "coordinates": [-14.944082, 11.970309]}}, {"type": "Feature", "properties": {"id": "portos_cais_033", "nome": "Cais / Travessia (Fulacunda)", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Fulacunda", "regiao": "Quinara", "fonte": "OpenStreetMap", "latitude": 11.73181, "longitude": -15.262023}, "geometry": {"type": "Point", "coordinates": [-15.262023, 11.73181]}}, {"type": "Feature", "properties": {"id": "portos_cais_034", "nome": "Cais / Travessia (Bubaque)", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Bubaque", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.070734, "longitude": -16.014886}, "geometry": {"type": "Point", "coordinates": [-16.014886, 11.070734]}}, {"type": "Feature", "properties": {"id": "portos_cais_035", "nome": "Cais / Travessia (Bubaque)", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Bubaque", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.073193, "longitude": -16.019445}, "geometry": {"type": "Point", "coordinates": [-16.019445, 11.073193]}}, {"type": "Feature", "properties": {"id": "portos_cais_036", "nome": "Cais / Travessia (Mansoa)", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Mansoa", "regiao": "Oio", "fonte": "OpenStreetMap", "latitude": 11.996078, "longitude": -14.954099}, "geometry": {"type": "Point", "coordinates": [-14.954099, 11.996078]}}, {"type": "Feature", "properties": {"id": "portos_cais_037", "nome": "Cais / Travessia (Cacine)", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Cacine", "regiao": "Tombali", "fonte": "OpenStreetMap", "latitude": 10.913031, "longitude": -15.027451}, "geometry": {"type": "Point", "coordinates": [-15.027451, 10.913031]}}, {"type": "Feature", "properties": {"id": "portos_cais_038", "nome": "Cais / Travessia (Cacine)", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Cacine", "regiao": "Tombali", "fonte": "OpenStreetMap", "latitude": 10.887562, "longitude": -15.067921}, "geometry": {"type": "Point", "coordinates": [-15.067921, 10.887562]}}, {"type": "Feature", "properties": {"id": "portos_cais_039", "nome": "Cais / Travessia (Buba)", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Buba", "regiao": "Quinara", "fonte": "OpenStreetMap", "latitude": 11.618441, "longitude": -15.089486}, "geometry": {"type": "Point", "coordinates": [-15.089486, 11.618441]}}, {"type": "Feature", "properties": {"id": "portos_cais_040", "nome": "Cais / Travessia (Buba)", "categoria": "Transporte Hidroviário", "tipo": "Ponte-Cais / Embarcadouro", "setor": "Buba", "regiao": "Quinara", "fonte": "OpenStreetMap", "latitude": 11.589218, "longitude": -14.992348}, "geometry": {"type": "Point", "coordinates": [-14.992348, 11.589218]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_01",
+        "nome": "Porto Pidjiguiti",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Porto Marítimo Principal",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.855835,
+        "longitude": -15.578458
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.578458,
+          11.855835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_02",
+        "nome": "Porto de Bissau",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Porto Marítimo Principal",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.858764,
+        "longitude": -15.575879
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.575879,
+          11.858764
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_03",
+        "nome": "Autoridade Marítima de Cacheu",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Porto / Terminal Marítimo-Fluvial",
+        "setor": "Cacheu",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.278531,
+        "longitude": -16.16499
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.16499,
+          12.278531
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_04",
+        "nome": "Capitania dos Portos de São Domingos",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Porto / Terminal Marítimo-Fluvial",
+        "setor": "São Domingos",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.399286,
+        "longitude": -16.195927
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.195927,
+          12.399286
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_05",
+        "nome": "Porto de Canchungo",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Porto / Terminal Marítimo-Fluvial",
+        "setor": "Canchungo",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.058068,
+        "longitude": -16.017134
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.017134,
+          12.058068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_06",
+        "nome": "Porto de Anghane",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Porto / Terminal Marítimo-Fluvial",
+        "setor": "Uno",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.289433,
+        "longitude": -16.169582
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.169582,
+          11.289433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_07",
+        "nome": "Porto de Bafatá",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Porto / Terminal Marítimo-Fluvial",
+        "setor": "Bafatá",
+        "regiao": "Bafatá",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.164153,
+        "longitude": -14.664658
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.664658,
+          12.164153
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_08",
+        "nome": "Cais / Terminal da Ilha de Pecixe",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Caió",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.866539,
+        "longitude": -16.075382
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.075382,
+          11.866539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_09",
+        "nome": "Cais / Terminal da Ilha do Rei",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.855769,
+        "longitude": -15.564716
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.564716,
+          11.855769
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_10",
+        "nome": "Cais / Terminal de São João",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Bolama",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.586274,
+        "longitude": -15.456221
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.456221,
+          11.586274
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_11",
+        "nome": "Porto / Terminal de Bubaque",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.300029,
+        "longitude": -15.82633
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.82633,
+          11.300029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_12",
+        "nome": "Porto / Terminal de Bolama",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Bolama",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.579746,
+        "longitude": -15.471073
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.471073,
+          11.579746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_13",
+        "nome": "Porto / Terminal de Cacine",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Cacine",
+        "regiao": "Tombali",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.131508,
+        "longitude": -15.023309
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.023309,
+          11.131508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_14",
+        "nome": "Porto Fluvial de Farim",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Farim",
+        "regiao": "Oio",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.479382,
+        "longitude": -15.222096
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.222096,
+          12.479382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_15",
+        "nome": "Porto / Terminal de Catió",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Catió",
+        "regiao": "Tombali",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.269687,
+        "longitude": -15.281253
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.281253,
+          11.269687
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_16",
+        "nome": "Cais / Terminal de Komo",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Komo",
+        "regiao": "Tombali",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.23787,
+        "longitude": -15.299586
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.299586,
+          11.23787
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_17",
+        "nome": "Cais / Terminal de Abu (Formosa)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Caravela",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.461884,
+        "longitude": -15.909771
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.909771,
+          11.461884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_18",
+        "nome": "Ponte-Cais de Fulacunda",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Fulacunda",
+        "regiao": "Quinara",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.740501,
+        "longitude": -15.188677
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.188677,
+          11.740501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_19",
+        "nome": "Porto Antigo de Bubaque",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.301666,
+        "longitude": -15.8315
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.8315,
+          11.301666
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_20",
+        "nome": "Cais / Travessia — Setor de Madina do Boé (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Madina do Boé",
+        "regiao": "Gabu",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.930085,
+        "longitude": -14.213592
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.213592,
+          11.930085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_21",
+        "nome": "Cais / Travessia — Setor de São Domingos (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "São Domingos",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.359941,
+        "longitude": -16.670224
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.670224,
+          12.359941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_22",
+        "nome": "Cais / Travessia — Setor de Galomaro (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Galomaro",
+        "regiao": "Bafatá",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.131219,
+        "longitude": -14.568605
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.568605,
+          12.131219
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_23",
+        "nome": "Cais / Travessia — Setor de Mansabá (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Mansabá",
+        "regiao": "Oio",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.420616,
+        "longitude": -15.312611
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.312611,
+          12.420616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_24",
+        "nome": "Cais / Travessia — Setor de Mansabá (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Mansabá",
+        "regiao": "Oio",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.47681,
+        "longitude": -15.222675
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.222675,
+          12.47681
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_25",
+        "nome": "Cais / Travessia — Setor de Bedanda (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Bedanda",
+        "regiao": "Tombali",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.362088,
+        "longitude": -15.142023
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.142023,
+          11.362088
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_26",
+        "nome": "Cais / Travessia — Setor de Empada (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Empada",
+        "regiao": "Quinara",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.487036,
+        "longitude": -15.199291
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.199291,
+          11.487036
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_27",
+        "nome": "Cais / Travessia — Setor de Pitche (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Pitche",
+        "regiao": "Gabu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.235987,
+        "longitude": -13.898853
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.898853,
+          12.235987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_28",
+        "nome": "Cais / Travessia — Setor de Pitche (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Pitche",
+        "regiao": "Gabu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.258698,
+        "longitude": -13.697183
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.697183,
+          12.258698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_29",
+        "nome": "Cais / Travessia — Setor de Nhacra (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Nhacra",
+        "regiao": "Oio",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.945101,
+        "longitude": -15.597669
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.597669,
+          11.945101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_30",
+        "nome": "Cais / Travessia — Setor de Catió (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Catió",
+        "regiao": "Tombali",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.320482,
+        "longitude": -15.256613
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.256613,
+          11.320482
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_31",
+        "nome": "Cais / Travessia — Setor de Tite (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Terminal de Travessia / Balsa",
+        "setor": "Tite",
+        "regiao": "Quinara",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.836364,
+        "longitude": -15.425512
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.425512,
+          11.836364
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_32",
+        "nome": "Cais / Travessia — Setor de Bambadinca (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Bambadinca",
+        "regiao": "Bafatá",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.970309,
+        "longitude": -14.944082
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.944082,
+          11.970309
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_33",
+        "nome": "Cais / Travessia — Setor de Fulacunda (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Fulacunda",
+        "regiao": "Quinara",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.73181,
+        "longitude": -15.262023
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.262023,
+          11.73181
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_34",
+        "nome": "Cais / Travessia — Setor de Bubaque (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.070734,
+        "longitude": -16.014886
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.014886,
+          11.070734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_35",
+        "nome": "Cais / Travessia — Setor de Bubaque (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.073193,
+        "longitude": -16.019445
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.019445,
+          11.073193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_36",
+        "nome": "Cais / Travessia — Setor de Mansoa (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Mansoa",
+        "regiao": "Oio",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.996078,
+        "longitude": -14.954099
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.954099,
+          11.996078
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_37",
+        "nome": "Cais / Travessia — Setor de Cacine (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Cacine",
+        "regiao": "Tombali",
+        "fonte": "OpenStreetMap",
+        "latitude": 10.913031,
+        "longitude": -15.027451
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.027451,
+          10.913031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_38",
+        "nome": "Cais / Travessia — Setor de Cacine (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Cacine",
+        "regiao": "Tombali",
+        "fonte": "OpenStreetMap",
+        "latitude": 10.887562,
+        "longitude": -15.067921
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.067921,
+          10.887562
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_39",
+        "nome": "Cais / Travessia — Setor de Buba (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Buba",
+        "regiao": "Quinara",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.618441,
+        "longitude": -15.089486
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.089486,
+          11.618441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "porto_40",
+        "nome": "Cais / Travessia — Setor de Buba (necessita confirmação)",
+        "categoria": "Transporte Hidroviário",
+        "tipo": "Ponte-Cais / Embarcadouro",
+        "setor": "Buba",
+        "regiao": "Quinara",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.589218,
+        "longitude": -14.992348
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.992348,
+          11.589218
+        ]
+      }
+    }
+  ]
+}

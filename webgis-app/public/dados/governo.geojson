@@ -1,1 +1,1589 @@
-{"type": "FeatureCollection", "name": "governo", "crs": {"type": "name", "properties": {"name": "urn:ogc:crs:OGC:1.3:CRS84"}}, "features": [{"type": "Feature", "properties": {"id": "gov_01", "nome": "Palácio do Governo", "categoria": "Governo", "tipo": "Sede do Poder Executivo / Ministérios", "descricao": "Sede dos principais ministérios e órgãos do poder executivo da República da Guiné-Bissau.", "setor": "Bissau", "regiao": "Setor Autónomo de Bissau", "fonte": "Geoportal / OpenStreetMap", "latitude": 11.874454, "longitude": -15.634431}, "geometry": {"type": "Point", "coordinates": [-15.634431, 11.874454]}}, {"type": "Feature", "properties": {"id": "governo_002", "nome": "Ministério da Função Pública,Trabalho e Modernização do Estado", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.862385, "longitude": -15.585093}, "geometry": {"type": "Point", "coordinates": [-15.585093, 11.862385]}}, {"type": "Feature", "properties": {"id": "governo_003", "nome": "Ministério Administração Pública Trabalho", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.861041, "longitude": -15.58399}, "geometry": {"type": "Point", "coordinates": [-15.58399, 11.861041]}}, {"type": "Feature", "properties": {"id": "governo_004", "nome": "Ministério Negócios Estrangeiros", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.862814, "longitude": -15.58354}, "geometry": {"type": "Point", "coordinates": [-15.58354, 11.862814]}}, {"type": "Feature", "properties": {"id": "governo_005", "nome": "Ministério Administração Interna", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.857797, "longitude": -15.584418}, "geometry": {"type": "Point", "coordinates": [-15.584418, 11.857797]}}, {"type": "Feature", "properties": {"id": "governo_006", "nome": "Ministerio da Saude Publica", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.865575, "longitude": -15.587087}, "geometry": {"type": "Point", "coordinates": [-15.587087, 11.865575]}}, {"type": "Feature", "properties": {"id": "governo_007", "nome": "Ministério Transportes", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.85827, "longitude": -15.578974}, "geometry": {"type": "Point", "coordinates": [-15.578974, 11.85827]}}, {"type": "Feature", "properties": {"id": "governo_008", "nome": "Ministério da Justiça", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858941, "longitude": -15.580552}, "geometry": {"type": "Point", "coordinates": [-15.580552, 11.858941]}}, {"type": "Feature", "properties": {"id": "governo_009", "nome": "Ministerio das pescas", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.860944, "longitude": -15.582942}, "geometry": {"type": "Point", "coordinates": [-15.582942, 11.860944]}}, {"type": "Feature", "properties": {"id": "governo_010", "nome": "Ministério Educação", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.862607, "longitude": -15.588319}, "geometry": {"type": "Point", "coordinates": [-15.588319, 11.862607]}}, {"type": "Feature", "properties": {"id": "governo_011", "nome": "Ministério Finanças", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858543, "longitude": -15.581158}, "geometry": {"type": "Point", "coordinates": [-15.581158, 11.858543]}}, {"type": "Feature", "properties": {"id": "governo_012", "nome": "Ministério Comércio", "categoria": "Governo", "tipo": "Ministério", "descricao": "Ministério localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858694, "longitude": -15.578364}, "geometry": {"type": "Point", "coordinates": [-15.578364, 11.858694]}}, {"type": "Feature", "properties": {"id": "governo_013", "nome": "Administração do Setor de Canchungo", "categoria": "Governo", "tipo": "Administração / Câmara Municipal", "descricao": "Administração / Câmara Municipal localizado no setor de Canchungo.", "setor": "Canchungo", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.062537, "longitude": -16.025062}, "geometry": {"type": "Point", "coordinates": [-16.025062, 12.062537]}}, {"type": "Feature", "properties": {"id": "governo_014", "nome": "Administração do Setor de Bula", "categoria": "Governo", "tipo": "Administração / Câmara Municipal", "descricao": "Administração / Câmara Municipal localizado no setor de Bula.", "setor": "Bula", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.1042, "longitude": -15.70976}, "geometry": {"type": "Point", "coordinates": [-15.70976, 12.1042]}}, {"type": "Feature", "properties": {"id": "governo_015", "nome": "Câmara Municipal de Bissau", "categoria": "Governo", "tipo": "Administração / Câmara Municipal", "descricao": "Administração / Câmara Municipal localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.864329, "longitude": -15.58719}, "geometry": {"type": "Point", "coordinates": [-15.58719, 11.864329]}}, {"type": "Feature", "properties": {"id": "governo_016", "nome": "Supremo Tribunal Justiça", "categoria": "Governo", "tipo": "Tribunal / Justiça", "descricao": "Tribunal / Justiça localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858823, "longitude": -15.578382}, "geometry": {"type": "Point", "coordinates": [-15.578382, 11.858823]}}, {"type": "Feature", "properties": {"id": "governo_017", "nome": "Tribunal regional", "categoria": "Governo", "tipo": "Tribunal / Justiça", "descricao": "Tribunal / Justiça localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.859164, "longitude": -15.580368}, "geometry": {"type": "Point", "coordinates": [-15.580368, 11.859164]}}, {"type": "Feature", "properties": {"id": "governo_018", "nome": "Directoria Nacional de Policia Judiciaria", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.859342, "longitude": -15.58535}, "geometry": {"type": "Point", "coordinates": [-15.58535, 11.859342]}}, {"type": "Feature", "properties": {"id": "governo_019", "nome": "Embaixada da República Popular da China", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.861504, "longitude": -15.624817}, "geometry": {"type": "Point", "coordinates": [-15.624817, 11.861504]}}, {"type": "Feature", "properties": {"id": "governo_020", "nome": "Embaixada de Marocos na Guine Bissau", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.860092, "longitude": -15.613056}, "geometry": {"type": "Point", "coordinates": [-15.613056, 11.860092]}}, {"type": "Feature", "properties": {"id": "governo_021", "nome": "Residência Cônsul Honorário Bélgica", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.83491, "longitude": -15.59394}, "geometry": {"type": "Point", "coordinates": [-15.59394, 11.83491]}}, {"type": "Feature", "properties": {"id": "governo_022", "nome": "Direção Regional de Saúde de Cacheu", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Canchungo.", "setor": "Canchungo", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.064051, "longitude": -16.024773}, "geometry": {"type": "Point", "coordinates": [-16.024773, 12.064051]}}, {"type": "Feature", "properties": {"id": "governo_023", "nome": "Guinea-Conakry embassy (temporary)", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "3-7-2019: Due to renovation the other location was closed. Go in the morning around 10h00. Bring 2 passphotos and 30.000 CFA. Pick up visa in the afternoon (around 15h30). more information: email me www.basidsinga.com", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.836451, "longitude": -15.598496}, "geometry": {"type": "Point", "coordinates": [-15.598496, 11.836451]}}, {"type": "Feature", "properties": {"id": "governo_024", "nome": "Gabinete da Embaixada de Alemanha", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.856236, "longitude": -15.613315}, "geometry": {"type": "Point", "coordinates": [-15.613315, 11.856236]}}, {"type": "Feature", "properties": {"id": "governo_025", "nome": "Pluviometro 2 cafine casa txenata", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bedanda.", "setor": "Bedanda", "regiao": "Tombali", "fonte": "OpenStreetMap", "latitude": 11.213981, "longitude": -15.173437}, "geometry": {"type": "Point", "coordinates": [-15.173437, 11.213981]}}, {"type": "Feature", "properties": {"id": "governo_026", "nome": "Unidade de Crime Transnacionais", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.863363, "longitude": -15.585785}, "geometry": {"type": "Point", "coordinates": [-15.585785, 11.863363]}}, {"type": "Feature", "properties": {"id": "governo_027", "nome": "Embaixada de França em Bissau", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.862439, "longitude": -15.626836}, "geometry": {"type": "Point", "coordinates": [-15.626836, 11.862439]}}, {"type": "Feature", "properties": {"id": "governo_028", "nome": "Consulado & Embaixada Brasil", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858923, "longitude": -15.589423}, "geometry": {"type": "Point", "coordinates": [-15.589423, 11.858923]}}, {"type": "Feature", "properties": {"id": "governo_029", "nome": "Pluviometro 1 cafine txanate", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bedanda.", "setor": "Bedanda", "regiao": "Tombali", "fonte": "OpenStreetMap", "latitude": 11.21403, "longitude": -15.172977}, "geometry": {"type": "Point", "coordinates": [-15.172977, 11.21403]}}, {"type": "Feature", "properties": {"id": "governo_030", "nome": "Agência Consular Cabo Verde", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.8579, "longitude": -15.585739}, "geometry": {"type": "Point", "coordinates": [-15.585739, 11.8579]}}, {"type": "Feature", "properties": {"id": "governo_031", "nome": "Delegação da União Europeia", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.862379, "longitude": -15.625201}, "geometry": {"type": "Point", "coordinates": [-15.625201, 11.862379]}}, {"type": "Feature", "properties": {"id": "governo_032", "nome": "Embaixada da África do Sul", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.86231, "longitude": -15.583895}, "geometry": {"type": "Point", "coordinates": [-15.583895, 11.86231]}}, {"type": "Feature", "properties": {"id": "governo_033", "nome": "immigration office bissau", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858803, "longitude": -15.592769}, "geometry": {"type": "Point", "coordinates": [-15.592769, 11.858803]}}, {"type": "Feature", "properties": {"id": "governo_034", "nome": "Direcao Regional de Saude", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bubaque.", "setor": "Bubaque", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.297863, "longitude": -15.834367}, "geometry": {"type": "Point", "coordinates": [-15.834367, 11.297863]}}, {"type": "Feature", "properties": {"id": "governo_035", "nome": "Cooperação Internacional", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.862913, "longitude": -15.583404}, "geometry": {"type": "Point", "coordinates": [-15.583404, 11.862913]}}, {"type": "Feature", "properties": {"id": "governo_036", "nome": "Estado Maior Força Aérea", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Safim.", "setor": "Safim", "regiao": "Biombo", "fonte": "OpenStreetMap", "latitude": 11.880488, "longitude": -15.65329}, "geometry": {"type": "Point", "coordinates": [-15.65329, 11.880488]}}, {"type": "Feature", "properties": {"id": "governo_037", "nome": "Polícia de Ordem Pública", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Bolama.", "setor": "Bolama", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.578968, "longitude": -15.474458}, "geometry": {"type": "Point", "coordinates": [-15.474458, 11.578968]}}, {"type": "Feature", "properties": {"id": "governo_038", "nome": "Inspeção Geral Finanças", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.861262, "longitude": -15.584216}, "geometry": {"type": "Point", "coordinates": [-15.584216, 11.861262]}}, {"type": "Feature", "properties": {"id": "governo_039", "nome": "Direcção Geral Impostos", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.861088, "longitude": -15.585576}, "geometry": {"type": "Point", "coordinates": [-15.585576, 11.861088]}}, {"type": "Feature", "properties": {"id": "governo_040", "nome": "Pluviometre 1 Blaftchur", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Nhacra.", "setor": "Nhacra", "regiao": "Oio", "fonte": "OpenStreetMap", "latitude": 12.048729, "longitude": -15.473201}, "geometry": {"type": "Point", "coordinates": [-15.473201, 12.048729]}}, {"type": "Feature", "properties": {"id": "governo_041", "nome": "Pluviometre 2 Blaftchur", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Nhacra.", "setor": "Nhacra", "regiao": "Oio", "fonte": "OpenStreetMap", "latitude": 12.048656, "longitude": -15.473676}, "geometry": {"type": "Point", "coordinates": [-15.473676, 12.048656]}}, {"type": "Feature", "properties": {"id": "governo_042", "nome": "N'tchale - pé de mango", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Safim.", "setor": "Safim", "regiao": "Biombo", "fonte": "OpenStreetMap", "latitude": 11.985327, "longitude": -15.659394}, "geometry": {"type": "Point", "coordinates": [-15.659394, 11.985327]}}, {"type": "Feature", "properties": {"id": "governo_043", "nome": "Bubaque Port Authority", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bubaque.", "setor": "Bubaque", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.299593, "longitude": -15.826126}, "geometry": {"type": "Point", "coordinates": [-15.826126, 11.299593]}}, {"type": "Feature", "properties": {"id": "governo_044", "nome": "Embaixada de Portugal", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.861889, "longitude": -15.58736}, "geometry": {"type": "Point", "coordinates": [-15.58736, 11.861889]}}, {"type": "Feature", "properties": {"id": "governo_045", "nome": "Garagem dos bombeiros", "categoria": "Governo", "tipo": "Bombeiros / Proteção Civil", "descricao": "Bombeiros / Proteção Civil localizado no setor de Bolama.", "setor": "Bolama", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.578395, "longitude": -15.473029}, "geometry": {"type": "Point", "coordinates": [-15.473029, 11.578395]}}, {"type": "Feature", "properties": {"id": "governo_046", "nome": "Embaixada de Nigeria", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858966, "longitude": -15.592509}, "geometry": {"type": "Point", "coordinates": [-15.592509, 11.858966]}}, {"type": "Feature", "properties": {"id": "governo_047", "nome": "Embaixada de Senegal", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.862171, "longitude": -15.584452}, "geometry": {"type": "Point", "coordinates": [-15.584452, 11.862171]}}, {"type": "Feature", "properties": {"id": "governo_048", "nome": "Estado Maior Marinha", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.85664, "longitude": -15.581407}, "geometry": {"type": "Point", "coordinates": [-15.581407, 11.85664]}}, {"type": "Feature", "properties": {"id": "governo_049", "nome": "Consul Côte d'Ivoire", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.859323, "longitude": -15.58075}, "geometry": {"type": "Point", "coordinates": [-15.58075, 11.859323]}}, {"type": "Feature", "properties": {"id": "governo_050", "nome": "Policia de Migração", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858989, "longitude": -15.592726}, "geometry": {"type": "Point", "coordinates": [-15.592726, 11.858989]}}, {"type": "Feature", "properties": {"id": "governo_051", "nome": "Bombeiros de Bissau", "categoria": "Governo", "tipo": "Bombeiros / Proteção Civil", "descricao": "Bombeiros / Proteção Civil localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.865192, "longitude": -15.587697}, "geometry": {"type": "Point", "coordinates": [-15.587697, 11.865192]}}, {"type": "Feature", "properties": {"id": "governo_052", "nome": "Nações Unidas PNUD", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.855319, "longitude": -15.584438}, "geometry": {"type": "Point", "coordinates": [-15.584438, 11.855319]}}, {"type": "Feature", "properties": {"id": "governo_053", "nome": "Consolato d'Italia", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.867572, "longitude": -15.586241}, "geometry": {"type": "Point", "coordinates": [-15.586241, 11.867572]}}, {"type": "Feature", "properties": {"id": "governo_054", "nome": "Alfândegas de Gabu", "categoria": "Governo", "tipo": "Alfândega / Migração", "descricao": "Alfândega / Migração localizado no setor de Gabu.", "setor": "Gabu", "regiao": "Gabu", "fonte": "OpenStreetMap", "latitude": 12.283954, "longitude": -14.216489}, "geometry": {"type": "Point", "coordinates": [-14.216489, 12.283954]}}, {"type": "Feature", "properties": {"id": "governo_055", "nome": "Sedz lvia bissora", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissorã.", "setor": "Bissorã", "regiao": "Oio", "fonte": "OpenStreetMap", "latitude": 12.2207, "longitude": -15.44478}, "geometry": {"type": "Point", "coordinates": [-15.44478, 12.2207]}}, {"type": "Feature", "properties": {"id": "governo_056", "nome": "Guinea Consulate", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.86034, "longitude": -15.584438}, "geometry": {"type": "Point", "coordinates": [-15.584438, 11.86034]}}, {"type": "Feature", "properties": {"id": "governo_057", "nome": "Proteçao vegetal", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.868693, "longitude": -15.605576}, "geometry": {"type": "Point", "coordinates": [-15.605576, 11.868693]}}, {"type": "Feature", "properties": {"id": "governo_058", "nome": "Consulado Índia", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.864528, "longitude": -15.583908}, "geometry": {"type": "Point", "coordinates": [-15.583908, 11.864528]}}, {"type": "Feature", "properties": {"id": "governo_059", "nome": "Casa Direitos", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858872, "longitude": -15.578153}, "geometry": {"type": "Point", "coordinates": [-15.578153, 11.858872]}}, {"type": "Feature", "properties": {"id": "governo_060", "nome": "Police Mpack", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de São Domingos.", "setor": "São Domingos", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.452986, "longitude": -16.22839}, "geometry": {"type": "Point", "coordinates": [-16.22839, 12.452986]}}, {"type": "Feature", "properties": {"id": "governo_061", "nome": "Immigration", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de São Domingos.", "setor": "São Domingos", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.449093, "longitude": -16.223006}, "geometry": {"type": "Point", "coordinates": [-16.223006, 12.449093]}}, {"type": "Feature", "properties": {"id": "governo_062", "nome": "Immigracion", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Pitche.", "setor": "Pitche", "regiao": "Gabu", "fonte": "OpenStreetMap", "latitude": 12.322633, "longitude": -13.947904}, "geometry": {"type": "Point", "coordinates": [-13.947904, 12.322633]}}, {"type": "Feature", "properties": {"id": "governo_063", "nome": "Brückenmaut", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Bula.", "setor": "Bula", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.237372, "longitude": -15.75834}, "geometry": {"type": "Point", "coordinates": [-15.75834, 12.237372]}}, {"type": "Feature", "properties": {"id": "governo_064", "nome": "Straßenmaut", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Mansoa.", "setor": "Mansoa", "regiao": "Oio", "fonte": "OpenStreetMap", "latitude": 12.047543, "longitude": -15.333434}, "geometry": {"type": "Point", "coordinates": [-15.333434, 12.047543]}}, {"type": "Feature", "properties": {"id": "governo_065", "nome": "Brückenmaut", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Safim.", "setor": "Safim", "regiao": "Biombo", "fonte": "OpenStreetMap", "latitude": 12.012678, "longitude": -15.686249}, "geometry": {"type": "Point", "coordinates": [-15.686249, 12.012678]}}, {"type": "Feature", "properties": {"id": "governo_066", "nome": "Mauritânia", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.858546, "longitude": -15.5849}, "geometry": {"type": "Point", "coordinates": [-15.5849, 11.858546]}}, {"type": "Feature", "properties": {"id": "governo_067", "nome": "P A I G C", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.864063, "longitude": -15.583642}, "geometry": {"type": "Point", "coordinates": [-15.583642, 11.864063]}}, {"type": "Feature", "properties": {"id": "governo_068", "nome": "UNIOGBIS", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.860657, "longitude": -15.626843}, "geometry": {"type": "Point", "coordinates": [-15.626843, 11.860657]}}, {"type": "Feature", "properties": {"id": "governo_069", "nome": "Russia", "categoria": "Governo", "tipo": "Embaixada / Missão Diplomática", "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.863033, "longitude": -15.627113}, "geometry": {"type": "Point", "coordinates": [-15.627113, 11.863033]}}, {"type": "Feature", "properties": {"id": "governo_070", "nome": "INASA", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.856855, "longitude": -15.615732}, "geometry": {"type": "Point", "coordinates": [-15.615732, 11.856855]}}, {"type": "Feature", "properties": {"id": "governo_071", "nome": "SNLS", "categoria": "Governo", "tipo": "Órgão Público / Administração", "descricao": "Órgão Público / Administração localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.856608, "longitude": -15.616686}, "geometry": {"type": "Point", "coordinates": [-15.616686, 11.856608]}}, {"type": "Feature", "properties": {"id": "governo_072", "nome": "Correios", "categoria": "Governo", "tipo": "Correios", "descricao": "Correios localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.859577, "longitude": -15.581747}, "geometry": {"type": "Point", "coordinates": [-15.581747, 11.859577]}}, {"type": "Feature", "properties": {"id": "governo_073", "nome": "Administração (Nhacra)", "categoria": "Governo", "tipo": "Administração / Câmara Municipal", "descricao": "Administração / Câmara Municipal localizado no setor de Nhacra.", "setor": "Nhacra", "regiao": "Oio", "fonte": "OpenStreetMap", "latitude": 11.959135, "longitude": -15.53857}, "geometry": {"type": "Point", "coordinates": [-15.53857, 11.959135]}}, {"type": "Feature", "properties": {"id": "governo_074", "nome": "Tribunal (Bubaque)", "categoria": "Governo", "tipo": "Tribunal / Justiça", "descricao": "Tribunal / Justiça localizado no setor de Bubaque.", "setor": "Bubaque", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.300287, "longitude": -15.830626}, "geometry": {"type": "Point", "coordinates": [-15.830626, 11.300287]}}, {"type": "Feature", "properties": {"id": "governo_075", "nome": "Polícia (São Domingos)", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de São Domingos.", "setor": "São Domingos", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.450922, "longitude": -16.22652}, "geometry": {"type": "Point", "coordinates": [-16.22652, 12.450922]}}, {"type": "Feature", "properties": {"id": "governo_076", "nome": "Polícia (São Domingos)", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de São Domingos.", "setor": "São Domingos", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.454887, "longitude": -16.230122}, "geometry": {"type": "Point", "coordinates": [-16.230122, 12.454887]}}, {"type": "Feature", "properties": {"id": "governo_077", "nome": "Polícia (Bubaque)", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Bubaque.", "setor": "Bubaque", "regiao": "Bolama / Bijagós", "fonte": "OpenStreetMap", "latitude": 11.299412, "longitude": -15.83109}, "geometry": {"type": "Point", "coordinates": [-15.83109, 11.299412]}}, {"type": "Feature", "properties": {"id": "governo_078", "nome": "Polícia (Bissau)", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Bissau.", "setor": "Bissau", "regiao": "Setor Autônomo de Bissau", "fonte": "OpenStreetMap", "latitude": 11.850318, "longitude": -15.601697}, "geometry": {"type": "Point", "coordinates": [-15.601697, 11.850318]}}, {"type": "Feature", "properties": {"id": "governo_079", "nome": "Polícia (Pitche)", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Pitche.", "setor": "Pitche", "regiao": "Gabu", "fonte": "OpenStreetMap", "latitude": 12.426421, "longitude": -13.633599}, "geometry": {"type": "Point", "coordinates": [-13.633599, 12.426421]}}, {"type": "Feature", "properties": {"id": "governo_080", "nome": "Polícia (Quebo)", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Quebo.", "setor": "Quebo", "regiao": "Tombali", "fonte": "OpenStreetMap", "latitude": 11.540915, "longitude": -14.811639}, "geometry": {"type": "Point", "coordinates": [-14.811639, 11.540915]}}, {"type": "Feature", "properties": {"id": "governo_081", "nome": "Polícia (Safim)", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Safim.", "setor": "Safim", "regiao": "Biombo", "fonte": "OpenStreetMap", "latitude": 11.889446, "longitude": -15.649294}, "geometry": {"type": "Point", "coordinates": [-15.649294, 11.889446]}}, {"type": "Feature", "properties": {"id": "governo_082", "nome": "Polícia (Safim)", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Safim.", "setor": "Safim", "regiao": "Biombo", "fonte": "OpenStreetMap", "latitude": 11.943275, "longitude": -15.646835}, "geometry": {"type": "Point", "coordinates": [-15.646835, 11.943275]}}, {"type": "Feature", "properties": {"id": "governo_083", "nome": "Polícia (Bula)", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Bula.", "setor": "Bula", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.113278, "longitude": -15.702445}, "geometry": {"type": "Point", "coordinates": [-15.702445, 12.113278]}}, {"type": "Feature", "properties": {"id": "governo_084", "nome": "Polícia (Bula)", "categoria": "Governo", "tipo": "Polícia / Ordem Pública", "descricao": "Polícia / Ordem Pública localizado no setor de Bula.", "setor": "Bula", "regiao": "Cacheu", "fonte": "OpenStreetMap", "latitude": 12.019149, "longitude": -15.692626}, "geometry": {"type": "Point", "coordinates": [-15.692626, 12.019149]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_01",
+        "nome": "Palácio do Governo",
+        "categoria": "Governo",
+        "tipo": "Sede do Poder Executivo / Ministérios",
+        "descricao": "Sede dos principais ministérios e órgãos do poder executivo da República da Guiné-Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "Geoportal / OpenStreetMap",
+        "latitude": 11.874454,
+        "longitude": -15.634431
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.634431,
+          11.874454
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_02",
+        "nome": "Ministério da Função Pública, Trabalho e Modernização Administrativa",
+        "categoria": "Governo",
+        "tipo": "Ministério",
+        "descricao": "Ministério localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.862385,
+        "longitude": -15.585093
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.585093,
+          11.862385
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_03",
+        "nome": "Ministério dos Negócios Estrangeiros, Cooperação Internacional e das Comunidades",
+        "categoria": "Governo",
+        "tipo": "Ministério",
+        "descricao": "Ministério localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.862814,
+        "longitude": -15.58354
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.58354,
+          11.862814
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_04",
+        "nome": "Ministério da Administração Interna",
+        "categoria": "Governo",
+        "tipo": "Ministério",
+        "descricao": "Ministério localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.857797,
+        "longitude": -15.584418
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.584418,
+          11.857797
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_05",
+        "nome": "Ministério da Saúde Pública (MINSAP)",
+        "categoria": "Governo",
+        "tipo": "Ministério",
+        "descricao": "Ministério localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.865575,
+        "longitude": -15.587087
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.587087,
+          11.865575
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_06",
+        "nome": "Ministério dos Transportes e Comunicações",
+        "categoria": "Governo",
+        "tipo": "Ministério",
+        "descricao": "Ministério localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.85827,
+        "longitude": -15.578974
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.578974,
+          11.85827
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_07",
+        "nome": "Ministério da Justiça e dos Direitos Humanos",
+        "categoria": "Governo",
+        "tipo": "Ministério",
+        "descricao": "Ministério localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.858941,
+        "longitude": -15.580552
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.580552,
+          11.858941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_08",
+        "nome": "Ministério das Pescas e Economia Marítima",
+        "categoria": "Governo",
+        "tipo": "Ministério",
+        "descricao": "Ministério localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.860944,
+        "longitude": -15.582942
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.582942,
+          11.860944
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_09",
+        "nome": "Ministério da Educação Nacional, Ensino Superior e Ciência",
+        "categoria": "Governo",
+        "tipo": "Ministério",
+        "descricao": "Ministério localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.862607,
+        "longitude": -15.588319
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.588319,
+          11.862607
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_10",
+        "nome": "Ministério das Finanças",
+        "categoria": "Governo",
+        "tipo": "Ministério",
+        "descricao": "Ministério localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.858543,
+        "longitude": -15.581158
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.581158,
+          11.858543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_11",
+        "nome": "Ministério do Comércio, Indústria, Turismo e Artesanato",
+        "categoria": "Governo",
+        "tipo": "Ministério",
+        "descricao": "Ministério localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.858694,
+        "longitude": -15.578364
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.578364,
+          11.858694
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_12",
+        "nome": "Administração do Setor de Canchungo",
+        "categoria": "Governo",
+        "tipo": "Administração / Câmara Municipal",
+        "descricao": "Administração / Câmara Municipal localizado no setor de Canchungo.",
+        "setor": "Canchungo",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.062537,
+        "longitude": -16.025062
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.025062,
+          12.062537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_13",
+        "nome": "Administração do Setor de Bula",
+        "categoria": "Governo",
+        "tipo": "Administração / Câmara Municipal",
+        "descricao": "Administração / Câmara Municipal localizado no setor de Bula.",
+        "setor": "Bula",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.1042,
+        "longitude": -15.70976
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.70976,
+          12.1042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_14",
+        "nome": "Câmara Municipal de Bissau",
+        "categoria": "Governo",
+        "tipo": "Administração / Câmara Municipal",
+        "descricao": "Administração / Câmara Municipal localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.864329,
+        "longitude": -15.58719
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.58719,
+          11.864329
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_15",
+        "nome": "Supremo Tribunal de Justiça",
+        "categoria": "Governo",
+        "tipo": "Tribunal / Justiça",
+        "descricao": "Tribunal / Justiça localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.858823,
+        "longitude": -15.578382
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.578382,
+          11.858823
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_16",
+        "nome": "Tribunal Regional de Bissau",
+        "categoria": "Governo",
+        "tipo": "Tribunal / Justiça",
+        "descricao": "Tribunal / Justiça localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.859164,
+        "longitude": -15.580368
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.580368,
+          11.859164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_17",
+        "nome": "Diretoria Nacional da Polícia Judiciária",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.859342,
+        "longitude": -15.58535
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.58535,
+          11.859342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_18",
+        "nome": "Embaixada da República Popular da China",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.861504,
+        "longitude": -15.624817
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.624817,
+          11.861504
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_19",
+        "nome": "Embaixada de Marrocos na Guiné-Bissau",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.860092,
+        "longitude": -15.613056
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.613056,
+          11.860092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_20",
+        "nome": "Residência do Cônsul Honorário da Bélgica",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.83491,
+        "longitude": -15.59394
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.59394,
+          11.83491
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_21",
+        "nome": "Direção Regional de Saúde de Cacheu",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Canchungo.",
+        "setor": "Canchungo",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.064051,
+        "longitude": -16.024773
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.024773,
+          12.064051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_22",
+        "nome": "Embaixada da Guiné-Conacri",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "3-7-2019: Due to renovation the other location was closed. Go in the morning around 10h00. Bring 2 passphotos and 30.000 CFA. Pick up visa in the afternoon (around 15h30). more information: email me www.basidsinga.com",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.836451,
+        "longitude": -15.598496
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.598496,
+          11.836451
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_23",
+        "nome": "Gabinete da Embaixada da Alemanha",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.856236,
+        "longitude": -15.613315
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.613315,
+          11.856236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_24",
+        "nome": "Unidade de Combate ao Crime Transnacional",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.863363,
+        "longitude": -15.585785
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.585785,
+          11.863363
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_25",
+        "nome": "Embaixada de França em Bissau",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.862439,
+        "longitude": -15.626836
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.626836,
+          11.862439
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_26",
+        "nome": "Embaixada e Consulado do Brasil",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.858923,
+        "longitude": -15.589423
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.589423,
+          11.858923
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_27",
+        "nome": "Agência Consular de Cabo Verde",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.8579,
+        "longitude": -15.585739
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.585739,
+          11.8579
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_28",
+        "nome": "Delegação da União Europeia",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.862379,
+        "longitude": -15.625201
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.625201,
+          11.862379
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_29",
+        "nome": "Embaixada da África do Sul",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.86231,
+        "longitude": -15.583895
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.583895,
+          11.86231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_30",
+        "nome": "Direção Regional de Saúde de Bolama / Bijagós",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bubaque.",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.297863,
+        "longitude": -15.834367
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.834367,
+          11.297863
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_31",
+        "nome": "Direção de Cooperação Internacional",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.862913,
+        "longitude": -15.583404
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.583404,
+          11.862913
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_32",
+        "nome": "Estado-Maior da Força Aérea",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Safim.",
+        "setor": "Safim",
+        "regiao": "Biombo",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.880488,
+        "longitude": -15.65329
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.65329,
+          11.880488
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_33",
+        "nome": "Polícia de Ordem Pública",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Bolama.",
+        "setor": "Bolama",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.578968,
+        "longitude": -15.474458
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.474458,
+          11.578968
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_34",
+        "nome": "Inspeção-Geral das Finanças",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.861262,
+        "longitude": -15.584216
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.584216,
+          11.861262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_35",
+        "nome": "Direção-Geral de Contribuições e Impostos",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.861088,
+        "longitude": -15.585576
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.585576,
+          11.861088
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_36",
+        "nome": "Autoridade Portuária de Bubaque",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bubaque.",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.299593,
+        "longitude": -15.826126
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.826126,
+          11.299593
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_37",
+        "nome": "Embaixada de Portugal",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.861889,
+        "longitude": -15.58736
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.58736,
+          11.861889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_38",
+        "nome": "Corpo de Bombeiros de Bolama",
+        "categoria": "Governo",
+        "tipo": "Bombeiros / Proteção Civil",
+        "descricao": "Bombeiros / Proteção Civil localizado no setor de Bolama.",
+        "setor": "Bolama",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.578395,
+        "longitude": -15.473029
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.473029,
+          11.578395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_39",
+        "nome": "Embaixada da Nigéria",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.858966,
+        "longitude": -15.592509
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.592509,
+          11.858966
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_40",
+        "nome": "Embaixada do Senegal",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.862171,
+        "longitude": -15.584452
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.584452,
+          11.862171
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_41",
+        "nome": "Estado-Maior da Armada (Marinha)",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.85664,
+        "longitude": -15.581407
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.581407,
+          11.85664
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_42",
+        "nome": "Consulado da Costa do Marfim",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.859323,
+        "longitude": -15.58075
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.58075,
+          11.859323
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_43",
+        "nome": "Polícia de Migração e Fronteiras",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.858989,
+        "longitude": -15.592726
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.592726,
+          11.858989
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_44",
+        "nome": "Bombeiros de Bissau",
+        "categoria": "Governo",
+        "tipo": "Bombeiros / Proteção Civil",
+        "descricao": "Bombeiros / Proteção Civil localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.865192,
+        "longitude": -15.587697
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.587697,
+          11.865192
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_45",
+        "nome": "Nações Unidas (PNUD)",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.855319,
+        "longitude": -15.584438
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.584438,
+          11.855319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_46",
+        "nome": "Consulado da Itália",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.867572,
+        "longitude": -15.586241
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.586241,
+          11.867572
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_47",
+        "nome": "Alfândegas de Gabu",
+        "categoria": "Governo",
+        "tipo": "Alfândega / Migração",
+        "descricao": "Alfândega / Migração localizado no setor de Gabu.",
+        "setor": "Gabu",
+        "regiao": "Gabu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.283954,
+        "longitude": -14.216489
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.216489,
+          12.283954
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_48",
+        "nome": "Consulado da Guiné-Conacri",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.86034,
+        "longitude": -15.584438
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.584438,
+          11.86034
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_49",
+        "nome": "Serviço de Proteção Vegetal",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.868693,
+        "longitude": -15.605576
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.605576,
+          11.868693
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_50",
+        "nome": "Consulado da Índia",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.864528,
+        "longitude": -15.583908
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.583908,
+          11.864528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_51",
+        "nome": "Casa dos Direitos",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.858872,
+        "longitude": -15.578153
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.578153,
+          11.858872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_52",
+        "nome": "Posto Policial de Mpack",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de São Domingos.",
+        "setor": "São Domingos",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.452986,
+        "longitude": -16.22839
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.22839,
+          12.452986
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_53",
+        "nome": "Posto de Imigração — Setor de São Domingos (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de São Domingos.",
+        "setor": "São Domingos",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.449093,
+        "longitude": -16.223006
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.223006,
+          12.449093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_54",
+        "nome": "Posto de Imigração — Setor de Pitche (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Pitche.",
+        "setor": "Pitche",
+        "regiao": "Gabu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.322633,
+        "longitude": -13.947904
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.947904,
+          12.322633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_55",
+        "nome": "Embaixada da Mauritânia",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.858546,
+        "longitude": -15.5849
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.5849,
+          11.858546
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_56",
+        "nome": "UNIOGBIS",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.860657,
+        "longitude": -15.626843
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.626843,
+          11.860657
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_57",
+        "nome": "Embaixada da Federação Russa",
+        "categoria": "Governo",
+        "tipo": "Embaixada / Missão Diplomática",
+        "descricao": "Embaixada / Missão Diplomática localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.863033,
+        "longitude": -15.627113
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.627113,
+          11.863033
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_58",
+        "nome": "INASA — Instituto Nacional de Saúde Pública",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.856855,
+        "longitude": -15.615732
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.615732,
+          11.856855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_59",
+        "nome": "SNLS — Secretariado Nacional de Luta contra a SIDA",
+        "categoria": "Governo",
+        "tipo": "Órgão Público / Administração",
+        "descricao": "Órgão Público / Administração localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.856608,
+        "longitude": -15.616686
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.616686,
+          11.856608
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_60",
+        "nome": "Correios da Guiné-Bissau",
+        "categoria": "Governo",
+        "tipo": "Correios",
+        "descricao": "Correios localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.859577,
+        "longitude": -15.581747
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.581747,
+          11.859577
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_61",
+        "nome": "Administração — Setor de Nhacra (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Administração / Câmara Municipal",
+        "descricao": "Administração / Câmara Municipal localizado no setor de Nhacra.",
+        "setor": "Nhacra",
+        "regiao": "Oio",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.959135,
+        "longitude": -15.53857
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.53857,
+          11.959135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_62",
+        "nome": "Tribunal — Setor de Bubaque (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Tribunal / Justiça",
+        "descricao": "Tribunal / Justiça localizado no setor de Bubaque.",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.300287,
+        "longitude": -15.830626
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.830626,
+          11.300287
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_63",
+        "nome": "Posto Policial — Setor de São Domingos (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de São Domingos.",
+        "setor": "São Domingos",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.450922,
+        "longitude": -16.22652
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.22652,
+          12.450922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_64",
+        "nome": "Posto Policial — Setor de São Domingos (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de São Domingos.",
+        "setor": "São Domingos",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.454887,
+        "longitude": -16.230122
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.230122,
+          12.454887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_65",
+        "nome": "Posto Policial — Setor de Bubaque (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Bubaque.",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.299412,
+        "longitude": -15.83109
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.83109,
+          11.299412
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_66",
+        "nome": "Posto Policial — Setor de Bissau (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Bissau.",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.850318,
+        "longitude": -15.601697
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.601697,
+          11.850318
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_67",
+        "nome": "Posto Policial — Setor de Pitche (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Pitche.",
+        "setor": "Pitche",
+        "regiao": "Gabu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.426421,
+        "longitude": -13.633599
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.633599,
+          12.426421
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_68",
+        "nome": "Posto Policial — Setor de Quebo (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Quebo.",
+        "setor": "Quebo",
+        "regiao": "Tombali",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.540915,
+        "longitude": -14.811639
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.811639,
+          11.540915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_69",
+        "nome": "Posto Policial — Setor de Safim (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Safim.",
+        "setor": "Safim",
+        "regiao": "Biombo",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.889446,
+        "longitude": -15.649294
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.649294,
+          11.889446
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_70",
+        "nome": "Posto Policial — Setor de Safim (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Safim.",
+        "setor": "Safim",
+        "regiao": "Biombo",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.943275,
+        "longitude": -15.646835
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.646835,
+          11.943275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_71",
+        "nome": "Posto Policial — Setor de Bula (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Bula.",
+        "setor": "Bula",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.113278,
+        "longitude": -15.702445
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.702445,
+          12.113278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gov_72",
+        "nome": "Posto Policial — Setor de Bula (necessita confirmação)",
+        "categoria": "Governo",
+        "tipo": "Polícia / Ordem Pública",
+        "descricao": "Polícia / Ordem Pública localizado no setor de Bula.",
+        "setor": "Bula",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.019149,
+        "longitude": -15.692626
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.692626,
+          12.019149
+        ]
+      }
+    }
+  ]
+}
