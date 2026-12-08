@@ -665,72 +665,6 @@
       "type": "Feature",
       "properties": {
         "id": "cultura_esportes_31",
-        "nome": "Casa da Juventude de Kadignet",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Cultura",
-        "tipo": "Centro Cultural / Artes",
-        "setor": "Cacine",
-        "regiao": "Tombali",
-        "fonte": "OpenStreetMap",
-        "latitude": 10.912576,
-        "longitude": -15.032261
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.032261,
-          10.912576
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_32",
-        "nome": "Casa da Juventude de Katchek",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Cultura",
-        "tipo": "Centro Cultural / Artes",
-        "setor": "Cacine",
-        "regiao": "Tombali",
-        "fonte": "OpenStreetMap",
-        "latitude": 10.887128,
-        "longitude": -15.059515
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.059515,
-          10.887128
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_33",
-        "nome": "Casa da Juventude de Bagadaia",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Cultura",
-        "tipo": "Centro Cultural / Artes",
-        "setor": "Cacine",
-        "regiao": "Tombali",
-        "fonte": "OpenStreetMap",
-        "latitude": 10.947842,
-        "longitude": -14.993377
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -14.993377,
-          10.947842
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_34",
         "nome": "Centro Cultural Português",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Cultura",
@@ -752,7 +686,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_35",
+        "id": "cultura_esportes_32",
         "nome": "Centro Cultural do Brasil",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Cultura",
@@ -774,7 +708,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_36",
+        "id": "cultura_esportes_33",
         "nome": "Painel de Augusto Trigo",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Cultura",
@@ -796,7 +730,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_37",
+        "id": "cultura_esportes_34",
         "nome": "Campo Desportivo Escolar — Setor de Uno (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -818,7 +752,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_38",
+        "id": "cultura_esportes_35",
         "nome": "Campo de Futebol — Setor de Tite (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -840,7 +774,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_39",
+        "id": "cultura_esportes_36",
         "nome": "Campo de Andebol de Bolama",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -862,7 +796,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_40",
+        "id": "cultura_esportes_37",
         "nome": "Campo Desportivo de Meneque",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -884,7 +818,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_41",
+        "id": "cultura_esportes_38",
         "nome": "Campo Desportivo de Ambeno",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -906,7 +840,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_42",
+        "id": "cultura_esportes_39",
         "nome": "Casa Ambiente",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Cultura",
@@ -928,7 +862,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_43",
+        "id": "cultura_esportes_40",
         "nome": "Campo Desportivo de Bine",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -950,7 +884,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_44",
+        "id": "cultura_esportes_41",
         "nome": "Campo Desportivo de Wite",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -972,7 +906,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_45",
+        "id": "cultura_esportes_42",
         "nome": "Cine Bolama",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Cultura",
@@ -994,7 +928,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_46",
+        "id": "cultura_esportes_43",
         "nome": "Cine Mané",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Cultura",
@@ -1016,7 +950,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_47",
+        "id": "cultura_esportes_44",
         "nome": "Campo Desportivo — Setor de Caravela (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -1038,7 +972,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_48",
+        "id": "cultura_esportes_45",
         "nome": "Campo Desportivo — Setor de Caravela (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -1060,7 +994,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_49",
+        "id": "cultura_esportes_46",
         "nome": "Campo Desportivo — Setor de Bubaque (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -1082,7 +1016,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_50",
+        "id": "cultura_esportes_47",
         "nome": "Campo Desportivo — Setor de Bubaque (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -1104,7 +1038,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_51",
+        "id": "cultura_esportes_48",
         "nome": "Fortaleza de São José da Amura (Museu Militar)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Patrimônio Histórico",
@@ -1126,7 +1060,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_52",
+        "id": "cultura_esportes_49",
         "nome": "Estádio / Campo — Setor de São Domingos (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -1148,7 +1082,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_53",
+        "id": "cultura_esportes_50",
         "nome": "Estádio / Campo — Setor de Bissau (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Esporte",
@@ -1170,7 +1104,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_54",
+        "id": "cultura_esportes_51",
         "nome": "Centro Cultural — Setor de Bubaque (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Cultura",
@@ -1192,7 +1126,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_55",
+        "id": "cultura_esportes_52",
         "nome": "Espaço Cultural — Setor de Bissau (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Cultura",
@@ -1214,7 +1148,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_56",
+        "id": "cultura_esportes_53",
         "nome": "Espaço Cultural — Setor de Bafatá (necessita confirmação)",
         "categoria": "Cultura e Esportes",
         "subcategoria": "Cultura",

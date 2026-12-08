@@ -379,50 +379,6 @@
       "type": "Feature",
       "properties": {
         "id": "educacao_18",
-        "nome": "Escola de Kadignet",
-        "categoria": "Educação",
-        "tipo": "Escola / Ensino Básico e Secundário",
-        "operador": "",
-        "setor": "Cacine",
-        "regiao": "Tombali",
-        "fonte": "OpenStreetMap",
-        "latitude": 10.912584,
-        "longitude": -15.031994
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.031994,
-          10.912584
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "educacao_19",
-        "nome": "Escola de Katchek",
-        "categoria": "Educação",
-        "tipo": "Escola / Ensino Básico e Secundário",
-        "operador": "",
-        "setor": "Cacine",
-        "regiao": "Tombali",
-        "fonte": "OpenStreetMap",
-        "latitude": 10.888182,
-        "longitude": -15.059469
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.059469,
-          10.888182
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "educacao_20",
         "nome": "Escola Católica de Bissau",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -444,7 +400,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_21",
+        "id": "educacao_19",
         "nome": "Escola Elia",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -466,7 +422,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_22",
+        "id": "educacao_20",
         "nome": "Escola Normal Superior Tchico Té (ENSTT)",
         "categoria": "Educação",
         "tipo": "Ensino Superior / Pesquisa",
@@ -488,7 +444,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_23",
+        "id": "educacao_21",
         "nome": "Universidade Jean Piaget da Guiné-Bissau (UniPiaget)",
         "categoria": "Educação",
         "tipo": "Ensino Superior / Pesquisa",
@@ -510,7 +466,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_24",
+        "id": "educacao_22",
         "nome": "Escola — Setor de São Domingos (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -532,7 +488,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_25",
+        "id": "educacao_23",
         "nome": "Escola — Setor de Quinhamel (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -554,7 +510,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_26",
+        "id": "educacao_24",
         "nome": "Escola — Setor de Bedanda (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -576,7 +532,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_27",
+        "id": "educacao_25",
         "nome": "Escola — Setor de Bissorã (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -598,7 +554,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_28",
+        "id": "educacao_26",
         "nome": "Escola — Setor de Bedanda (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -620,7 +576,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_29",
+        "id": "educacao_27",
         "nome": "Escola — Setor de Bubaque (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -642,7 +598,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_30",
+        "id": "educacao_28",
         "nome": "Escola — Setor de Bubaque (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -664,7 +620,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_31",
+        "id": "educacao_29",
         "nome": "Escola — Setor de Bubaque (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -686,7 +642,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_32",
+        "id": "educacao_30",
         "nome": "Escola — Setor de Bedanda (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -708,7 +664,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_33",
+        "id": "educacao_31",
         "nome": "Escola — Setor de Bissau (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -730,7 +686,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_34",
+        "id": "educacao_32",
         "nome": "Escola — Setor de Bissau (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -752,73 +708,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_35",
-        "nome": "Escola — Setor de Pitche (necessita confirmação)",
-        "categoria": "Educação",
-        "tipo": "Escola / Ensino Básico e Secundário",
-        "operador": "",
-        "setor": "Pitche",
-        "regiao": "Gabu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.422674,
-        "longitude": -13.631284
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -13.631284,
-          12.422674
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "educacao_36",
-        "nome": "Escola — Setor de Cacine (necessita confirmação)",
-        "categoria": "Educação",
-        "tipo": "Escola / Ensino Básico e Secundário",
-        "operador": "",
-        "setor": "Cacine",
-        "regiao": "Tombali",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.175354,
-        "longitude": -14.840913
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -14.840913,
-          11.175354
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "educacao_37",
-        "nome": "Escola — Setor de Pirada (necessita confirmação)",
-        "categoria": "Educação",
-        "tipo": "Escola / Ensino Básico e Secundário",
-        "operador": "",
-        "setor": "Pirada",
-        "regiao": "Gabu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.683953,
-        "longitude": -14.126956
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -14.126956,
-          12.683953
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "educacao_38",
+        "id": "educacao_33",
         "nome": "Escola — Setor de Bafatá (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -840,7 +730,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_39",
+        "id": "educacao_34",
         "nome": "Escola — Setor de Bigene (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -862,7 +752,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_40",
+        "id": "educacao_35",
         "nome": "Escola — Setor de Bigene (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -884,7 +774,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_41",
+        "id": "educacao_36",
         "nome": "Escola — Setor de Empada (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -906,7 +796,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_42",
+        "id": "educacao_37",
         "nome": "Escola — Setor de Nhacra (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -928,7 +818,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_43",
+        "id": "educacao_38",
         "nome": "Escola — Setor de Nhacra (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -950,7 +840,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_44",
+        "id": "educacao_39",
         "nome": "Escola — Setor de Farim (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -972,7 +862,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_45",
+        "id": "educacao_40",
         "nome": "Escola — Setor de Catió (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -994,7 +884,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_46",
+        "id": "educacao_41",
         "nome": "Escola — Setor de Catió (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -1016,7 +906,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_47",
+        "id": "educacao_42",
         "nome": "Escola — Setor de Quebo (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -1038,7 +928,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_48",
+        "id": "educacao_43",
         "nome": "Escola — Setor de Catió (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -1060,7 +950,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_49",
+        "id": "educacao_44",
         "nome": "Escola — Setor de Caió (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -1082,7 +972,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_50",
+        "id": "educacao_45",
         "nome": "Escola — Setor de Caió (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -1104,7 +994,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_51",
+        "id": "educacao_46",
         "nome": "Escola — Setor de Buba (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -1126,7 +1016,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_52",
+        "id": "educacao_47",
         "nome": "Escola — Setor de Komo (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -1148,7 +1038,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_53",
+        "id": "educacao_48",
         "nome": "Escola — Setor de Buba (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",
@@ -1170,7 +1060,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "educacao_54",
+        "id": "educacao_49",
         "nome": "Escola — Setor de Uno (necessita confirmação)",
         "categoria": "Educação",
         "tipo": "Escola / Ensino Básico e Secundário",

@@ -1127,28 +1127,6 @@
       "type": "Feature",
       "properties": {
         "id": "gov_52",
-        "nome": "Posto Policial de Mpack",
-        "categoria": "Governo",
-        "tipo": "Polícia / Ordem Pública",
-        "descricao": "Polícia / Ordem Pública localizado no setor de São Domingos.",
-        "setor": "São Domingos",
-        "regiao": "Cacheu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.452986,
-        "longitude": -16.22839
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -16.22839,
-          12.452986
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "gov_53",
         "nome": "Posto de Imigração — Setor de São Domingos (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Polícia / Ordem Pública",
@@ -1170,7 +1148,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_54",
+        "id": "gov_53",
         "nome": "Posto de Imigração — Setor de Pitche (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Polícia / Ordem Pública",
@@ -1192,7 +1170,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_55",
+        "id": "gov_54",
         "nome": "Embaixada da Mauritânia",
         "categoria": "Governo",
         "tipo": "Embaixada / Missão Diplomática",
@@ -1214,7 +1192,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_56",
+        "id": "gov_55",
         "nome": "UNIOGBIS",
         "categoria": "Governo",
         "tipo": "Órgão Público / Administração",
@@ -1236,7 +1214,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_57",
+        "id": "gov_56",
         "nome": "Embaixada da Federação Russa",
         "categoria": "Governo",
         "tipo": "Embaixada / Missão Diplomática",
@@ -1258,7 +1236,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_58",
+        "id": "gov_57",
         "nome": "INASA — Instituto Nacional de Saúde Pública",
         "categoria": "Governo",
         "tipo": "Órgão Público / Administração",
@@ -1280,7 +1258,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_59",
+        "id": "gov_58",
         "nome": "SNLS — Secretariado Nacional de Luta contra a SIDA",
         "categoria": "Governo",
         "tipo": "Órgão Público / Administração",
@@ -1302,7 +1280,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_60",
+        "id": "gov_59",
         "nome": "Correios da Guiné-Bissau",
         "categoria": "Governo",
         "tipo": "Correios",
@@ -1324,7 +1302,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_61",
+        "id": "gov_60",
         "nome": "Administração — Setor de Nhacra (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Administração / Câmara Municipal",
@@ -1346,7 +1324,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_62",
+        "id": "gov_61",
         "nome": "Tribunal — Setor de Bubaque (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Tribunal / Justiça",
@@ -1368,7 +1346,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_63",
+        "id": "gov_62",
         "nome": "Posto Policial — Setor de São Domingos (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Polícia / Ordem Pública",
@@ -1390,29 +1368,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_64",
-        "nome": "Posto Policial — Setor de São Domingos (necessita confirmação)",
-        "categoria": "Governo",
-        "tipo": "Polícia / Ordem Pública",
-        "descricao": "Polícia / Ordem Pública localizado no setor de São Domingos.",
-        "setor": "São Domingos",
-        "regiao": "Cacheu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.454887,
-        "longitude": -16.230122
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -16.230122,
-          12.454887
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "gov_65",
+        "id": "gov_63",
         "nome": "Posto Policial — Setor de Bubaque (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Polícia / Ordem Pública",
@@ -1434,7 +1390,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_66",
+        "id": "gov_64",
         "nome": "Posto Policial — Setor de Bissau (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Polícia / Ordem Pública",
@@ -1456,29 +1412,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_67",
-        "nome": "Posto Policial — Setor de Pitche (necessita confirmação)",
-        "categoria": "Governo",
-        "tipo": "Polícia / Ordem Pública",
-        "descricao": "Polícia / Ordem Pública localizado no setor de Pitche.",
-        "setor": "Pitche",
-        "regiao": "Gabu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.426421,
-        "longitude": -13.633599
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -13.633599,
-          12.426421
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "gov_68",
+        "id": "gov_65",
         "nome": "Posto Policial — Setor de Quebo (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Polícia / Ordem Pública",
@@ -1500,7 +1434,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_69",
+        "id": "gov_66",
         "nome": "Posto Policial — Setor de Safim (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Polícia / Ordem Pública",
@@ -1522,7 +1456,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_70",
+        "id": "gov_67",
         "nome": "Posto Policial — Setor de Safim (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Polícia / Ordem Pública",
@@ -1544,7 +1478,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_71",
+        "id": "gov_68",
         "nome": "Posto Policial — Setor de Bula (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Polícia / Ordem Pública",
@@ -1566,7 +1500,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "gov_72",
+        "id": "gov_69",
         "nome": "Posto Policial — Setor de Bula (necessita confirmação)",
         "categoria": "Governo",
         "tipo": "Polícia / Ordem Pública",

@@ -143,29 +143,6 @@
       "type": "Feature",
       "properties": {
         "id": "saude_07",
-        "nome": "Centro de Saúde de Kadignet",
-        "categoria": "Saúde",
-        "tipo": "Centro / Posto de Saúde",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Cacine",
-        "regiao": "Tombali",
-        "fonte": "OpenStreetMap",
-        "latitude": 10.912558,
-        "longitude": -15.030696
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.030696,
-          10.912558
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_08",
         "nome": "Hospital Raoul Follereau",
         "categoria": "Saúde",
         "tipo": "Hospital",
@@ -188,7 +165,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_09",
+        "id": "saude_08",
         "nome": "Hospital Militar e Civil",
         "categoria": "Saúde",
         "tipo": "Hospital",
@@ -211,7 +188,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_10",
+        "id": "saude_09",
         "nome": "Hospital 3 de Agosto",
         "categoria": "Saúde",
         "tipo": "Hospital",
@@ -234,7 +211,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_11",
+        "id": "saude_10",
         "nome": "Hospital Regional de Bafatá",
         "categoria": "Saúde",
         "tipo": "Hospital",
@@ -257,7 +234,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_12",
+        "id": "saude_11",
         "nome": "Hospital Militar Principal",
         "categoria": "Saúde",
         "tipo": "Hospital",
@@ -280,7 +257,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_13",
+        "id": "saude_12",
         "nome": "Centro de Saúde de Canogo",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -303,7 +280,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_14",
+        "id": "saude_13",
         "nome": "Centro de Saúde da Ilha de Uno",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -326,7 +303,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_15",
+        "id": "saude_14",
         "nome": "Centro de Saúde de Orango Grande",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -349,7 +326,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_16",
+        "id": "saude_15",
         "nome": "Centro de Saúde de Canhabaque",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -372,7 +349,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_17",
+        "id": "saude_16",
         "nome": "Centro de Saúde de Unhocomo",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -395,7 +372,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_18",
+        "id": "saude_17",
         "nome": "Centro de Saúde de Caravela",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -418,7 +395,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_19",
+        "id": "saude_18",
         "nome": "Centro de Saúde de Uracane",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -441,7 +418,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_20",
+        "id": "saude_19",
         "nome": "Centro de Saúde de Formosa",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -464,7 +441,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_21",
+        "id": "saude_20",
         "nome": "Projeto de Saúde de Bandim (MINSAP / INASA)",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -487,7 +464,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_22",
+        "id": "saude_21",
         "nome": "Centro de Saúde de Pecixe",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -510,7 +487,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_23",
+        "id": "saude_22",
         "nome": "Centro de Saúde de Soga",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -533,7 +510,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_24",
+        "id": "saude_23",
         "nome": "Centro de Saúde de Jeta",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -556,7 +533,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_25",
+        "id": "saude_24",
         "nome": "Centro de Saúde — Setor de Bubaque (necessita confirmação)",
         "categoria": "Saúde",
         "tipo": "Centro / Posto de Saúde",
@@ -579,7 +556,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_26",
+        "id": "saude_25",
         "nome": "Clínica Céu e Terra",
         "categoria": "Saúde",
         "tipo": "Clínica / Consultório",
@@ -602,7 +579,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_27",
+        "id": "saude_26",
         "nome": "Clínica Madrugada",
         "categoria": "Saúde",
         "tipo": "Clínica / Consultório",
@@ -625,122 +602,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_28",
-        "nome": "Centro de Saúde de Katchek",
-        "categoria": "Saúde",
-        "tipo": "Centro / Posto de Saúde",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Cacine",
-        "regiao": "Tombali",
-        "fonte": "OpenStreetMap",
-        "latitude": 10.888143,
-        "longitude": -15.063511
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.063511,
-          10.888143
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_29",
-        "nome": "Farmácia Amílcar Cabral",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.85841,
-        "longitude": -15.597476
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.597476,
-          11.85841
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_30",
-        "nome": "Farmácia Simão Mendes",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.863561,
-        "longitude": -15.583051
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.583051,
-          11.863561
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_31",
-        "nome": "Farmácia Moçambique",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.857949,
-        "longitude": -15.588013
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.588013,
-          11.857949
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_32",
-        "nome": "Farmácia Salah-Din",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.858107,
-        "longitude": -15.604501
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.604501,
-          11.858107
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_33",
+        "id": "saude_27",
         "nome": "Ambulatório Médico — Setor de Nhacra (necessita confirmação)",
         "categoria": "Saúde",
         "tipo": "Clínica / Consultório",
@@ -763,168 +625,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_34",
-        "nome": "Farmácia Salvador",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.859913,
-        "longitude": -15.588423
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.588423,
-          11.859913
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_35",
-        "nome": "Farmácia Rama II",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.860532,
-        "longitude": -15.583428
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.583428,
-          11.860532
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_36",
-        "nome": "Farmácia Moderna",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.858895,
-        "longitude": -15.579304
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.579304,
-          11.858895
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_37",
-        "nome": "Farmácia Central",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.858312,
-        "longitude": -15.600517
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.600517,
-          11.858312
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_38",
-        "nome": "Farmácia Sadibò",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bolama",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.579142,
-        "longitude": -15.474539
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.474539,
-          11.579142
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_39",
-        "nome": "Farmácia Nação",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Safim",
-        "regiao": "Biombo",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.881726,
-        "longitude": -15.641666
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.641666,
-          11.881726
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_40",
-        "nome": "Farmácia Ideal",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Gabu",
-        "regiao": "Gabu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.279139,
-        "longitude": -14.219605
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -14.219605,
-          12.279139
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_41",
+        "id": "saude_28",
         "nome": "Hospital — Setor de Bedanda (necessita confirmação)",
         "categoria": "Saúde",
         "tipo": "Hospital",
@@ -947,7 +648,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_42",
+        "id": "saude_29",
         "nome": "Hospital — Setor de Bolama (necessita confirmação)",
         "categoria": "Saúde",
         "tipo": "Hospital",
@@ -970,7 +671,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_43",
+        "id": "saude_30",
         "nome": "Hospital Regional de Gabú",
         "categoria": "Saúde",
         "tipo": "Hospital",
@@ -993,7 +694,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "saude_44",
+        "id": "saude_31",
         "nome": "Clínica / Consultório — Setor de Nhacra (necessita confirmação)",
         "categoria": "Saúde",
         "tipo": "Clínica / Consultório",
@@ -1010,121 +711,6 @@
         "coordinates": [
           -15.53801,
           11.958657
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_45",
-        "nome": "Farmácia — Setor de Canchungo (necessita confirmação)",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Canchungo",
-        "regiao": "Cacheu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.063755,
-        "longitude": -16.026365
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -16.026365,
-          12.063755
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_46",
-        "nome": "Farmácia — Setor de Bissau (necessita confirmação)",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.858496,
-        "longitude": -15.582869
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.582869,
-          11.858496
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_47",
-        "nome": "Farmácia — Setor de Bissau (necessita confirmação)",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.862324,
-        "longitude": -15.58226
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.58226,
-          11.862324
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_48",
-        "nome": "Farmácia — Setor de Bissau (necessita confirmação)",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.858879,
-        "longitude": -15.593536
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.593536,
-          11.858879
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "saude_49",
-        "nome": "Farmácia — Setor de Bafatá (necessita confirmação)",
-        "categoria": "Saúde",
-        "tipo": "Farmácia",
-        "operador": "",
-        "emergencia": "",
-        "setor": "Bafatá",
-        "regiao": "Bafatá",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.169668,
-        "longitude": -14.659099
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -14.659099,
-          12.169668
         ]
       }
     }

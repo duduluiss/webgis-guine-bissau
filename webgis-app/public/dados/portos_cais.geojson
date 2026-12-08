@@ -425,27 +425,6 @@
       "type": "Feature",
       "properties": {
         "id": "porto_21",
-        "nome": "Cais / Travessia — Setor de São Domingos (necessita confirmação)",
-        "categoria": "Transporte Hidroviário",
-        "tipo": "Terminal de Travessia / Balsa",
-        "setor": "São Domingos",
-        "regiao": "Cacheu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.359941,
-        "longitude": -16.670224
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -16.670224,
-          12.359941
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "porto_22",
         "nome": "Cais / Travessia — Setor de Galomaro (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Terminal de Travessia / Balsa",
@@ -466,7 +445,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_23",
+        "id": "porto_22",
         "nome": "Cais / Travessia — Setor de Mansabá (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Terminal de Travessia / Balsa",
@@ -487,7 +466,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_24",
+        "id": "porto_23",
         "nome": "Cais / Travessia — Setor de Mansabá (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Terminal de Travessia / Balsa",
@@ -508,7 +487,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_25",
+        "id": "porto_24",
         "nome": "Cais / Travessia — Setor de Bedanda (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Terminal de Travessia / Balsa",
@@ -529,7 +508,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_26",
+        "id": "porto_25",
         "nome": "Cais / Travessia — Setor de Empada (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Terminal de Travessia / Balsa",
@@ -550,49 +529,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_27",
-        "nome": "Cais / Travessia — Setor de Pitche (necessita confirmação)",
-        "categoria": "Transporte Hidroviário",
-        "tipo": "Terminal de Travessia / Balsa",
-        "setor": "Pitche",
-        "regiao": "Gabu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.235987,
-        "longitude": -13.898853
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -13.898853,
-          12.235987
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "porto_28",
-        "nome": "Cais / Travessia — Setor de Pitche (necessita confirmação)",
-        "categoria": "Transporte Hidroviário",
-        "tipo": "Terminal de Travessia / Balsa",
-        "setor": "Pitche",
-        "regiao": "Gabu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.258698,
-        "longitude": -13.697183
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -13.697183,
-          12.258698
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "porto_29",
+        "id": "porto_26",
         "nome": "Cais / Travessia — Setor de Nhacra (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Terminal de Travessia / Balsa",
@@ -613,7 +550,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_30",
+        "id": "porto_27",
         "nome": "Cais / Travessia — Setor de Catió (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Terminal de Travessia / Balsa",
@@ -634,7 +571,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_31",
+        "id": "porto_28",
         "nome": "Cais / Travessia — Setor de Tite (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Terminal de Travessia / Balsa",
@@ -655,7 +592,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_32",
+        "id": "porto_29",
         "nome": "Cais / Travessia — Setor de Bambadinca (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Ponte-Cais / Embarcadouro",
@@ -676,7 +613,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_33",
+        "id": "porto_30",
         "nome": "Cais / Travessia — Setor de Fulacunda (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Ponte-Cais / Embarcadouro",
@@ -697,7 +634,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_34",
+        "id": "porto_31",
         "nome": "Cais / Travessia — Setor de Bubaque (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Ponte-Cais / Embarcadouro",
@@ -718,7 +655,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_35",
+        "id": "porto_32",
         "nome": "Cais / Travessia — Setor de Bubaque (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Ponte-Cais / Embarcadouro",
@@ -739,7 +676,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_36",
+        "id": "porto_33",
         "nome": "Cais / Travessia — Setor de Mansoa (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Ponte-Cais / Embarcadouro",
@@ -760,49 +697,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_37",
-        "nome": "Cais / Travessia — Setor de Cacine (necessita confirmação)",
-        "categoria": "Transporte Hidroviário",
-        "tipo": "Ponte-Cais / Embarcadouro",
-        "setor": "Cacine",
-        "regiao": "Tombali",
-        "fonte": "OpenStreetMap",
-        "latitude": 10.913031,
-        "longitude": -15.027451
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.027451,
-          10.913031
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "porto_38",
-        "nome": "Cais / Travessia — Setor de Cacine (necessita confirmação)",
-        "categoria": "Transporte Hidroviário",
-        "tipo": "Ponte-Cais / Embarcadouro",
-        "setor": "Cacine",
-        "regiao": "Tombali",
-        "fonte": "OpenStreetMap",
-        "latitude": 10.887562,
-        "longitude": -15.067921
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.067921,
-          10.887562
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "porto_39",
+        "id": "porto_34",
         "nome": "Cais / Travessia — Setor de Buba (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Ponte-Cais / Embarcadouro",
@@ -823,7 +718,7 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "porto_40",
+        "id": "porto_35",
         "nome": "Cais / Travessia — Setor de Buba (necessita confirmação)",
         "categoria": "Transporte Hidroviário",
         "tipo": "Ponte-Cais / Embarcadouro",
