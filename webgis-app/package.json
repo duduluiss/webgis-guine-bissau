@@ -13,6 +13,7 @@
     "@google/model-viewer": "^4.4.0",
     "driver.js": "^1.8.0",
     "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^2.0.0",
     "lucide-react": "^1.21.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

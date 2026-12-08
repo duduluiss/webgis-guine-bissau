@@ -8,6 +8,7 @@ import 'driver.js/dist/driver.css';
 import { translations } from '../i18n/translations';
 import { assetUrl } from '../utils/assetUrl';
 import Model3DModal from '../components/Model3DModal';
+import ClusteredGeoJSON from '../components/ClusteredGeoJSON';
 import { 
   aeroportoIcon, 
   capitalNacionalIcon, 
@@ -2329,12 +2330,14 @@ const WebGIS = () => {
             />
           )}
 
-          {/* Sedes dos Setores */}
+          {/* Sedes dos Setores (com cluster temático verde) */}
           {layers.sedesSetores && geoData.sedesSetores && (
-            <GeoJSON 
+            <ClusteredGeoJSON
               key="sedes-setores"
               pane="infraPointsPane"
-              data={geoData.sedesSetores} 
+              data={geoData.sedesSetores}
+              clusterColor="#059669"
+              maxClusterRadius={40}
               pointToLayer={(feature, latlng) => L.marker(latlng, { icon: sedeSetorIcon, zIndexOffset: 400 })}
               onEachFeature={onEachSedeSetor}
             />
@@ -2362,12 +2365,14 @@ const WebGIS = () => {
             />
           )}
 
-          {/* Camada de Governo (Palácio do Governo e Órgãos Públicos) */}
+          {/* Camada de Governo (Palácio do Governo e Órgãos Públicos - cluster azul marinho) */}
           {layers.governo && geoData.governo && (
-            <GeoJSON 
+            <ClusteredGeoJSON
               key="governo"
               pane="infraPointsPane"
-              data={geoData.governo} 
+              data={geoData.governo}
+              clusterColor="#1e3a8a"
+              maxClusterRadius={44}
               pointToLayer={(feature, latlng) => {
                 const isPalacio = feature.properties?.id === 'gov_01';
                 return L.marker(latlng, { icon: isPalacio ? palacioGovernoIcon : governoIcon, zIndexOffset: isPalacio ? 720 : 470 });
@@ -2376,56 +2381,64 @@ const WebGIS = () => {
             />
           )}
 
-          {/* Camada de Saúde */}
+          {/* Camada de Saúde (cluster vermelho) */}
           {layers.saude && geoData.saude && (
-            <GeoJSON 
+            <ClusteredGeoJSON
               key="saude"
               pane="infraPointsPane"
-              data={geoData.saude} 
+              data={geoData.saude}
+              clusterColor="#dc2626"
+              maxClusterRadius={44}
               pointToLayer={(feature, latlng) => L.marker(latlng, { icon: saudeIcon, zIndexOffset: 450 })}
               onEachFeature={onEachSaude}
             />
           )}
 
-          {/* Camada de Educação */}
+          {/* Camada de Educação (cluster índigo) */}
           {layers.educacao && geoData.educacao && (
-            <GeoJSON 
+            <ClusteredGeoJSON
               key="educacao"
               pane="infraPointsPane"
-              data={geoData.educacao} 
+              data={geoData.educacao}
+              clusterColor="#4f46e5"
+              maxClusterRadius={44}
               pointToLayer={(feature, latlng) => L.marker(latlng, { icon: educacaoIcon, zIndexOffset: 450 })}
               onEachFeature={onEachEducacao}
             />
           )}
 
-          {/* Camada de Cultura e Esportes */}
+          {/* Camada de Cultura e Esportes (cluster laranja) */}
           {layers.culturaEsportes && geoData.culturaEsportes && (
-            <GeoJSON 
+            <ClusteredGeoJSON
               key="cultura-esportes"
               pane="infraPointsPane"
-              data={geoData.culturaEsportes} 
+              data={geoData.culturaEsportes}
+              clusterColor="#ea580c"
+              maxClusterRadius={44}
               pointToLayer={(feature, latlng) => L.marker(latlng, { icon: culturaEsportesIcon, zIndexOffset: 450 })}
               onEachFeature={onEachCulturaEsportes}
             />
           )}
 
           {layers.aeroportos && geoData.aeroportos && (
-            <GeoJSON 
+            <ClusteredGeoJSON
               key="aero"
               pane="infraPointsPane"
-              data={geoData.aeroportos} 
-              pointToLayer={(feature, latlng) => {
-                return L.marker(latlng, { icon: aeroportoIcon, zIndexOffset: 550 });
-              }}
+              data={geoData.aeroportos}
+              clusterColor="#1e293b"
+              maxClusterRadius={38}
+              pointToLayer={(feature, latlng) => L.marker(latlng, { icon: aeroportoIcon, zIndexOffset: 550 })}
               onEachFeature={onEachAeroporto}
             />
           )}
 
           {layers.portos && geoData.portos && (
-            <GeoJSON 
+            <ClusteredGeoJSON
               key="portos"
               pane="infraPointsPane"
-              data={geoData.portos} 
+              data={geoData.portos}
+              clusterColor="#0369a1"
+              maxClusterRadius={42}
               pointToLayer={(feature, latlng) => L.marker(latlng, { icon: portoIcon, zIndexOffset: 520 })}
               onEachFeature={onEachPorto}
             />
