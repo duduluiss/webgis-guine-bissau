@@ -1,0 +1,335 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_01",
+        "nome": "Estádio Nacional 24 de Setembro",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Estádio",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.843402,
+        "longitude": -15.590979
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.590979,
+          11.843402
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_02",
+        "nome": "Estádio Lino Correia",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Estádio",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.860406,
+        "longitude": -15.586084
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.586084,
+          11.860406
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_03",
+        "nome": "Campo Desportivo Escolar — Setor de Uno (necessita confirmação)",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Uno",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.245584,
+        "longitude": -16.16504
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.16504,
+          11.245584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_04",
+        "nome": "Campo de Futebol — Setor de Tite (necessita confirmação)",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Tite",
+        "regiao": "Quinara",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.779649,
+        "longitude": -15.397174
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.397174,
+          11.779649
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_05",
+        "nome": "Campo de Andebol de Bolama",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Bolama",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.579852,
+        "longitude": -15.472912
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.472912,
+          11.579852
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_06",
+        "nome": "Campo Desportivo de Meneque",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.242699,
+        "longitude": -15.697778
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.697778,
+          11.242699
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_07",
+        "nome": "Campo Desportivo de Ambeno",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.208942,
+        "longitude": -15.748932
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.748932,
+          11.208942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_08",
+        "nome": "Campo Desportivo de Bine",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.22,
+        "longitude": -15.753122
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.753122,
+          11.22
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_09",
+        "nome": "Campo Desportivo de Wite",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.056847,
+        "longitude": -15.920384
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.920384,
+          11.056847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_10",
+        "nome": "Campo Desportivo — Setor de Caravela (necessita confirmação)",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Caravela",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.29322,
+        "longitude": -16.447456
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.447456,
+          11.29322
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_11",
+        "nome": "Campo Desportivo — Setor de Caravela (necessita confirmação)",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Caravela",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.496134,
+        "longitude": -16.307881
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.307881,
+          11.496134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_12",
+        "nome": "Campo Desportivo — Setor de Bubaque (necessita confirmação)",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.298473,
+        "longitude": -15.832215
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.832215,
+          11.298473
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_13",
+        "nome": "Campo Desportivo — Setor de Bubaque (necessita confirmação)",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Campo / Quadra Desportiva",
+        "setor": "Bubaque",
+        "regiao": "Bolama / Bijagós",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.251733,
+        "longitude": -15.736396
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.736396,
+          11.251733
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_14",
+        "nome": "Estádio / Campo — Setor de São Domingos (necessita confirmação)",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Estádio",
+        "setor": "São Domingos",
+        "regiao": "Cacheu",
+        "fonte": "OpenStreetMap",
+        "latitude": 12.411695,
+        "longitude": -16.199357
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.199357,
+          12.411695
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "esporte_15",
+        "nome": "Estádio / Campo — Setor de Bissau (necessita confirmação)",
+        "categoria": "Esporte e Lazer",
+        "subcategoria": "Esporte",
+        "tipo": "Estádio",
+        "setor": "Bissau",
+        "regiao": "Setor Autônomo de Bissau",
+        "fonte": "OpenStreetMap",
+        "latitude": 11.925244,
+        "longitude": -15.583531
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.583531,
+          11.925244
+        ]
+      }
+    }
+  ]
+}

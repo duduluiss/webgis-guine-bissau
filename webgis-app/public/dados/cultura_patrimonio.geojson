@@ -4,9 +4,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_01",
+        "id": "cultura_01",
         "nome": "Memorial da Escravatura e do Tráfico Negreiro de Cacheu",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Museu",
         "setor": "Cacheu",
@@ -26,9 +26,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_02",
+        "id": "cultura_02",
         "nome": "Museu Etnográfico Nacional",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Museu",
         "setor": "Bissau",
@@ -48,9 +48,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_03",
+        "id": "cultura_03",
         "nome": "Antigo Banco Nacional Ultramarino (Bolama)",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bolama",
@@ -70,9 +70,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_04",
+        "id": "cultura_04",
         "nome": "Ruínas do Antigo Pavilhão Hospitalar (Bolama)",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bolama",
@@ -92,9 +92,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_05",
+        "id": "cultura_05",
         "nome": "Antiga Porta das Muralhas de Bissau",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -114,9 +114,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_06",
+        "id": "cultura_06",
         "nome": "Edifício Histórico SCOA (Sociedade Comercial da África Ocidental)",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -136,9 +136,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_07",
+        "id": "cultura_07",
         "nome": "Monumento aos Heróis da Independência",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -158,9 +158,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_08",
+        "id": "cultura_08",
         "nome": "Antiga ponte-cais de Bissau (1910s)",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -180,9 +180,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_09",
+        "id": "cultura_09",
         "nome": "Monumento aos Aviadores Italianos",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bolama",
@@ -202,31 +202,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_10",
-        "nome": "Estádio Nacional 24 de Setembro",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Estádio",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.843402,
-        "longitude": -15.590979
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.590979,
-          11.843402
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_11",
+        "id": "cultura_10",
         "nome": "Fortaleza de Cacheu",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Fortaleza / Patrimônio Histórico",
         "setor": "Cacheu",
@@ -246,9 +224,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_12",
+        "id": "cultura_11",
         "nome": "Casa da família Nunes Correia",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bolama",
@@ -268,9 +246,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_13",
+        "id": "cultura_12",
         "nome": "Monumento a Honório Barreto",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -290,9 +268,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_14",
+        "id": "cultura_13",
         "nome": "Monumento a Teixeira Pinto",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -312,9 +290,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_15",
+        "id": "cultura_14",
         "nome": "Estátua de Ulysses Grant",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bolama",
@@ -334,9 +312,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_16",
+        "id": "cultura_15",
         "nome": "Ruínas de Casa Comercial Histórica (Bolama)",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bolama",
@@ -356,9 +334,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_17",
+        "id": "cultura_16",
         "nome": "Busto de Amílcar Cabral",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bafatá",
@@ -378,9 +356,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_18",
+        "id": "cultura_17",
         "nome": "Monumento a Diogo Gomes",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -400,9 +378,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_19",
+        "id": "cultura_18",
         "nome": "Casa da Guarda e Prisão",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bolama",
@@ -422,9 +400,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_20",
+        "id": "cultura_19",
         "nome": "Jardim Teixeira Pinto",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -444,31 +422,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_21",
-        "nome": "Estádio Lino Correia",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Estádio",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.860406,
-        "longitude": -15.586084
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.586084,
-          11.860406
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_22",
+        "id": "cultura_20",
         "nome": "Baluarte da Balança",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Fortaleza / Patrimônio Histórico",
         "setor": "Bissau",
@@ -488,9 +444,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_23",
+        "id": "cultura_21",
         "nome": "Antiga Casa Gouveia",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -510,9 +466,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_24",
+        "id": "cultura_22",
         "nome": "Baluarte da Puana",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Fortaleza / Patrimônio Histórico",
         "setor": "Bissau",
@@ -532,9 +488,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_25",
+        "id": "cultura_23",
         "nome": "Baluarte da Onça",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Fortaleza / Patrimônio Histórico",
         "setor": "Bissau",
@@ -554,9 +510,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_26",
+        "id": "cultura_24",
         "nome": "Cristo Redentor",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -576,9 +532,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_27",
+        "id": "cultura_25",
         "nome": "Monumento Mão de Timba (Massacre de Pidjiguiti)",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -598,9 +554,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_28",
+        "id": "cultura_26",
         "nome": "Monumento a Titina Silá",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bissau",
@@ -620,9 +576,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_29",
+        "id": "cultura_27",
         "nome": "Casa Pinto",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Monumento / Memorial",
         "setor": "Bolama",
@@ -642,9 +598,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_30",
+        "id": "cultura_28",
         "nome": "Centro Cultural Franco-Guineense",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Centro Cultural / Artes",
         "setor": "Bissau",
@@ -664,9 +620,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_31",
+        "id": "cultura_29",
         "nome": "Centro Cultural Português",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Centro Cultural / Artes",
         "setor": "Bissau",
@@ -686,9 +642,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_32",
+        "id": "cultura_30",
         "nome": "Centro Cultural do Brasil",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Centro Cultural / Artes",
         "setor": "Bissau",
@@ -708,9 +664,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_33",
+        "id": "cultura_31",
         "nome": "Painel de Augusto Trigo",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Atração Cultural",
         "setor": "Bissau",
@@ -730,119 +686,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_34",
-        "nome": "Campo Desportivo Escolar — Setor de Uno (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Uno",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.245584,
-        "longitude": -16.16504
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -16.16504,
-          11.245584
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_35",
-        "nome": "Campo de Futebol — Setor de Tite (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Tite",
-        "regiao": "Quinara",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.779649,
-        "longitude": -15.397174
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.397174,
-          11.779649
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_36",
-        "nome": "Campo de Andebol de Bolama",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Bolama",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.579852,
-        "longitude": -15.472912
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.472912,
-          11.579852
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_37",
-        "nome": "Campo Desportivo de Meneque",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Bubaque",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.242699,
-        "longitude": -15.697778
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.697778,
-          11.242699
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_38",
-        "nome": "Campo Desportivo de Ambeno",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Bubaque",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.208942,
-        "longitude": -15.748932
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.748932,
-          11.208942
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_39",
+        "id": "cultura_32",
         "nome": "Casa Ambiente",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Centro Cultural / Artes",
         "setor": "Bubaque",
@@ -862,53 +708,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_40",
-        "nome": "Campo Desportivo de Bine",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Bubaque",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.22,
-        "longitude": -15.753122
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.753122,
-          11.22
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_41",
-        "nome": "Campo Desportivo de Wite",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Bubaque",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.056847,
-        "longitude": -15.920384
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.920384,
-          11.056847
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_42",
+        "id": "cultura_33",
         "nome": "Cine Bolama",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Cinema / Teatro",
         "setor": "Bolama",
@@ -928,9 +730,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_43",
+        "id": "cultura_34",
         "nome": "Cine Mané",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Cinema / Teatro",
         "setor": "Bolama",
@@ -950,97 +752,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_44",
-        "nome": "Campo Desportivo — Setor de Caravela (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Caravela",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.29322,
-        "longitude": -16.447456
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -16.447456,
-          11.29322
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_45",
-        "nome": "Campo Desportivo — Setor de Caravela (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Caravela",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.496134,
-        "longitude": -16.307881
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -16.307881,
-          11.496134
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_46",
-        "nome": "Campo Desportivo — Setor de Bubaque (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Bubaque",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.298473,
-        "longitude": -15.832215
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.832215,
-          11.298473
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_47",
-        "nome": "Campo Desportivo — Setor de Bubaque (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Campo / Quadra Desportiva",
-        "setor": "Bubaque",
-        "regiao": "Bolama / Bijagós",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.251733,
-        "longitude": -15.736396
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.736396,
-          11.251733
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_48",
+        "id": "cultura_35",
         "nome": "Fortaleza de São José da Amura (Museu Militar)",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Patrimônio Histórico",
         "tipo": "Fortaleza / Patrimônio Histórico",
         "setor": "Bissau",
@@ -1060,53 +774,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_49",
-        "nome": "Estádio / Campo — Setor de São Domingos (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Estádio",
-        "setor": "São Domingos",
-        "regiao": "Cacheu",
-        "fonte": "OpenStreetMap",
-        "latitude": 12.411695,
-        "longitude": -16.199357
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -16.199357,
-          12.411695
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_50",
-        "nome": "Estádio / Campo — Setor de Bissau (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
-        "subcategoria": "Esporte",
-        "tipo": "Estádio",
-        "setor": "Bissau",
-        "regiao": "Setor Autônomo de Bissau",
-        "fonte": "OpenStreetMap",
-        "latitude": 11.925244,
-        "longitude": -15.583531
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -15.583531,
-          11.925244
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "id": "cultura_esportes_51",
+        "id": "cultura_36",
         "nome": "Centro Cultural — Setor de Bubaque (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Centro Cultural / Artes",
         "setor": "Bubaque",
@@ -1126,9 +796,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_52",
+        "id": "cultura_37",
         "nome": "Espaço Cultural — Setor de Bissau (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Atração Cultural",
         "setor": "Bissau",
@@ -1148,9 +818,9 @@
     {
       "type": "Feature",
       "properties": {
-        "id": "cultura_esportes_53",
+        "id": "cultura_38",
         "nome": "Espaço Cultural — Setor de Bafatá (necessita confirmação)",
-        "categoria": "Cultura e Esportes",
+        "categoria": "Cultura e Patrimônio",
         "subcategoria": "Cultura",
         "tipo": "Atração Cultural",
         "setor": "Bafatá",

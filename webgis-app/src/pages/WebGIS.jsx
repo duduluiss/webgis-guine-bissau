@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom';
 import L from 'leaflet';
 import { MapContainer, TileLayer, ZoomControl, GeoJSON, LayersControl, ImageOverlay, useMap } from 'react-leaflet';
-import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor } from 'lucide-react';
+import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor } from 'lucide-react';
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import { translations } from '../i18n/translations';
@@ -18,7 +18,8 @@ import {
   palacioGovernoIcon,
   saudeIcon, 
   educacaoIcon, 
-  culturaEsportesIcon,
+  culturaIcon,
+  esportesIcon,
   portoIcon,
   anchorSvg,
   planeSvg 
@@ -143,7 +144,8 @@ const WebGIS = () => {
     governo: true,
     saude: false,
     educacao: false,
-    culturaEsportes: false,
+    cultura: false,
+    esportes: false,
     censo: true,
     unidadesConservacao: false,
     biomas: false,
@@ -380,7 +382,8 @@ const WebGIS = () => {
     governo: '/dados/governo.geojson',
     saude: '/dados/saude.geojson',
     educacao: '/dados/educacao.geojson',
-    culturaEsportes: '/dados/cultura_esportes.geojson',
+    cultura: '/dados/cultura_patrimonio.geojson',
+    esportes: '/dados/esportes.geojson',
     censo2026: '/dados/censo2026.geojson',
     unidadesConservacao: '/dados/unidades_conservacao.geojson',
     biomas: '/dados/biomas.geojson',
@@ -415,7 +418,8 @@ const WebGIS = () => {
     governo: null,
     saude: null,
     educacao: null,
-    culturaEsportes: null,
+    cultura: null,
+    esportes: null,
     censo2026: null,
     unidadesConservacao: null,
     biomas: null,
@@ -1505,9 +1509,9 @@ const WebGIS = () => {
     );
   };
 
-  const onEachCulturaEsportes = (feature, layer) => {
+  const onEachCultura = (feature, layer) => {
     const p = feature.properties || {};
-    const nome = p.nome || 'Espaço Cultural / Desportivo';
+    const nome = p.nome || 'Patrimônio / Espaço Cultural';
     const coords = p.latitude && p.longitude ? `${Number(p.latitude).toFixed(4)}° N, ${Math.abs(Number(p.longitude)).toFixed(4)}° W` : '';
     layer.bindTooltip(nome, {
       permanent: false,
@@ -1517,15 +1521,44 @@ const WebGIS = () => {
     });
     layer.bindPopup(
       renderPointPopupHtml({
-        badgeText: t.culturaEsportesPopup.titulo,
-        badgeBg: '#ffedd5',
-        badgeColor: '#c2410c',
+        badgeText: t.culturaPopup.titulo,
+        badgeBg: '#fef3c7',
+        badgeColor: '#92400e',
         statusText: p.subcategoria || p.regiao,
         title: nome,
         rows: [
-          { label: t.culturaEsportesPopup.tipo, value: p.tipo, bold: true },
-          { label: t.culturaEsportesPopup.setor, value: p.setor },
-          { label: t.culturaEsportesPopup.regiao, value: p.regiao },
+          { label: t.culturaPopup.tipo, value: p.tipo, bold: true },
+          { label: t.culturaPopup.setor, value: p.setor },
+          { label: t.culturaPopup.regiao, value: p.regiao },
+          { label: 'Fonte', value: p.fonte }
+        ],
+        coords
+      }),
+      { className: 'custom-popup-uc' }
+    );
+  };
+
+  const onEachEsporte = (feature, layer) => {
+    const p = feature.properties || {};
+    const nome = p.nome || 'Instalação Desportiva';
+    const coords = p.latitude && p.longitude ? `${Number(p.latitude).toFixed(4)}° N, ${Math.abs(Number(p.longitude)).toFixed(4)}° W` : '';
+    layer.bindTooltip(nome, {
+      permanent: false,
+      direction: 'top',
+      offset: [0, -10],
+      className: 'custom-tooltip-small'
+    });
+    layer.bindPopup(
+      renderPointPopupHtml({
+        badgeText: t.esportesPopup.titulo,
+        badgeBg: '#dcfce7',
+        badgeColor: '#15803d',
+        statusText: p.regiao,
+        title: nome,
+        rows: [
+          { label: t.esportesPopup.tipo, value: p.tipo, bold: true },
+          { label: t.esportesPopup.setor, value: p.setor },
+          { label: t.esportesPopup.regiao, value: p.regiao },
           { label: 'Fonte', value: p.fonte }
         ],
         coords
@@ -1676,9 +1709,9 @@ const WebGIS = () => {
             )}
           </div>
 
-          {/* Equipamentos e Serviços Públicos (Governo, Saúde, Educação, Cultura/Esportes) */}
+          {/* Equipamentos e Serviços Públicos (Governo, Saúde, Educação, Cultura, Esporte) */}
           <div className="layer-group">
-            {renderGroupHeader(t.equipamentosSociais, 'equipamentosSociais', ['governo', 'saude', 'educacao', 'culturaEsportes'])}
+            {renderGroupHeader(t.equipamentosSociais, 'equipamentosSociais', ['governo', 'saude', 'educacao', 'cultura', 'esportes'])}
             {expandedGroups.equipamentosSociais && (
               <div className="group-items animate-fade-in">
                 <LayerItem 
@@ -1706,11 +1739,19 @@ const WebGIS = () => {
                   downloadTitle={t.baixarShapefile}
                 />
                 <LayerItem 
-                  title={t.culturaEsportes} 
+                  title={t.cultura} 
+                  icon={Library} 
+                  active={layers.cultura} 
+                  onClick={() => toggleLayer('cultura')} 
+                  downloadUrl="/downloads/shapefiles/cultura_patrimonio_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+                <LayerItem 
+                  title={t.esportes} 
                   icon={Trophy} 
-                  active={layers.culturaEsportes} 
-                  onClick={() => toggleLayer('culturaEsportes')} 
-                  downloadUrl="/downloads/shapefiles/cultura_esportes_shp.zip"
+                  active={layers.esportes} 
+                  onClick={() => toggleLayer('esportes')} 
+                  downloadUrl="/downloads/shapefiles/esportes_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
               </div>
@@ -2407,16 +2448,29 @@ const WebGIS = () => {
             />
           )}
 
-          {/* Camada de Cultura e Esportes (cluster laranja) */}
-          {layers.culturaEsportes && geoData.culturaEsportes && (
+          {/* Camada de Cultura e Patrimônio Histórico (cluster bronze/âmbar) */}
+          {layers.cultura && geoData.cultura && (
             <ClusteredGeoJSON
-              key="cultura-esportes"
+              key="cultura"
               pane="infraPointsPane"
-              data={geoData.culturaEsportes}
-              clusterColor="#ea580c"
+              data={geoData.cultura}
+              clusterColor="#b45309"
               maxClusterRadius={44}
-              pointToLayer={(feature, latlng) => L.marker(latlng, { icon: culturaEsportesIcon, zIndexOffset: 450 })}
-              onEachFeature={onEachCulturaEsportes}
+              pointToLayer={(feature, latlng) => L.marker(latlng, { icon: culturaIcon, zIndexOffset: 455 })}
+              onEachFeature={onEachCultura}
+            />
+          )}
+
+          {/* Camada de Esporte e Lazer (cluster verde) */}
+          {layers.esportes && geoData.esportes && (
+            <ClusteredGeoJSON
+              key="esportes"
+              pane="infraPointsPane"
+              data={geoData.esportes}
+              clusterColor="#16a34a"
+              maxClusterRadius={44}
+              pointToLayer={(feature, latlng) => L.marker(latlng, { icon: esportesIcon, zIndexOffset: 445 })}
+              onEachFeature={onEachEsporte}
             />
           )}
 
@@ -2499,7 +2553,7 @@ const WebGIS = () => {
           </div>
           <div className="legend-items">
             {/* Legenda de Serviços Públicos e Infraestrutura Pontual */}
-            {(layers.governo || layers.saude || layers.educacao || layers.culturaEsportes || layers.aeroportos || layers.portos) && (
+            {(layers.governo || layers.saude || layers.educacao || layers.cultura || layers.esportes || layers.aeroportos || layers.portos) && (
               <div className="legend-group" style={{ marginBottom: '8px' }}>
                 <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '6px', color: 'var(--text-main)' }}>
                   {t.governoGroup}
@@ -2524,10 +2578,20 @@ const WebGIS = () => {
                     <span>{t.educacao}</span>
                   </div>
                 )}
-                {layers.culturaEsportes && (
+                {layers.cultura && (
                   <div className="legend-item" style={{ marginLeft: '4px', fontSize: '0.75rem', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ display: 'inline-block', width: '12px', height: '12px', borderRadius: '50%', background: '#ea580c', border: '2px solid #ffffff', boxShadow: '0 0 0 1px #ea580c' }}></span>
-                    <span>{t.culturaEsportes}</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '16px', height: '16px', borderRadius: '50%', background: '#b45309', color: '#ffffff' }}>
+                      <Library size={10} strokeWidth={2.2} />
+                    </span>
+                    <span>{t.cultura}</span>
+                  </div>
+                )}
+                {layers.esportes && (
+                  <div className="legend-item" style={{ marginLeft: '4px', fontSize: '0.75rem', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '16px', height: '16px', borderRadius: '50%', background: '#16a34a', color: '#ffffff' }}>
+                      <Trophy size={10} strokeWidth={2.2} />
+                    </span>
+                    <span>{t.esportes}</span>
                   </div>
                 )}
                 {layers.aeroportos && (
@@ -2933,7 +2997,7 @@ const WebGIS = () => {
                 </div>
               </div>
             )}
-            {(!layers.pais && (!layers.regioes || layers.censo) && !layers.setores && !layers.censo && !layers.governo && !layers.saude && !layers.educacao && !layers.culturaEsportes && !layers.unidadesConservacao && !layers.biomas && !layers.geologia && !layers.usoSolo && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.precipitacao && !layers.riscoInundacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
+            {(!layers.pais && (!layers.regioes || layers.censo) && !layers.setores && !layers.censo && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.biomas && !layers.geologia && !layers.usoSolo && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.precipitacao && !layers.riscoInundacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
               <span className="legend-empty">{t.nenhumaCamada}</span>
             )}
           </div>

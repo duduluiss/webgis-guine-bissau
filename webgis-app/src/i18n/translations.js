@@ -270,7 +270,8 @@ export const translations = {
     governo: 'Governo e Órgãos Públicos',
     saude: 'Saúde',
     educacao: 'Educação',
-    culturaEsportes: 'Cultura e Esportes',
+    cultura: 'Cultura e Patrimônio',
+    esportes: 'Esporte e Lazer',
 
     governoPopup: {
       titulo: 'Governo e Órgãos Públicos',
@@ -291,8 +292,14 @@ export const translations = {
       setor: 'Setor',
       regiao: 'Região'
     },
-    culturaEsportesPopup: {
-      titulo: 'Cultura e Desporto',
+    culturaPopup: {
+      titulo: 'Cultura e Patrimônio',
+      tipo: 'Tipo de Patrimônio / Espaço',
+      setor: 'Setor',
+      regiao: 'Região'
+    },
+    esportesPopup: {
+      titulo: 'Esporte e Lazer',
       tipo: 'Tipo de Instalação',
       setor: 'Setor',
       regiao: 'Região'
