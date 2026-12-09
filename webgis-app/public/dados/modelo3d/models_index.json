@@ -15,7 +15,8 @@
       "textures": {
         "hipsometria": "/dados/modelo3d/pais/guine_bissau_hipsometria.webp",
         "uso_solo": "/dados/modelo3d/pais/guine_bissau_uso_solo.webp",
-        "risco": "/dados/modelo3d/pais/guine_bissau_risco.webp"
+        "risco": "/dados/modelo3d/pais/guine_bissau_risco.webp",
+        "linguistica": "/dados/modelo3d/pais/guine_bissau_linguistica.webp"
       },
       "elevation": {
         "min": 0.0,

@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Download,
   Globe,
+  Languages,
   Layers,
   MapPin,
   Mountain,
@@ -26,6 +27,7 @@ const TEXTURE_MODES = [
   { id: 'hipsometria', label: 'Hipsometria', icon: Mountain, desc: 'Altimetria e relevo (DEM)' },
   { id: 'uso_solo', label: 'Uso do Solo', icon: Trees, desc: 'Cobertura vegetal e ocupação' },
   { id: 'risco', label: 'Inundação', icon: Waves, desc: 'Suscetibilidade a alagamentos' },
+  { id: 'linguistica', label: 'Linguística', icon: Languages, desc: 'Famílias linguísticas e polos Kriyol/Português', optional: true },
 ];
 
 const DEFAULT_ORBIT = '12deg 50deg 82%';
@@ -83,6 +85,9 @@ const Model3DModal = ({
     setIsLoadingModel(true);
     originalTexRef.current = null;
     texCacheRef.current = {};
+    if (activeTexture === 'linguistica' && !currentModel.textures?.linguistica) {
+      setActiveTexture('satelite');
+    }
   }, [currentModel?.id, isOpen]);
 
   const getTerrainMaterial = (mv) => {
@@ -318,7 +323,7 @@ const Model3DModal = ({
                 <span className="m3d-tex-label">
                   <Layers size={13} /> Textura:
                 </span>
-                {TEXTURE_MODES.map((mode) => {
+                {TEXTURE_MODES.filter((mode) => !mode.optional || currentModel?.textures?.[mode.id]).map((mode) => {
                   const Icon = mode.icon;
                   return (
                     <button
