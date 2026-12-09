@@ -1,0 +1,15 @@
+{
+  "dataset": "Luzes Noturnas — NASA Black Marble (Suomi NPP / VIIRS DNB)",
+  "fonte": "NASA Earth Observatory / GIBS — VIIRS Black Marble (Day/Night Band ~500 m)",
+  "bounds": [
+    [
+      10.780458,
+      -16.797259
+    ],
+    [
+      12.766238,
+      -13.554878
+    ]
+  ],
+  "lit_pixels": 2618
+}

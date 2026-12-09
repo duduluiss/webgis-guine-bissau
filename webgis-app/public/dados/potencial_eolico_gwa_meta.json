@@ -1,0 +1,20 @@
+{
+  "dataset": "Potencial Eólico — Velocidade Média do Vento a 100 m (Global Wind Atlas v3)",
+  "fonte": "World Bank Group / ESMAP / Technical University of Denmark (DTU) — Global Wind Atlas 3.0",
+  "unidade": "m/s (altura de cubo 100 m)",
+  "min_ms": 3.28,
+  "media_ms": 4.85,
+  "max_ms": 5.97,
+  "escala_min": 3.5,
+  "escala_max": 6.0,
+  "bounds": [
+    [
+      10.65125,
+      -16.89875
+    ],
+    [
+      12.68625,
+      -13.63375
+    ]
+  ]
+}

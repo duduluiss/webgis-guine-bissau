@@ -1,0 +1,16 @@
+{
+  "dataset": "Mancha Urbana e Superfície Construída (GHSL 2025 · 100 m)",
+  "fonte": "Comissão Europeia (JRC) — Global Human Settlement Layer (GHS-BUILT-S E2025 R2023A)",
+  "area_construida_km2": 102.8,
+  "celulas_edificadas": 122872,
+  "bounds": [
+    [
+      10.850458,
+      -16.727259
+    ],
+    [
+      12.696238,
+      -13.624878
+    ]
+  ]
+}

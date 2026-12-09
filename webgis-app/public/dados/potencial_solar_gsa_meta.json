@@ -1,0 +1,22 @@
+{
+  "dataset": "Potencial Solar Fotovoltaico — PVOUT (Global Solar Atlas 2025)",
+  "fonte": "World Bank Group / ESMAP / Solargis — Global Solar Atlas (API LTA 2025)",
+  "unidade": "kWh/kWp/ano",
+  "pvout_min": 1590.2,
+  "pvout_media": 1639.2,
+  "pvout_max": 1682.0,
+  "ghi_media_kwh_m2_ano": 2046.6,
+  "escala_min": 1585.0,
+  "escala_max": 1685.0,
+  "bounds": [
+    [
+      10.850458,
+      -16.727259
+    ],
+    [
+      12.696238,
+      -13.624878
+    ]
+  ],
+  "amostras_solargis": 278
+}

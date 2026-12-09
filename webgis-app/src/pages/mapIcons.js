@@ -106,3 +106,72 @@ export const esportesIcon = L.divIcon({
   iconAnchor: [11, 11],
   popupAnchor: [0, -12]
 });
+
+// Ícones de Energia e Conectividade (OMVG 225 kV, Usina Solar e Cabo Submarino ACE)
+export const subestacaoOmvgIcon = L.divIcon({
+  className: 'custom-energia-marker',
+  html: `<div style="width:24px;height:24px;border-radius:6px;background:#d97706;border:2px solid #ffffff;box-shadow:0 2px 5px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>`,
+  iconSize: [24, 24],
+  iconAnchor: [12, 12],
+  popupAnchor: [0, -13]
+});
+
+export const usinaSolarIcon = L.divIcon({
+  className: 'custom-energia-marker',
+  html: `<div style="width:24px;height:24px;border-radius:50%;background:#eab308;border:2px solid #ffffff;box-shadow:0 2px 5px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div>`,
+  iconSize: [24, 24],
+  iconAnchor: [12, 12],
+  popupAnchor: [0, -13]
+});
+
+export const centralEletricaIcon = L.divIcon({
+  className: 'custom-energia-marker',
+  html: `<div style="width:20px;height:20px;border-radius:50%;background:#475569;border:2px solid #ffffff;box-shadow:0 1px 4px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fde047" stroke="#fde047" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>`,
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+  popupAnchor: [0, -11]
+});
+
+export const landingAceGbIcon = L.divIcon({
+  className: 'custom-telecom-marker',
+  html: `<div style="width:26px;height:26px;border-radius:50%;background:#0284c7;border:2.5px solid #ffffff;box-shadow:0 0 0 2px #0284c7, 0 2px 6px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div>`,
+  iconSize: [26, 26],
+  iconAnchor: [13, 13],
+  popupAnchor: [0, -14]
+});
+
+export const landingAceRegIcon = L.divIcon({
+  className: 'custom-telecom-marker',
+  html: `<div style="width:14px;height:14px;border-radius:50%;background:#0ea5e9;border:2px solid #ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></div>`,
+  iconSize: [14, 14],
+  iconAnchor: [7, 7],
+  popupAnchor: [0, -8]
+});
+
+// Ícones de Recursos Minerais Estratégicos (USGS / LNEG-DGGM)
+const makeMineralIcon = (bg, borderColor = '#ffffff') => L.divIcon({
+  className: 'custom-mineral-marker',
+  html: `<div style="width:24px;height:24px;border-radius:6px;transform:rotate(45deg);background:${bg};border:2px solid ${borderColor};box-shadow:0 2px 5px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;"><svg style="transform:rotate(-45deg);" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><line x1="2" y1="9" x2="22" y2="9"/></svg></div>`,
+  iconSize: [24, 24],
+  iconAnchor: [12, 12],
+  popupAnchor: [0, -14]
+});
+
+export const mineralFosfatoIcon = makeMineralIcon('#059669');
+export const mineralBauxitaIcon = makeMineralIcon('#b91c1c');
+export const mineralAreiasIcon  = makeMineralIcon('#334155');
+export const mineralOuroIcon    = makeMineralIcon('#ca8a04');
+
+// Ícones de Geografia Linguística (Glottolog — por família linguística)
+const makeLangIcon = (bg) => L.divIcon({
+  className: 'custom-lang-marker',
+  html: `<div style="width:24px;height:24px;border-radius:50%;background:${bg};border:2px solid #ffffff;box-shadow:0 2px 5px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>`,
+  iconSize: [24, 24],
+  iconAnchor: [12, 12],
+  popupAnchor: [0, -13]
+});
+
+export const langOficialIcon   = makeLangIcon('#7c3aed');
+export const langAtlanticaIcon = makeLangIcon('#0f766e');
+export const langMandeIcon     = makeLangIcon('#d97706');
+export const langGestualIcon   = makeLangIcon('#db2777');

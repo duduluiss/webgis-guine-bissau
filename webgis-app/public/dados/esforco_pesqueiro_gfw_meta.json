@@ -1,0 +1,20 @@
+{
+  "dataset": "Esforço Pesqueiro Aparente na ZEE e Zona Conjunta AGC (2025)",
+  "fonte": "Global Fishing Watch (GFW) API v3 — public-global-fishing-effort v5.0 (AIS 2025)",
+  "ano": 2025,
+  "unidade": "horas de pesca aparente por célula (~0,01°)",
+  "total_horas_2025": 283309.5,
+  "celulas_ativas": 16882,
+  "max_horas_celula": 312.4,
+  "p98_horas_celula": 86.5,
+  "bounds": [
+    [
+      8.805,
+      -20.165
+    ],
+    [
+      12.335,
+      -15.555
+    ]
+  ]
+}

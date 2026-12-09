@@ -2196,3 +2196,21 @@ input:checked + .slider:before {
   color: #ffffff;
   border-color: var(--primary, #2e7d32);
 }
+
+/* Modo Noturno automático para camada Luzes Noturnas (filtro noturno no satélite Esri + NASA Black Marble) */
+.leaflet-container .leaflet-tile-pane {
+  transition: filter 0.45s ease;
+}
+
+.leaflet-container.map-night-mode {
+  background: #020617 !important;
+}
+
+.leaflet-container.map-night-mode .leaflet-tile-pane {
+  filter: sepia(0.35) hue-rotate(188deg) saturate(1.30) brightness(0.29) contrast(1.22);
+}
+
+.leaflet-container.map-night-mode .viirs-night-overlay {
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.72));
+}

@@ -1,0 +1,69 @@
+{
+  "dataset": "Global Mangrove Watch (GMW) v3.0 — Extensão de Manguezais (2020)",
+  "fonte": "Bunting et al. (2022) / Global Mangrove Watch v3.0 / JAXA / Digital Earth Africa",
+  "resolucao_nativa": "~25 metros (ALOS PALSAR / Sentinel)",
+  "ano": 2020,
+  "area_total_km2": 2673.8,
+  "area_total_ha": 267381,
+  "bounds": [
+    [
+      10.651778,
+      -16.897556
+    ],
+    [
+      12.686444,
+      -13.635333
+    ]
+  ],
+  "dimensoes_png": [
+    3670,
+    2289
+  ],
+  "por_regiao": [
+    {
+      "regiao": "Cacheu",
+      "area_km2": 1067.7,
+      "area_ha": 106767
+    },
+    {
+      "regiao": "Tombali",
+      "area_km2": 559.0,
+      "area_ha": 55899
+    },
+    {
+      "regiao": "Bolama / Bijagós",
+      "area_km2": 414.8,
+      "area_ha": 41478
+    },
+    {
+      "regiao": "Quinara",
+      "area_km2": 243.2,
+      "area_ha": 24318
+    },
+    {
+      "regiao": "Biombo",
+      "area_km2": 241.8,
+      "area_ha": 24176
+    },
+    {
+      "regiao": "Oio",
+      "area_km2": 125.3,
+      "area_ha": 12534
+    },
+    {
+      "regiao": "Setor Autônomo de Bissau",
+      "area_km2": 7.6,
+      "area_ha": 762
+    },
+    {
+      "regiao": "Bafatá",
+      "area_km2": 1.9,
+      "area_ha": 189
+    },
+    {
+      "regiao": "Gabu",
+      "area_km2": 0.0,
+      "area_ha": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "dataset": "Temperatura Média Anual do Ar (WorldClim v2.1)",
+  "fonte": "WorldClim v2.1 (Fick & Hijmans, 2017) — Média Histórica 1970–2000",
+  "unidade": "°C",
+  "min_c": 25.75,
+  "media_c": 26.62,
+  "max_c": 28.14,
+  "escala_min": 25.8,
+  "escala_max": 28.2,
+  "bounds": [
+    [
+      10.850458,
+      -16.727259
+    ],
+    [
+      12.696238,
+      -13.624878
+    ]
+  ]
+}

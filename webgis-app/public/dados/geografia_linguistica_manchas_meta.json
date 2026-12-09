@@ -1,0 +1,16 @@
+{
+  "dataset": "Geografia Linguística da Guiné-Bissau (Manchas Territoriais)",
+  "fonte": "ETH Zurich GREG (Geo-Referencing of Ethnic Groups) + Glottolog 5.x (MPI-EVA)",
+  "area_atlantico_congo_km2": 22439.2,
+  "area_mande_km2": 11750.1,
+  "bounds": [
+    [
+      10.850458,
+      -16.727259
+    ],
+    [
+      12.696238,
+      -13.624878
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "dataset": "Densidade Populacional em Grade 100 m (WorldPop 2026 Constrained)",
+  "fonte": "WorldPop — University of Southampton (Global 2015–2030 R2025A · GNB 2026 · 100 m)",
+  "unidade": "habitantes por hectare (~100×100 m)",
+  "populacao_estimada_total": 2269426,
+  "celulas_habitadas": 359763,
+  "max_hab_ha": 197.4,
+  "bounds": [
+    [
+      10.864167,
+      -16.715001
+    ],
+    [
+      12.686667,
+      -13.634167
+    ]
+  ]
+}

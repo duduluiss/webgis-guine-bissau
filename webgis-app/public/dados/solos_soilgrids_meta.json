@@ -1,0 +1,130 @@
+{
+  "fonte": "ISRIC — World Soil Information (SoilGrids 2.0 · 250 m)",
+  "wrb": {
+    "bounds": [
+      [
+        10.859259,
+        -16.717967
+      ],
+      [
+        12.687074,
+        -13.633325
+      ]
+    ],
+    "classes": [
+      {
+        "codigo": 0,
+        "nome": "Acrissolos (Acrisols)",
+        "cor": "#d97706",
+        "pct": 37.4,
+        "descricao": "Solos tropicais ácidos de planaltos e savanas; principais zonas de caju e culturas de sequeiro"
+      },
+      {
+        "codigo": 11,
+        "nome": "Fluvissolos (Fluvisols)",
+        "cor": "#0e7490",
+        "pct": 27.2,
+        "descricao": "Solos aluviais recentes em estuários, margens de rios e áreas de manguezal"
+      },
+      {
+        "codigo": 16,
+        "nome": "Leptossolos (Leptosols)",
+        "cor": "#78716c",
+        "pct": 11.4,
+        "descricao": "Solos rasos sobre crostas lateríticas e relevos colinosos (Boé e interior)"
+      },
+      {
+        "codigo": 12,
+        "nome": "Gleissolos (Gleysols)",
+        "cor": "#0284c7",
+        "pct": 10.8,
+        "descricao": "Solos hidromórficos de várzeas e bolanhas — base do cultivo tradicional de arroz"
+      },
+      {
+        "codigo": 18,
+        "nome": "Luvissolos (Luvisols)",
+        "cor": "#ca8a04",
+        "pct": 8.5,
+        "descricao": "Solos de fertilidade natural moderada a boa em planícies interiores"
+      },
+      {
+        "codigo": 6,
+        "nome": "Cambissolos (Cambisols)",
+        "cor": "#a16207",
+        "pct": 2.1,
+        "descricao": "Solos em formação moderada em áreas de transição"
+      },
+      {
+        "codigo": 29,
+        "nome": "Vertissolos (Vertisols)",
+        "cor": "#475569",
+        "pct": 1.0,
+        "descricao": "Solos argilosos expansivos em depressões e fundos de vale"
+      },
+      {
+        "codigo": 20,
+        "nome": "Feozems (Phaeozems)",
+        "cor": "#65a30d",
+        "pct": 0.9,
+        "descricao": "Solos escuros ricos em matéria orgânica"
+      },
+      {
+        "codigo": 4,
+        "nome": "Arenossolos (Arenosols)",
+        "cor": "#eab308",
+        "pct": 0.3,
+        "descricao": "Solos arenosos profundos de cordões e dunas costeiras"
+      },
+      {
+        "codigo": 24,
+        "nome": "Regossolos (Regosols)",
+        "cor": "#94a3b8",
+        "pct": 0.3,
+        "descricao": "Solos minerais pouco desenvolvidos"
+      },
+      {
+        "codigo": 25,
+        "nome": "Solonchaks",
+        "cor": "#8b5cf6",
+        "pct": 0.0,
+        "descricao": "Solos salinos costeiros"
+      }
+    ]
+  },
+  "soc": {
+    "bounds": [
+      [
+        10.859517,
+        -16.718856
+      ],
+      [
+        12.688483,
+        -13.633901
+      ]
+    ],
+    "unidade": "g/kg (0–5 cm)",
+    "min": 12.3,
+    "mediana": 28.4,
+    "max": 125.0,
+    "escala_min": 15.0,
+    "escala_max": 65.0
+  },
+  "ph": {
+    "bounds": [
+      [
+        10.859517,
+        -16.718856
+      ],
+      [
+        12.688483,
+        -13.633901
+      ]
+    ],
+    "unidade": "pH em H₂O (0–5 cm)",
+    "min": 3.5,
+    "mediana": 5.5,
+    "max": 6.1,
+    "escala_min": 4.8,
+    "escala_max": 6.0
+  }
+}

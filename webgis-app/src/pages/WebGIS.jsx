@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom';
 import L from 'leaflet';
 import { MapContainer, TileLayer, ZoomControl, GeoJSON, LayersControl, ImageOverlay, useMap } from 'react-leaflet';
-import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor } from 'lucide-react';
+import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor, Award, Compass, Bird, Feather, Zap, Wind, Cable, Thermometer, Sprout, FlaskConical, Moon, Languages, Ship } from 'lucide-react';
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import { translations } from '../i18n/translations';
@@ -21,6 +21,15 @@ import {
   culturaIcon,
   esportesIcon,
   portoIcon,
+  subestacaoOmvgIcon,
+  usinaSolarIcon,
+  centralEletricaIcon,
+  landingAceGbIcon,
+  landingAceRegIcon,
+  mineralFosfatoIcon,
+  mineralBauxitaIcon,
+  mineralAreiasIcon,
+  mineralOuroIcon,
   anchorSvg,
   planeSvg 
 } from './mapIcons';
@@ -63,6 +72,11 @@ const MapPanesSetup = () => {
   useEffect(() => {
     if (!map) return;
     
+    // -1. Pane de Limites Marítimos (abaixo das unidades terrestres para não bloquear cliques em terra)
+    if (!map.getPane('maritimePane')) {
+      const p = map.createPane('maritimePane');
+      p.style.zIndex = '420';
+    }
     // 0. Pane de Bacias Hidrográficas (acima de temas base e abaixo de água, limites e rios)
     if (!map.getPane('basinsPane')) {
       const p = map.createPane('basinsPane');
@@ -94,6 +108,22 @@ const MapPanesSetup = () => {
       p.style.zIndex = '620';
     }
   }, [map]);
+  return null;
+};
+
+// Sincroniza dinamicamente o Modo Noturno (escurecimento do mapa base) no container real do Leaflet
+const MapNightModeSync = ({ active }) => {
+  const map = useMap();
+  useEffect(() => {
+    if (!map) return;
+    const container = map.getContainer();
+    if (active) {
+      container.classList.add('map-night-mode');
+    } else {
+      container.classList.remove('map-night-mode');
+    }
+    return () => container.classList.remove('map-night-mode');
+  }, [map, active]);
   return null;
 };
 
@@ -138,6 +168,7 @@ const WebGIS = () => {
     pais: true,
     regioes: true,
     setores: false,
+    limitesMaritimos: false,
     capitalNacional: true,
     capitaisRegionais: true,
     sedesSetores: false,
@@ -148,8 +179,20 @@ const WebGIS = () => {
     esportes: false,
     censo: true,
     unidadesConservacao: false,
+    patrimonioUnescoRamsar: false,
+    manguezais: false,
+    manguezaisOpacity: 0.85,
+    esforcoPesqueiro: false,
+    esforcoPesqueiroOpacity: 0.90,
+    biodiversidadeFauna: false,
     biomas: false,
     geologia: false,
+    pedologiaSolos: false,
+    pedologiaSolosOpacity: 0.85,
+    recursosMinerais: false,
+    temperaturaMedia: false,
+    temperaturaMediaOpacity: 0.85,
+    climaKoppen: false,
     usoSolo: false,
     usoSoloOpacity: 0.85,
     hipsometria: false,
@@ -170,6 +213,22 @@ const WebGIS = () => {
     rodoviasPrincipais: false,
     rodoviasSecundarias: false,
     rodoviasTerciarias: false,
+    // Fase 2: Energia e Conectividade Moderna
+    potencialSolar: false,
+    potencialSolarOpacity: 0.85,
+    potencialEolico: false,
+    potencialEolicoOpacity: 0.85,
+    redeEletricaOmvg: false,
+    caboSubmarinoAce: false,
+    // Fase 4: Dinâmica Humana, Urbanização e Cultura
+    luzesNoturnas: false,
+    luzesNoturnasOpacity: 0.95,
+    densidadePopulacional: false,
+    densidadePopulacionalOpacity: 0.85,
+    manchaUrbana: false,
+    manchaUrbanaOpacity: 0.85,
+    geografiaLinguistica: false,
+    geografiaLinguisticaOpacity: 0.85,
     // Riscos Naturais (ThinkHazard - Setores)
     riscoFL: false,
     riscoUF: false,
@@ -183,6 +242,9 @@ const WebGIS = () => {
   });
 
   const [censoTheme, setCensoTheme] = useState('pessoas');
+  const [faunaSubtheme, setFaunaSubtheme] = useState('riqueza');
+  const [solosSubtheme, setSolosSubtheme] = useState('wrb');
+  const [nightDimMap, setNightDimMap] = useState(true);
 
   // Estado da Série Temporal de Precipitação (CHIRPS)
   const [chirpsIndex, setChirpsIndex] = useState(null);
@@ -285,6 +347,8 @@ const WebGIS = () => {
     hidrografiaGroup: false,
     infraestrutura: false,
     malhaRodoviaria: true,
+    energiaConectividade: false,
+    dinamicaHumana: false,
     riscosGroup: true
   });
 
@@ -376,6 +440,7 @@ const WebGIS = () => {
     pais: '/dados/pais.geojson',
     regioes: '/dados/regioes.geojson',
     setores: '/dados/setores.geojson',
+    limitesMaritimos: '/dados/limites_maritimos.geojson',
     capitalNacional: '/dados/capital_nacional.geojson',
     capitaisRegionais: '/dados/capitais_regionais.geojson',
     sedesSetores: '/dados/sedes_dos_setores.geojson',
@@ -386,8 +451,12 @@ const WebGIS = () => {
     esportes: '/dados/esportes.geojson',
     censo2026: '/dados/censo2026.geojson',
     unidadesConservacao: '/dados/unidades_conservacao.geojson',
+    patrimonioUnescoRamsar: '/dados/patrimonio_unesco_ramsar.geojson',
+    biodiversidadeFauna: '/dados/biodiversidade_fauna_setores.geojson',
     biomas: '/dados/biomas.geojson',
     geologia: '/dados/geologia.geojson',
+    recursosMinerais: '/dados/recursos_minerais.geojson',
+    climaKoppen: '/dados/clima_koppen_geiger.geojson',
     baciasHidrograficas: '/dados/bacias_hidrograficas.geojson',
     hidrografiaLinhas: '/dados/hidrografia_linhas.geojson',
     hidrografiaPoligonos: '/dados/hidrografia_poligonos.geojson',
@@ -396,6 +465,11 @@ const WebGIS = () => {
     rodoviasPrincipais: '/dados/rodovias_principais.geojson',
     rodoviasSecundarias: '/dados/rodovias_secundarias.geojson',
     rodoviasTerciarias: '/dados/rodovias_terciarias.geojson',
+    // Energia e Conectividade
+    redeEletricaOmvg: '/dados/rede_eletrica_omvg.geojson',
+    caboSubmarinoAce: '/dados/cabo_submarino_ace.geojson',
+    // Dinâmica Humana e Cultura
+    geografiaLinguistica: '/dados/geografia_linguistica.geojson',
     // ThinkHazard: Riscos por Setores
     riscoFL: '/dados/riscos/risco_setores_fl.geojson',
     riscoUF: '/dados/riscos/risco_setores_uf.geojson',
@@ -412,6 +486,7 @@ const WebGIS = () => {
     pais: null,
     regioes: null,
     setores: null,
+    limitesMaritimos: null,
     capitalNacional: null,
     capitaisRegionais: null,
     sedesSetores: null,
@@ -422,8 +497,12 @@ const WebGIS = () => {
     esportes: null,
     censo2026: null,
     unidadesConservacao: null,
+    patrimonioUnescoRamsar: null,
+    biodiversidadeFauna: null,
     biomas: null,
     geologia: null,
+    recursosMinerais: null,
+    climaKoppen: null,
     baciasHidrograficas: null,
     hidrografiaLinhas: null,
     hidrografiaPoligonos: null,
@@ -432,6 +511,9 @@ const WebGIS = () => {
     rodoviasPrincipais: null,
     rodoviasSecundarias: null,
     rodoviasTerciarias: null,
+    redeEletricaOmvg: null,
+    caboSubmarinoAce: null,
+    geografiaLinguistica: null,
     riscoFL: null,
     riscoUF: null,
     riscoCF: null,
@@ -487,7 +569,12 @@ const WebGIS = () => {
         const geoKey = key === 'censo' ? 'censo2026' : key;
         loadGeoData(geoKey);
       }
-      return { ...prev, [key]: willBeActive };
+      const next = { ...prev, [key]: willBeActive };
+      // Ao ativar Luzes Noturnas, desativa automaticamente o preenchimento opaco do Censo para o modo noturno aparecer de imediato
+      if (key === 'luzesNoturnas' && willBeActive) {
+        next.censo = false;
+      }
+      return next;
     });
   }, [loadGeoData]);
 
@@ -513,6 +600,19 @@ const WebGIS = () => {
     if (!geoData.censo2026) {
       loadGeoData('censo2026');
     }
+  };
+
+  const selectFaunaSubtheme = (subKey) => {
+    setFaunaSubtheme(subKey);
+    setLayers(prev => ({ ...prev, biodiversidadeFauna: true }));
+    if (!geoData.biodiversidadeFauna) {
+      loadGeoData('biodiversidadeFauna');
+    }
+  };
+
+  const selectSolosSubtheme = (subKey) => {
+    setSolosSubtheme(subKey);
+    setLayers(prev => ({ ...prev, pedologiaSolos: true }));
   };
 
   const isAllGroupSelected = (groupKeys) => groupKeys.every(key => layers[key]);
@@ -871,6 +971,415 @@ const WebGIS = () => {
       color: isMangrove ? '#047857' : '#ca8a04',
       fillOpacity: 0.45
     };
+  };
+
+  // Estilos e Popups: Limites Marítimos (ZEE 200 NM, Zona Conjunta AGC e Mar Territorial 12 NM)
+  const estiloLimitesMaritimos = (feature) => {
+    const cod = feature.properties?.codigo || '';
+    if (cod === 'AGC_CONJUNTA') {
+      return {
+        color: '#0f766e',
+        weight: 2.2,
+        dashArray: '7, 5',
+        fillColor: '#14b8a6',
+        fillOpacity: 0.14
+      };
+    }
+    if (cod === 'MAR_12NM') {
+      return {
+        color: '#1d4ed8',
+        weight: 2,
+        fillColor: '#3b82f6',
+        fillOpacity: 0.14
+      };
+    }
+    return {
+      color: '#0369a1',
+      weight: 2.4,
+      dashArray: '10, 6',
+      fillColor: '#0284c7',
+      fillOpacity: 0.09
+    };
+  };
+
+  const onEachLimiteMaritimo = (feature, layer) => {
+    const p = feature.properties || {};
+    const areaFmt = p.area_km2 ? Number(p.area_km2).toLocaleString('pt-BR') + ' km²' : '—';
+    const badgeColor = p.codigo === 'AGC_CONJUNTA' ? '#0f766e' : p.codigo === 'MAR_12NM' ? '#1d4ed8' : '#0369a1';
+    const popupContent = `
+      <div class="uc-popup">
+        <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${badgeColor};color:#fff;font-size:0.68rem;font-weight:700;margin-bottom:6px;letter-spacing:0.02em;">
+          ${p.tipo || 'Limite Marítimo'}
+        </div>
+        <strong>${p.nome || 'Zona Marítima'}</strong>
+        <p style="margin:6px 0;">${p.descricao || ''}</p>
+        <div style="font-size:0.76rem;color:#334155;border-top:1px solid #e2e8f0;padding-top:6px;display:grid;gap:3px;">
+          <div><strong>Soberania / Gestão:</strong> ${p.soberania || 'Guiné-Bissau'}</div>
+          <div><strong>Área estimada:</strong> ${areaFmt}</div>
+          <div><strong>ID Marine Regions:</strong> MRGID ${p.mrgid || '—'}</div>
+          <div style="color:#64748b;font-size:0.71rem;margin-top:2px;"><strong>Fonte:</strong> ${p.fonte || 'VLIZ — Marine Regions v12'}</div>
+        </div>
+      </div>
+    `;
+    layer.bindPopup(popupContent, { className: 'custom-popup-uc' });
+    layer.on({
+      mouseover: (e) => {
+        e.target.setStyle({ fillOpacity: 0.28, weight: 3.2 });
+      },
+      mouseout: (e) => {
+        e.target.setStyle(estiloLimitesMaritimos(feature));
+      }
+    });
+  };
+
+  // Estilos e Popups: Patrimônio Mundial UNESCO (2025), Reserva da Biosfera & Sítios Ramsar
+  const estiloPatrimonioUnescoRamsar = (feature) => {
+    const tipo = feature.properties?.tipo_curto || '';
+    if (tipo === 'unesco_wh') {
+      return {
+        color: '#b45309',
+        weight: 2.8,
+        fillColor: '#f59e0b',
+        fillOpacity: 0.30
+      };
+    }
+    if (tipo === 'biosfera_ramsar') {
+      return {
+        color: '#6d28d9',
+        weight: 2.2,
+        dashArray: '8, 5',
+        fillColor: '#8b5cf6',
+        fillOpacity: 0.10
+      };
+    }
+    return {
+      color: '#0e7490',
+      weight: 2.2,
+      fillColor: '#06b6d4',
+      fillOpacity: 0.28
+    };
+  };
+
+  const onEachPatrimonioUnescoRamsar = (feature, layer) => {
+    const p = feature.properties || {};
+    const areaKm2 = p.area_km2 ? Number(p.area_km2).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' km²' : '—';
+    const areaHa = p.area_km2 ? Math.round(Number(p.area_km2) * 100).toLocaleString('pt-BR') + ' ha' : '';
+    const badgeColor = p.tipo_curto === 'unesco_wh' ? '#b45309' : p.tipo_curto === 'biosfera_ramsar' ? '#6d28d9' : '#0e7490';
+    const popupContent = `
+      <div class="uc-popup">
+        <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${badgeColor};color:#fff;font-size:0.68rem;font-weight:700;margin-bottom:6px;letter-spacing:0.02em;">
+          ${p.categoria || 'Patrimônio Internacional'}
+        </div>
+        <strong>${p.nome || 'Sítio Internacional'}</strong>
+        <p style="margin:6px 0;">${p.descricao || ''}</p>
+        <div style="font-size:0.76rem;color:#334155;border-top:1px solid #e2e8f0;padding-top:6px;display:grid;gap:3px;">
+          <div><strong>Região:</strong> ${p.regiao || '—'}</div>
+          <div><strong>Área oficial:</strong> ${areaKm2}${areaHa ? ` (${areaHa})` : ''}</div>
+          <div><strong>Designação:</strong> ${p.criterios || p.ano || '—'}</div>
+          <div style="color:#64748b;font-size:0.71rem;margin-top:2px;"><strong>Fonte:</strong> ${p.fonte || 'UNEP-WCMC WDPA / UNESCO / Ramsar'}</div>
+        </div>
+      </div>
+    `;
+    layer.bindPopup(popupContent, { className: 'custom-popup-uc' });
+    layer.on({
+      mouseover: (e) => {
+        e.target.setStyle({ fillOpacity: p.tipo_curto === 'biosfera_ramsar' ? 0.22 : 0.48, weight: 3.4 });
+      },
+      mouseout: (e) => {
+        e.target.setStyle(estiloPatrimonioUnescoRamsar(feature));
+      }
+    });
+  };
+
+  // Estilos e Popups: Biodiversidade & Fauna Emblemática agregada por Setor (GBIF)
+  const getCorBiodiversidadeFauna = (props, subtheme) => {
+    if (subtheme === 'migratorias') {
+      const v = Number(props?.especies_chave_total || 0);
+      if (v >= 14) return '#0f766e';
+      if (v >= 10) return '#0284c7';
+      if (v >= 6)  return '#38bdf8';
+      if (v >= 2)  return '#bae6fd';
+      return '#f0f9ff';
+    }
+    const v = Number(props?.fauna_especies || 0);
+    if (v >= 280) return '#065f46';
+    if (v >= 200) return '#059669';
+    if (v >= 120) return '#34d399';
+    if (v >= 50)  return '#a7f3d0';
+    return '#ecfdf5';
+  };
+
+  const estiloBiodiversidadeFauna = (feature) => {
+    const fill = getCorBiodiversidadeFauna(feature.properties, faunaSubtheme);
+    return {
+      fillColor: fill,
+      color: faunaSubtheme === 'migratorias' ? '#0c4a6e' : '#064e3b',
+      weight: 1.4,
+      opacity: 0.9,
+      fillOpacity: 0.72
+    };
+  };
+
+  const onEachBiodiversidadeFauna = (feature, layer) => {
+    const p = feature.properties || {};
+    const embList = (p.fauna_emblematica || '').split(' | ').filter(Boolean);
+    const embAvesList = (p.aves_emblematicas || '').split(' | ').filter(Boolean);
+    const migList = (p.aves_migratorias || '').split(' | ').filter(Boolean);
+
+    const renderBadges = (items, bg, color, border) =>
+      items.map((txt) => `<span style="display:inline-block;padding:2px 7px;margin:2px 3px 2px 0;border-radius:999px;background:${bg};color:${color};border:1px solid ${border};font-size:0.69rem;line-height:1.25;">${txt}</span>`).join('');
+
+    const popupContent = `
+      <div class="uc-popup" style="min-width:255px;max-width:320px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+          <span style="display:inline-block;padding:2px 7px;border-radius:999px;background:#065f46;color:#fff;font-size:0.66rem;font-weight:700;letter-spacing:0.02em;">
+            Biodiversidade · GBIF
+          </span>
+          <span style="font-size:0.71rem;color:#64748b;font-weight:600;">${p.regiao || ''}</span>
+        </div>
+        <strong style="font-size:0.95rem;color:#0f172a;">${p.setor || 'Setor'}</strong>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;">
+          <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:6px 8px;">
+            <div style="font-size:0.66rem;color:#065f46;font-weight:600;">Espécies de Fauna</div>
+            <div style="font-size:1.05rem;font-weight:800;color:#064e3b;">${Number(p.fauna_especies || 0).toLocaleString('pt-BR')}</div>
+            <div style="font-size:0.64rem;color:#047857;">${Number(p.fauna_ocorrencias || 0).toLocaleString('pt-BR')} registros</div>
+          </div>
+          <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:6px 8px;">
+            <div style="font-size:0.66rem;color:#0369a1;font-weight:600;">Espécies-Chave</div>
+            <div style="font-size:1.05rem;font-weight:800;color:#0c4a6e;">${p.especies_chave_total || 0}</div>
+            <div style="font-size:0.64rem;color:#0284c7;">${p.aves_migratorias_qtd || 0} migrat. · ${(p.fauna_emblematica_qtd || 0) + (p.aves_emblematicas_qtd || 0)} embl.</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.73rem;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:5px 8px;margin-bottom:7px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;">
+          <span><strong>Aves:</strong> ${p.aves_especies || 0}</span>
+          <span><strong>Mamíf.:</strong> ${p.mamiferos_especies || 0}</span>
+          <span><strong>Répteis:</strong> ${p.repteis_especies || 0}</span>
+          <span><strong>Anfíb.:</strong> ${p.anfibios_especies || 0}</span>
+        </div>
+
+        ${embList.length > 0 ? `
+          <div style="margin-bottom:6px;">
+            <div style="font-size:0.7rem;font-weight:700;color:#92400e;margin-bottom:2px;">Fauna Emblemática Registrada:</div>
+            <div>${renderBadges(embList, '#fef3c7', '#92400e', '#fcd34d')}</div>
+          </div>
+        ` : ''}
+
+        ${(migList.length > 0 || embAvesList.length > 0) ? `
+          <div style="margin-bottom:6px;">
+            <div style="font-size:0.7rem;font-weight:700;color:#075985;margin-bottom:2px;">Aves Migratórias &amp; Emblemáticas:</div>
+            <div>
+              ${renderBadges(embAvesList, '#e0f2fe', '#075985', '#7dd3fc')}
+              ${renderBadges(migList, '#f0fdfa', '#115e59', '#5eead4')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div style="font-size:0.67rem;color:#64748b;border-top:1px solid #e2e8f0;padding-top:5px;line-height:1.35;">
+          <strong>Fonte:</strong> GBIF (registros científicos georreferenciados em GW, agregados por setor). Os totais refletem registros catalogados e variam conforme o esforço amostral local.
+        </div>
+      </div>
+    `;
+    layer.bindPopup(popupContent, { className: 'custom-popup-uc', maxWidth: 340 });
+    layer.on({
+      mouseover: (e) => {
+        e.target.setStyle({ weight: 2.8, fillOpacity: 0.88 });
+      },
+      mouseout: (e) => {
+        e.target.setStyle(estiloBiodiversidadeFauna(feature));
+      }
+    });
+  };
+
+  // Estilos e Popups: Rede Elétrica OMVG (225 kV) e Subestações / Usinas
+  const estiloRedeEletrica = (feature) => {
+    const cls = feature.properties?.classe || '';
+    if (cls === 'linha_225kv') {
+      return { color: '#ea580c', weight: 3.6, opacity: 0.95 };
+    }
+    return { color: '#f59e0b', weight: 2.3, opacity: 0.9, dashArray: '6, 4' };
+  };
+
+  const pointToLayerRedeEletrica = (feature, latlng) => {
+    const cls = feature.properties?.classe || '';
+    const icon = cls === 'usina_solar'
+      ? usinaSolarIcon
+      : cls === 'central_eletrica'
+        ? centralEletricaIcon
+        : subestacaoOmvgIcon;
+    return L.marker(latlng, { icon, pane: 'infraPointsPane' });
+  };
+
+  const onEachRedeEletrica = (feature, layer) => {
+    const p = feature.properties || {};
+    const isLine = p.classe === 'linha_225kv' || p.classe === 'linha_mt';
+    const badgeBg = p.classe === 'usina_solar' ? '#ca8a04' : p.classe === 'linha_225kv' || p.classe === 'subestacao_225kv' ? '#ea580c' : '#475569';
+    const badgeTxt = p.classe === 'usina_solar' ? 'Geração Solar' : p.tensao_kv ? `Rede ${p.tensao_kv} kV` : 'Infraestrutura Elétrica';
+    const popupContent = `
+      <div class="uc-popup">
+        <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${badgeBg};color:#fff;font-size:0.68rem;font-weight:700;margin-bottom:5px;">
+          ${badgeTxt}
+        </div>
+        <strong>${p.nome || 'Infraestrutura Elétrica'}</strong>
+        <p style="margin:5px 0;">${p.descricao || ''}</p>
+        <div style="font-size:0.75rem;color:#334155;border-top:1px solid #e2e8f0;padding-top:5px;display:grid;gap:2px;">
+          <div><strong>Operador:</strong> ${p.operador || '—'}</div>
+          <div><strong>Situação:</strong> ${p.status || '—'}</div>
+          ${p.extensao_km ? `<div><strong>Extensão no trecho:</strong> ${Number(p.extensao_km).toLocaleString('pt-BR')} km</div>` : ''}
+          <div style="color:#64748b;font-size:0.7rem;margin-top:2px;"><strong>Fonte:</strong> ${p.fonte || 'OMVG / Banco Mundial / OSM'}</div>
+        </div>
+      </div>
+    `;
+    layer.bindPopup(popupContent, { className: 'custom-popup-uc' });
+    if (isLine) {
+      layer.on({
+        mouseover: (e) => e.target.setStyle({ weight: 5, opacity: 1 }),
+        mouseout: (e) => e.target.setStyle(estiloRedeEletrica(feature))
+      });
+    }
+  };
+
+  // Estilos e Popups: Cabo Submarino de Fibra Ótica (ACE — TeleGeography)
+  const estiloCaboSubmarino = () => ({
+    color: '#0284c7',
+    weight: 3.2,
+    opacity: 0.92,
+    dashArray: '10, 5'
+  });
+
+  const pointToLayerCaboSubmarino = (feature, latlng) => {
+    const isGb = feature.properties?.classe === 'landing_gb';
+    return L.marker(latlng, { icon: isGb ? landingAceGbIcon : landingAceRegIcon, pane: 'infraPointsPane' });
+  };
+
+  const onEachCaboSubmarino = (feature, layer) => {
+    const p = feature.properties || {};
+    const isGb = p.classe === 'landing_gb';
+    const badgeBg = isGb ? '#0284c7' : '#0369a1';
+    const badgeTxt = p.classe === 'cabo_submarino' ? 'Fibra Ótica Submarina' : isGb ? 'Estação de Pouso · Guiné-Bissau' : 'Conexão Regional ACE';
+    const popupContent = `
+      <div class="uc-popup">
+        <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${badgeBg};color:#fff;font-size:0.68rem;font-weight:700;margin-bottom:5px;">
+          ${badgeTxt}
+        </div>
+        <strong>${p.nome || 'Cabo Submarino ACE'}</strong>
+        <p style="margin:5px 0;">${p.descricao || ''}</p>
+        <div style="font-size:0.75rem;color:#334155;border-top:1px solid #e2e8f0;padding-top:5px;display:grid;gap:2px;">
+          <div><strong>Extensão global:</strong> ${p.comprimento_total || '17.000 km'}</div>
+          <div><strong>Entrada em operação:</strong> ${p.inicio_operacao || 'Dezembro de 2012'}</div>
+          <div style="color:#64748b;font-size:0.7rem;margin-top:2px;"><strong>Fonte:</strong> ${p.fonte || 'TeleGeography — Submarine Cable Map v3'}</div>
+        </div>
+      </div>
+    `;
+    layer.bindPopup(popupContent, { className: 'custom-popup-uc' });
+  };
+
+  // Estilos e Popups: Zonas Climáticas Köppen-Geiger (WorldClim v2.1 / Beck et al.)
+  const estiloClimaKoppen = (feature) => {
+    const cod = feature.properties?.codigo || '';
+    if (cod === 'Am') {
+      return { fillColor: '#0284c7', color: '#0369a1', weight: 2, fillOpacity: 0.42 };
+    }
+    return { fillColor: '#f59e0b', color: '#b45309', weight: 1.6, fillOpacity: 0.28 };
+  };
+
+  const onEachClimaKoppen = (feature, layer) => {
+    const p = feature.properties || {};
+    const isAm = p.codigo === 'Am';
+    const badgeBg = isAm ? '#0284c7' : '#d97706';
+    const popupContent = `
+      <div class="uc-popup">
+        <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${badgeBg};color:#fff;font-size:0.68rem;font-weight:700;margin-bottom:5px;">
+          Köppen-Geiger · ${p.codigo || 'A'}
+        </div>
+        <strong>${p.nome || 'Zona Climática'}</strong>
+        <p style="margin:5px 0;">${p.descricao || ''}</p>
+        <div style="font-size:0.75rem;color:#334155;border-top:1px solid #e2e8f0;padding-top:5px;display:grid;gap:2px;">
+          <div><strong>Área no território:</strong> ${p.area_km2 ? Number(p.area_km2).toLocaleString('pt-BR') + ' km²' : '—'}</div>
+          <div><strong>Temperatura média anual:</strong> ${p.temp_media_c || '—'} °C</div>
+          <div><strong>Precipitação média anual:</strong> ${p.prec_media_mm ? Number(p.prec_media_mm).toLocaleString('pt-BR') + ' mm' : '—'}</div>
+          <div style="color:#64748b;font-size:0.7rem;margin-top:2px;"><strong>Fonte:</strong> ${p.fonte || 'WorldClim v2.1 / Köppen-Geiger'}</div>
+        </div>
+      </div>
+    `;
+    layer.bindPopup(popupContent, { className: 'custom-popup-uc' });
+    layer.on({
+      mouseover: (e) => e.target.setStyle({ fillOpacity: 0.55, weight: 2.8 }),
+      mouseout: (e) => e.target.setStyle(estiloClimaKoppen(feature))
+    });
+  };
+
+  // Estilos e Popups: Recursos Minerais Estratégicos (USGS / LNEG-DGGM)
+  const pointToLayerRecursoMineral = (feature, latlng) => {
+    const cls = feature.properties?.classe || '';
+    const icon = cls === 'fosfato'
+      ? mineralFosfatoIcon
+      : cls === 'bauxita'
+        ? mineralBauxitaIcon
+        : cls === 'ouro_metais'
+          ? mineralOuroIcon
+          : mineralAreiasIcon;
+    return L.marker(latlng, { icon, pane: 'infraPointsPane' });
+  };
+
+  const onEachRecursoMineral = (feature, layer) => {
+    const p = feature.properties || {};
+    const cls = p.classe || '';
+    const badgeBg = cls === 'fosfato' ? '#059669' : cls === 'bauxita' ? '#b91c1c' : cls === 'ouro_metais' ? '#ca8a04' : '#334155';
+    const popupContent = `
+      <div class="uc-popup">
+        <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${badgeBg};color:#fff;font-size:0.68rem;font-weight:700;margin-bottom:5px;">
+          ${p.substancia || 'Recurso Mineral'}
+        </div>
+        <strong>${p.nome || 'Jazida / Ocorrência Mineral'}</strong>
+        <p style="margin:5px 0;">${p.descricao || ''}</p>
+        <div style="font-size:0.75rem;color:#334155;border-top:1px solid #e2e8f0;padding-top:5px;display:grid;gap:2px;">
+          <div><strong>Localização:</strong> ${p.setor || '—'}${p.regiao ? ` (${p.regiao})` : ''}</div>
+          <div><strong>Situação:</strong> ${p.status || '—'}</div>
+          <div><strong>Referência:</strong> ${p.uid_usgs || '—'}</div>
+          <div style="color:#64748b;font-size:0.7rem;margin-top:2px;"><strong>Fonte:</strong> ${p.fonte || 'USGS / LNEG-DGGM'}</div>
+        </div>
+      </div>
+    `;
+    layer.bindPopup(popupContent, { className: 'custom-popup-uc' });
+  };
+
+  // Estilos e Popups: Geografia Linguística em Manchas Territoriais (ETH Zurich GREG + Glottolog 5.x)
+  const estiloLinguistica = () => ({
+    color: 'transparent',
+    weight: 0,
+    fillColor: '#000000',
+    fillOpacity: 0
+  });
+
+  const onEachLinguistica = (feature, layer) => {
+    const p = feature.properties || {};
+    const fk = p.familia_key || '';
+    const badgeBg = fk === 'mande' ? '#d97706' : '#0f766e';
+    const areaFmt = p.area_km2 ? `${Number(p.area_km2).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} km²` : '—';
+    const popupContent = `
+      <div class="uc-popup" style="min-width:255px;max-width:320px;">
+        <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${badgeBg};color:#fff;font-size:0.67rem;font-weight:700;margin-bottom:5px;">
+          Mancha Territorial Linguística
+        </div>
+        <strong>${p.nome || 'Família Linguística'}</strong>
+        <p style="margin:5px 0;">${p.descricao || ''}</p>
+        <div style="font-size:0.74rem;color:#334155;border-top:1px solid #e2e8f0;padding-top:5px;display:grid;gap:3px;">
+          <div><strong>Línguas / subgrupos principais:</strong> ${p.subgrupos || '—'}</div>
+          <div><strong>Área territorial estimada:</strong> ${areaFmt}</div>
+          <div style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:5px;padding:4px 7px;color:#5b21b6;font-size:0.70rem;margin-top:2px;">
+            ${p.nota_nacional || ''}
+          </div>
+          <div style="color:#64748b;font-size:0.68rem;margin-top:2px;"><strong>Fontes:</strong> ${p.fonte || 'ETH Zurich GREG + Glottolog 5.x'}</div>
+        </div>
+      </div>
+    `;
+    layer.bindPopup(popupContent, { className: 'custom-popup-uc', maxWidth: 330 });
+    layer.on({
+      mouseover: (e) => e.target.setStyle({ color: badgeBg, weight: 1.8, fillOpacity: 0.08, fillColor: badgeBg }),
+      mouseout: (e) => e.target.setStyle(estiloLinguistica())
+    });
   };
 
   const onEachBioma = (feature, layer) => {
@@ -1628,7 +2137,7 @@ const WebGIS = () => {
         <div className="sidebar-content">
           {/* Limites e Sedes Administrativas */}
           <div className="layer-group tour-admin-group">
-            {renderGroupHeader(t.limitesAdministrativos, 'admin', ['pais', 'regioes', 'setores', 'capitalNacional', 'capitaisRegionais', 'sedesSetores'])}
+            {renderGroupHeader(t.limitesAdministrativos, 'admin', ['pais', 'regioes', 'setores', 'limitesMaritimos', 'capitalNacional', 'capitaisRegionais', 'sedesSetores'])}
             {expandedGroups.admin && (
               <div className="group-items animate-fade-in">
                 {/* Interruptor de Rótulos no Mapa */}
@@ -1669,6 +2178,14 @@ const WebGIS = () => {
                   active={layers.setores} 
                   onClick={() => toggleLayer('setores')} 
                   downloadUrl="/downloads/shapefiles/setores_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+                <LayerItem 
+                  title={t.limitesMaritimos} 
+                  icon={Compass} 
+                  active={layers.limitesMaritimos} 
+                  onClick={() => toggleLayer('limitesMaritimos')} 
+                  downloadUrl="/downloads/shapefiles/limites_maritimos_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
                 <LayerItem 
@@ -1800,7 +2317,7 @@ const WebGIS = () => {
 
           {/* Temas Ambientais e Físicos */}
           <div className="layer-group">
-            {renderGroupHeader(t.temasAmbientais, 'ambientais', ['unidadesConservacao', 'biomas', 'geologia', 'usoSolo', 'hipsometria', 'hillshade', 'batimetria', 'precipitacao', 'riscoInundacao', 'baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos'])}
+            {renderGroupHeader(t.temasAmbientais, 'ambientais', ['unidadesConservacao', 'patrimonioUnescoRamsar', 'manguezais', 'esforcoPesqueiro', 'biodiversidadeFauna', 'biomas', 'geologia', 'pedologiaSolos', 'recursosMinerais', 'usoSolo', 'hipsometria', 'hillshade', 'batimetria', 'precipitacao', 'temperaturaMedia', 'climaKoppen', 'riscoInundacao', 'baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos'])}
             {expandedGroups.ambientais && (
               <div className="group-items animate-fade-in">
                 <LayerItem 
@@ -1811,6 +2328,91 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/unidades_conservacao_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                <LayerItem 
+                  title={t.patrimonioUnescoRamsar} 
+                  icon={Award} 
+                  active={layers.patrimonioUnescoRamsar} 
+                  onClick={() => toggleLayer('patrimonioUnescoRamsar')} 
+                  downloadUrl="/downloads/shapefiles/patrimonio_unesco_ramsar_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+                <LayerItem 
+                  title={t.manguezais} 
+                  icon={Trees} 
+                  active={layers.manguezais} 
+                  onClick={() => toggleLayer('manguezais')} 
+                />
+                {layers.manguezais && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaManguezais}</span>
+                      <b>{Math.round((1 - (layers.manguezaisOpacity !== undefined ? layers.manguezaisOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.manguezaisOpacity !== undefined ? layers.manguezaisOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, manguezaisOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+                <LayerItem 
+                  title={t.esforcoPesqueiro} 
+                  icon={Ship} 
+                  active={layers.esforcoPesqueiro} 
+                  onClick={() => toggleLayer('esforcoPesqueiro')} 
+                />
+                {layers.esforcoPesqueiro && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaPesca}</span>
+                      <b>{Math.round((1 - (layers.esforcoPesqueiroOpacity !== undefined ? layers.esforcoPesqueiroOpacity : 0.90)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.esforcoPesqueiroOpacity !== undefined ? layers.esforcoPesqueiroOpacity : 0.90} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, esforcoPesqueiroOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+                <LayerItem 
+                  title={t.biodiversidadeFauna} 
+                  icon={Bird} 
+                  active={layers.biodiversidadeFauna} 
+                  onClick={() => toggleLayer('biodiversidadeFauna')} 
+                  downloadUrl="/downloads/shapefiles/biodiversidade_fauna_setores_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+                {layers.biodiversidadeFauna && (
+                  <div className="censo-theme-selector animate-fade-in" style={{ marginTop: '4px', marginBottom: '6px' }}>
+                    <div className="censo-theme-label">Subtema de Biodiversidade:</div>
+                    <div className="censo-theme-buttons">
+                      <button
+                        className={`censo-theme-btn ${faunaSubtheme === 'riqueza' ? 'active' : ''}`}
+                        onClick={() => selectFaunaSubtheme('riqueza')}
+                        title="Total de espécies de fauna catalogadas por setor (GBIF)"
+                      >
+                        <Bird size={14} />
+                        <span>Riqueza Total</span>
+                      </button>
+                      <button
+                        className={`censo-theme-btn ${faunaSubtheme === 'migratorias' ? 'active' : ''}`}
+                        onClick={() => selectFaunaSubtheme('migratorias')}
+                        title="Aves migratórias e espécies emblemáticas monitoradas por setor"
+                      >
+                        <Feather size={14} />
+                        <span>Migratórias &amp; Embl.</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
                 <LayerItem 
                   title={t.biomas} 
                   icon={Globe} 
@@ -1825,6 +2427,68 @@ const WebGIS = () => {
                   active={layers.geologia} 
                   onClick={() => toggleLayer('geologia')} 
                   downloadUrl="/downloads/shapefiles/geologia_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+                <LayerItem 
+                  title={t.pedologiaSolos} 
+                  icon={Sprout} 
+                  active={layers.pedologiaSolos} 
+                  onClick={() => toggleLayer('pedologiaSolos')} 
+                />
+                {layers.pedologiaSolos && (
+                  <>
+                    <div className="censo-theme-selector animate-fade-in" style={{ marginTop: '4px', marginBottom: '4px' }}>
+                      <div className="censo-theme-label">Propriedade do Solo (SoilGrids 250 m):</div>
+                      <div className="censo-theme-buttons">
+                        <button
+                          className={`censo-theme-btn ${solosSubtheme === 'wrb' ? 'active' : ''}`}
+                          onClick={() => selectSolosSubtheme('wrb')}
+                          title="Classes de Solo WRB (Acrissolos, Fluvissolos, Gleissolos etc.)"
+                        >
+                          <Layers size={13} />
+                          <span>Classes WRB</span>
+                        </button>
+                        <button
+                          className={`censo-theme-btn ${solosSubtheme === 'soc' ? 'active' : ''}`}
+                          onClick={() => selectSolosSubtheme('soc')}
+                          title="Carbono Orgânico do Solo (0–5 cm, g/kg)"
+                        >
+                          <Sprout size={13} />
+                          <span>Carbono Org.</span>
+                        </button>
+                        <button
+                          className={`censo-theme-btn ${solosSubtheme === 'ph' ? 'active' : ''}`}
+                          onClick={() => selectSolosSubtheme('ph')}
+                          title="pH do Solo em H₂O (0–5 cm)"
+                        >
+                          <FlaskConical size={13} />
+                          <span>pH (H₂O)</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div className="opacity-control-box animate-fade-in">
+                      <div className="opacity-label-row">
+                        <span>{t.transparenciaSolos}</span>
+                        <b>{Math.round((1 - (layers.pedologiaSolosOpacity !== undefined ? layers.pedologiaSolosOpacity : 0.85)) * 100)}%</b>
+                      </div>
+                      <input 
+                        type="range" 
+                        min="0.1" 
+                        max="1" 
+                        step="0.05" 
+                        value={layers.pedologiaSolosOpacity !== undefined ? layers.pedologiaSolosOpacity : 0.85} 
+                        onChange={(e) => setLayers(prev => ({ ...prev, pedologiaSolosOpacity: parseFloat(e.target.value) }))}
+                        className="opacity-slider"
+                      />
+                    </div>
+                  </>
+                )}
+                <LayerItem 
+                  title={t.recursosMinerais} 
+                  icon={Gem} 
+                  active={layers.recursosMinerais} 
+                  onClick={() => toggleLayer('recursosMinerais')} 
+                  downloadUrl="/downloads/shapefiles/recursos_minerais_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
                 <LayerItem 
@@ -1966,6 +2630,39 @@ const WebGIS = () => {
                 )}
 
                 <LayerItem 
+                  title={t.temperaturaMedia} 
+                  icon={Thermometer} 
+                  active={layers.temperaturaMedia} 
+                  onClick={() => toggleLayer('temperaturaMedia')} 
+                />
+                {layers.temperaturaMedia && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaTemperatura}</span>
+                      <b>{Math.round((1 - (layers.temperaturaMediaOpacity !== undefined ? layers.temperaturaMediaOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.temperaturaMediaOpacity !== undefined ? layers.temperaturaMediaOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, temperaturaMediaOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+
+                <LayerItem 
+                  title={t.climaKoppen} 
+                  icon={Sun} 
+                  active={layers.climaKoppen} 
+                  onClick={() => toggleLayer('climaKoppen')} 
+                  downloadUrl="/downloads/shapefiles/clima_koppen_geiger_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+
+                <LayerItem 
                   title={t.riscoInundacao} 
                   icon={AlertTriangle} 
                   active={layers.riscoInundacao} 
@@ -2083,6 +2780,194 @@ const WebGIS = () => {
             )}
           </div>
           
+          {/* Energia e Conectividade Moderna */}
+          <div className="layer-group">
+            {renderGroupHeader(t.energiaConectividade, 'energiaConectividade', ['potencialSolar', 'potencialEolico', 'redeEletricaOmvg', 'caboSubmarinoAce'])}
+            {expandedGroups.energiaConectividade && (
+              <div className="group-items animate-fade-in">
+                <LayerItem 
+                  title={t.potencialSolar} 
+                  icon={Sun} 
+                  active={layers.potencialSolar} 
+                  onClick={() => toggleLayer('potencialSolar')} 
+                />
+                {layers.potencialSolar && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaSolar}</span>
+                      <b>{Math.round((1 - (layers.potencialSolarOpacity !== undefined ? layers.potencialSolarOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.potencialSolarOpacity !== undefined ? layers.potencialSolarOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, potencialSolarOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+
+                <LayerItem 
+                  title={t.potencialEolico} 
+                  icon={Wind} 
+                  active={layers.potencialEolico} 
+                  onClick={() => toggleLayer('potencialEolico')} 
+                />
+                {layers.potencialEolico && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaEolico}</span>
+                      <b>{Math.round((1 - (layers.potencialEolicoOpacity !== undefined ? layers.potencialEolicoOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.potencialEolicoOpacity !== undefined ? layers.potencialEolicoOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, potencialEolicoOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+
+                <LayerItem 
+                  title={t.redeEletricaOmvg} 
+                  icon={Zap} 
+                  active={layers.redeEletricaOmvg} 
+                  onClick={() => toggleLayer('redeEletricaOmvg')} 
+                  downloadUrl="/downloads/shapefiles/rede_eletrica_omvg_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+
+                <LayerItem 
+                  title={t.caboSubmarinoAce} 
+                  icon={Cable} 
+                  active={layers.caboSubmarinoAce} 
+                  onClick={() => toggleLayer('caboSubmarinoAce')} 
+                  downloadUrl="/downloads/shapefiles/cabo_submarino_ace_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Dinâmica Humana, Urbanização e Cultura */}
+          <div className="layer-group">
+            {renderGroupHeader(t.dinamicaHumanaCultura, 'dinamicaHumana', ['luzesNoturnas', 'densidadePopulacional', 'manchaUrbana', 'geografiaLinguistica'])}
+            {expandedGroups.dinamicaHumana && (
+              <div className="group-items animate-fade-in">
+                <LayerItem 
+                  title={t.luzesNoturnas} 
+                  icon={Moon} 
+                  active={layers.luzesNoturnas} 
+                  onClick={() => toggleLayer('luzesNoturnas')} 
+                />
+                {layers.luzesNoturnas && (
+                  <div className="opacity-control-box animate-fade-in" style={{ gap: '6px' }}>
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaLuzesNoturnas}</span>
+                      <b>{Math.round((layers.luzesNoturnasOpacity !== undefined ? layers.luzesNoturnasOpacity : 0.95) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.2" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.luzesNoturnasOpacity !== undefined ? layers.luzesNoturnasOpacity : 0.95} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, luzesNoturnasOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.74rem', color: 'var(--text-main)', cursor: 'pointer', marginTop: '2px' }}>
+                      <input
+                        type="checkbox"
+                        checked={nightDimMap}
+                        onChange={(e) => setNightDimMap(e.target.checked)}
+                      />
+                      <span>Escurecer mapa base (Modo Noturno)</span>
+                    </label>
+                  </div>
+                )}
+
+                <LayerItem 
+                  title={t.densidadePopulacional} 
+                  icon={Users} 
+                  active={layers.densidadePopulacional} 
+                  onClick={() => toggleLayer('densidadePopulacional')} 
+                />
+                {layers.densidadePopulacional && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaWorldPop}</span>
+                      <b>{Math.round((1 - (layers.densidadePopulacionalOpacity !== undefined ? layers.densidadePopulacionalOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.densidadePopulacionalOpacity !== undefined ? layers.densidadePopulacionalOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, densidadePopulacionalOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+
+                <LayerItem 
+                  title={t.manchaUrbana} 
+                  icon={Building2} 
+                  active={layers.manchaUrbana} 
+                  onClick={() => toggleLayer('manchaUrbana')} 
+                />
+                {layers.manchaUrbana && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaGhsl}</span>
+                      <b>{Math.round((1 - (layers.manchaUrbanaOpacity !== undefined ? layers.manchaUrbanaOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.manchaUrbanaOpacity !== undefined ? layers.manchaUrbanaOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, manchaUrbanaOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+
+                <LayerItem 
+                  title={t.geografiaLinguistica} 
+                  icon={Languages} 
+                  active={layers.geografiaLinguistica} 
+                  onClick={() => toggleLayer('geografiaLinguistica')} 
+                  downloadUrl="/downloads/shapefiles/geografia_linguistica_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+                {layers.geografiaLinguistica && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaLinguistica}</span>
+                      <b>{Math.round((1 - (layers.geografiaLinguisticaOpacity !== undefined ? layers.geografiaLinguisticaOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.geografiaLinguisticaOpacity !== undefined ? layers.geografiaLinguisticaOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, geografiaLinguisticaOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
           {/* Riscos Naturais */}
           <div className="layer-group">
             {renderGroupHeader('Riscos Naturais', 'riscosGroup', ['riscoFL','riscoUF','riscoCF','riscoEH','riscoWF','riscoDG','riscoEQ','riscoTS','riscoLS'])}
@@ -2189,9 +3074,11 @@ const WebGIS = () => {
           center={center} 
           zoom={8} 
           zoomControl={false}
+          className={layers.luzesNoturnas && nightDimMap ? 'map-night-mode' : ''}
         >
           {/* Inicialização da Hierarquia de Panes do Leaflet */}
           <MapPanesSetup />
+          <MapNightModeSync active={layers.luzesNoturnas && nightDimMap} />
           <MapPopup3DHandler onOpen3D={openModel3D} />
 
           <LayersControl position="topright">
@@ -2217,6 +3104,118 @@ const WebGIS = () => {
               bounds={[[10.6515, -16.8975], [12.686166666666667, -13.634916666666667]]}
               opacity={layers.usoSoloOpacity !== undefined ? layers.usoSoloOpacity : 0.85}
               zIndex={350}
+            />
+          )}
+
+          {/* Overlay Raster de Manguezais / Tarrafes (Global Mangrove Watch v3.0 — 2020) */}
+          {layers.manguezais && (
+            <ImageOverlay
+              url={assetUrl('/dados/manguezais_gmw2020.png')}
+              bounds={[[10.651333, -16.897556], [12.686444, -13.634667]]}
+              opacity={layers.manguezaisOpacity !== undefined ? layers.manguezaisOpacity : 0.85}
+              zIndex={352}
+            />
+          )}
+
+          {/* Overlay Raster de Esforço Pesqueiro Aparente na ZEE e AGC (Global Fishing Watch 2025) */}
+          {layers.esforcoPesqueiro && (
+            <ImageOverlay
+              url={assetUrl('/dados/esforco_pesqueiro_gfw.png')}
+              bounds={[[8.805000, -20.165000], [12.335000, -15.555000]]}
+              opacity={layers.esforcoPesqueiroOpacity !== undefined ? layers.esforcoPesqueiroOpacity : 0.90}
+              zIndex={351}
+            />
+          )}
+
+          {/* Overlay Raster de Potencial Solar Fotovoltaico (Global Solar Atlas / Solargis 2025) */}
+          {layers.potencialSolar && (
+            <ImageOverlay
+              url={assetUrl('/dados/potencial_solar_gsa.png')}
+              bounds={[[10.850458, -16.727259], [12.696238, -13.624878]]}
+              opacity={layers.potencialSolarOpacity !== undefined ? layers.potencialSolarOpacity : 0.85}
+              zIndex={347}
+            />
+          )}
+
+          {/* Overlay Raster de Potencial Eólico a 100 m (Global Wind Atlas v3) */}
+          {layers.potencialEolico && (
+            <ImageOverlay
+              url={assetUrl('/dados/potencial_eolico_gwa.png')}
+              bounds={[[10.65125, -16.89875], [12.68625, -13.63375]]}
+              opacity={layers.potencialEolicoOpacity !== undefined ? layers.potencialEolicoOpacity : 0.85}
+              zIndex={348}
+            />
+          )}
+
+          {/* Overlay Raster de Pedologia e Solos (ISRIC SoilGrids 2.0 · 250 m — 3 subtemas) */}
+          {layers.pedologiaSolos && (
+            <ImageOverlay
+              key={`solos-${solosSubtheme}`}
+              url={assetUrl(
+                solosSubtheme === 'soc'
+                  ? '/dados/solos_soc_soilgrids.png'
+                  : solosSubtheme === 'ph'
+                    ? '/dados/solos_ph_soilgrids.png'
+                    : '/dados/solos_wrb_soilgrids.png'
+              )}
+              bounds={
+                solosSubtheme === 'wrb'
+                  ? [[10.859259, -16.717967], [12.687074, -13.633325]]
+                  : [[10.859517, -16.718856], [12.688483, -13.633901]]
+              }
+              opacity={layers.pedologiaSolosOpacity !== undefined ? layers.pedologiaSolosOpacity : 0.85}
+              zIndex={349}
+            />
+          )}
+
+          {/* Overlay Raster de Temperatura Média Anual (WorldClim v2.1) */}
+          {layers.temperaturaMedia && (
+            <ImageOverlay
+              url={assetUrl('/dados/temperatura_media_worldclim.png')}
+              bounds={[[10.850458, -16.727259], [12.696238, -13.624878]]}
+              opacity={layers.temperaturaMediaOpacity !== undefined ? layers.temperaturaMediaOpacity : 0.85}
+              zIndex={344}
+            />
+          )}
+
+          {/* Overlay Raster de Densidade Populacional 100 m (WorldPop 2026) */}
+          {layers.densidadePopulacional && (
+            <ImageOverlay
+              url={assetUrl('/dados/densidade_populacional_worldpop.png')}
+              bounds={[[10.864167, -16.715001], [12.686667, -13.634167]]}
+              opacity={layers.densidadePopulacionalOpacity !== undefined ? layers.densidadePopulacionalOpacity : 0.85}
+              zIndex={353}
+            />
+          )}
+
+          {/* Overlay Raster de Mancha Urbana e Edificações (GHSL 2025 · 100 m) */}
+          {layers.manchaUrbana && (
+            <ImageOverlay
+              url={assetUrl('/dados/mancha_urbana_ghsl2025.png')}
+              bounds={[[10.850458, -16.727259], [12.696238, -13.624878]]}
+              opacity={layers.manchaUrbanaOpacity !== undefined ? layers.manchaUrbanaOpacity : 0.85}
+              zIndex={354}
+            />
+          )}
+
+          {/* Overlay Raster de Manchas Linguísticas Suaves (ETH Zurich GREG + Glottolog 5.x) */}
+          {layers.geografiaLinguistica && (
+            <ImageOverlay
+              url={assetUrl('/dados/geografia_linguistica_manchas.png')}
+              bounds={[[10.850458, -16.727259], [12.696238, -13.624878]]}
+              opacity={layers.geografiaLinguisticaOpacity !== undefined ? layers.geografiaLinguisticaOpacity : 0.85}
+              zIndex={355}
+            />
+          )}
+
+          {/* Overlay Raster de Luzes Noturnas (NASA Black Marble / VIIRS) */}
+          {layers.luzesNoturnas && (
+            <ImageOverlay
+              url={assetUrl('/dados/luzes_noturnas_viirs.png')}
+              bounds={[[10.780458, -16.797259], [12.766238, -13.554878]]}
+              opacity={layers.luzesNoturnasOpacity !== undefined ? layers.luzesNoturnasOpacity : 0.95}
+              zIndex={360}
+              className="viirs-night-overlay"
             />
           )}
 
@@ -2291,6 +3290,37 @@ const WebGIS = () => {
             />
           )}
 
+          {/* Camada Vetorial de Zonas Climáticas (Köppen-Geiger / WorldClim v2.1) */}
+          {layers.climaKoppen && geoData.climaKoppen && (
+            <GeoJSON 
+              key="clima-koppen"
+              data={geoData.climaKoppen} 
+              style={estiloClimaKoppen} 
+              onEachFeature={onEachClimaKoppen} 
+            />
+          )}
+
+          {/* Camada Pontual de Recursos Minerais Estratégicos (USGS / LNEG-DGGM) */}
+          {layers.recursosMinerais && geoData.recursosMinerais && (
+            <GeoJSON 
+              key="recursos-minerais"
+              pane="infraPointsPane"
+              data={geoData.recursosMinerais} 
+              pointToLayer={pointToLayerRecursoMineral}
+              onEachFeature={onEachRecursoMineral} 
+            />
+          )}
+
+          {/* Polígonos interativos transparentes de Geografia Linguística para popup ao clicar nas manchas */}
+          {layers.geografiaLinguistica && geoData.geografiaLinguistica && (
+            <GeoJSON 
+              key="linguistica-manchas"
+              data={geoData.geografiaLinguistica} 
+              style={estiloLinguistica}
+              onEachFeature={onEachLinguistica} 
+            />
+          )}
+
           {/* Camada Temática do Censo 2026 */}
           {layers.censo && geoData.censo2026 && (
             <GeoJSON 
@@ -2298,6 +3328,16 @@ const WebGIS = () => {
               data={geoData.censo2026} 
               style={estiloCenso} 
               onEachFeature={onEachCenso} 
+            />
+          )}
+
+          {/* Camada Coroplética: Biodiversidade & Fauna por Setor (GBIF — 2 subtemas) */}
+          {layers.biodiversidadeFauna && geoData.biodiversidadeFauna && (
+            <GeoJSON 
+              key={`biodiv-fauna-${faunaSubtheme}`}
+              data={geoData.biodiversidadeFauna} 
+              style={estiloBiodiversidadeFauna} 
+              onEachFeature={onEachBiodiversidadeFauna} 
             />
           )}
 
@@ -2331,12 +3371,33 @@ const WebGIS = () => {
               filter={(feature) => !feature.geometry.type.includes('Point')}
             />
           )}
+          {/* Limites Marítimos (ZEE 200 NM, Zona Conjunta Guiné-Bissau/Senegal e Mar Territorial 12 NM) */}
+          {layers.limitesMaritimos && geoData.limitesMaritimos && (
+            <GeoJSON 
+              key="limites-maritimos"
+              pane="maritimePane"
+              data={geoData.limitesMaritimos} 
+              style={estiloLimitesMaritimos} 
+              onEachFeature={onEachLimiteMaritimo} 
+            />
+          )}
+
           {layers.unidadesConservacao && geoData.unidadesConservacao && (
             <GeoJSON 
               key="uc"
               data={geoData.unidadesConservacao} 
               style={estiloUC} 
               onEachFeature={onEachUC} 
+            />
+          )}
+
+          {/* Patrimônio Mundial UNESCO (2025), Reserva da Biosfera & Sítios Ramsar */}
+          {layers.patrimonioUnescoRamsar && geoData.patrimonioUnescoRamsar && (
+            <GeoJSON 
+              key="patrimonio-unesco-ramsar"
+              data={geoData.patrimonioUnescoRamsar} 
+              style={estiloPatrimonioUnescoRamsar} 
+              onEachFeature={onEachPatrimonioUnescoRamsar} 
             />
           )}
 
@@ -2505,6 +3566,30 @@ const WebGIS = () => {
           )}
           {layers.rodoviasPrincipais && geoData.rodoviasPrincipais && (
             <GeoJSON pane="roadsPane" data={geoData.rodoviasPrincipais} style={estiloRodoviaPrincipal} onEachFeature={onEachRodovia} />
+          )}
+
+          {/* Cabo Submarino de Fibra Ótica (ACE — TeleGeography v3) */}
+          {layers.caboSubmarinoAce && geoData.caboSubmarinoAce && (
+            <GeoJSON
+              key="cabo-submarino-ace"
+              pane="roadsPane"
+              data={geoData.caboSubmarinoAce}
+              style={estiloCaboSubmarino}
+              pointToLayer={pointToLayerCaboSubmarino}
+              onEachFeature={onEachCaboSubmarino}
+            />
+          )}
+
+          {/* Rede Elétrica de Alta Tensão OMVG (225 kV), Média Tensão e Subestações */}
+          {layers.redeEletricaOmvg && geoData.redeEletricaOmvg && (
+            <GeoJSON
+              key="rede-eletrica-omvg"
+              pane="roadsPane"
+              data={geoData.redeEletricaOmvg}
+              style={estiloRedeEletrica}
+              pointToLayer={pointToLayerRedeEletrica}
+              onEachFeature={onEachRedeEletrica}
+            />
           )}
 
           {/* Riscos Naturais (ThinkHazard - Setores) */}
@@ -2752,6 +3837,217 @@ const WebGIS = () => {
               </div>
             )}
 
+            {/* Legenda de Limites Marítimos */}
+            {layers.limitesMaritimos && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Limites Marítimos (VLIZ Marine Regions)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(2, 132, 199, 0.15)', border: '2px dashed #0369a1' }}></span>
+                  ZEE — 200 milhas náuticas (106.870 km²)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(20, 184, 166, 0.22)', border: '2px dashed #0f766e' }}></span>
+                  Zona Conjunta GB / Senegal — AGC (63.460 km²)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(59, 130, 246, 0.22)', border: '2px solid #1d4ed8' }}></span>
+                  Mar Territorial — 12 milhas náuticas (6.160 km²)
+                </div>
+              </div>
+            )}
+
+            {/* Legenda de Patrimônio Mundial UNESCO (2025) & Sítios Ramsar */}
+            {layers.patrimonioUnescoRamsar && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Patrimônio UNESCO &amp; Sítios Ramsar
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(245, 158, 11, 0.35)', border: '2px solid #b45309' }}></span>
+                  Patrimônio Mundial UNESCO 2025 (Bijagós — Omatí Minhô)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(139, 92, 246, 0.14)', border: '2px dashed #6d28d9' }}></span>
+                  Reserva da Biosfera UNESCO &amp; Ramsar nº 2198 (Bijagós)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(6, 182, 212, 0.32)', border: '2px solid #0e7490' }}></span>
+                  Sítios Ramsar (Cufada, Cacheu, Wendu Tcham)
+                </div>
+              </div>
+            )}
+
+            {/* Legenda de Manguezais (Global Mangrove Watch v3.0 — 2020) */}
+            {layers.manguezais && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Manguezais / Tarrafes (GMW v3.0 · 2020)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: '#047654', border: '1px solid #064e3b' }}></span>
+                  Extensão de Manguezais (2.673,8 km² · 267.381 ha)
+                </div>
+              </div>
+            )}
+
+            {/* Legenda de Esforço Pesqueiro Aparente (Global Fishing Watch 2025) */}
+            {layers.esforcoPesqueiro && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Esforço Pesqueiro AIS — ZEE &amp; AGC (GFW 2025)</span>
+                </div>
+                <div
+                  className="continuous-gradient-bar"
+                  style={{ background: 'linear-gradient(to right, #0c4a6e 0%, #06b6d4 25%, #4ade80 55%, #facc15 78%, #f97316 92%, #fffae6 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>Baixo</span>
+                  <span>Moderado</span>
+                  <span>≥ 86 h/cél. (283 mil h)</span>
+                </div>
+              </div>
+            )}
+
+            {/* Legenda de Biodiversidade & Fauna por Setor (GBIF) */}
+            {layers.biodiversidadeFauna && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  {faunaSubtheme === 'migratorias'
+                    ? 'Aves Migratórias & Fauna Emblemática (GBIF)'
+                    : 'Riqueza de Espécies de Fauna por Setor (GBIF)'}
+                </div>
+                {(faunaSubtheme === 'migratorias'
+                  ? [
+                      ['#0f766e', '≥ 14 espécies-chave (Santuário prioritário)'],
+                      ['#0284c7', '10 – 13 espécies-chave (Corredor principal)'],
+                      ['#38bdf8', '6 – 9 espécies-chave (Alta presença)'],
+                      ['#bae6fd', '2 – 5 espécies-chave (Presença moderada)'],
+                      ['#f0f9ff', '0 – 1 espécie-chave catalogada'],
+                    ]
+                  : [
+                      ['#065f46', '≥ 280 espécies catalogadas'],
+                      ['#059669', '200 – 279 espécies'],
+                      ['#34d399', '120 – 199 espécies'],
+                      ['#a7f3d0', '50 – 119 espécies'],
+                      ['#ecfdf5', '< 50 espécies catalogadas'],
+                    ]
+                ).map(([bg, label], idx) => (
+                  <div key={idx} className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                    <span className="legend-symbol" style={{ backgroundColor: bg, border: '1px solid #334155' }}></span>
+                    {label}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Legendas Fase 3: Pedologia (SoilGrids 250 m), Temperatura (WorldClim), Köppen-Geiger e Recursos Minerais */}
+            {layers.pedologiaSolos && (
+              solosSubtheme === 'wrb' ? (
+                <div className="legend-group" style={{ marginBottom: '8px' }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                    Classes de Solo WRB (ISRIC SoilGrids 250 m)
+                  </div>
+                  {[
+                    ['#d97706', 'Acrissolos (37,4% — planaltos/caju)'],
+                    ['#0e7490', 'Fluvissolos (27,2% — estuários/mangues)'],
+                    ['#78716c', 'Leptossolos (11,4% — solos rasos/Boé)'],
+                    ['#0284c7', 'Gleissolos (10,8% — várzeas/bolanhas)'],
+                    ['#ca8a04', 'Luvissolos (8,5% — planícies férteis)'],
+                    ['#a16207', 'Cambissolos / Vertissolos / Outros (4,7%)'],
+                  ].map(([bg, label], idx) => (
+                    <div key={idx} className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: bg, border: '1px solid #334155' }}></span>
+                      {label}
+                    </div>
+                  ))}
+                </div>
+              ) : solosSubtheme === 'soc' ? (
+                <div className="legend-group continuous-legend-group">
+                  <div className="continuous-legend-header">
+                    <span>Carbono Orgânico do Solo 0–5 cm (SoilGrids)</span>
+                  </div>
+                  <div
+                    className="continuous-gradient-bar"
+                    style={{ background: 'linear-gradient(to right, #fef3c7 0%, #d9b382 25%, #84a98c 50%, #35724d 75%, #1c3826 100%)' }}
+                  ></div>
+                  <div className="continuous-gradient-labels">
+                    <span>15 g/kg</span>
+                    <span>40 g/kg</span>
+                    <span>≥ 65 g/kg</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="legend-group continuous-legend-group">
+                  <div className="continuous-legend-header">
+                    <span>pH do Solo em H₂O 0–5 cm (SoilGrids)</span>
+                  </div>
+                  <div
+                    className="continuous-gradient-bar"
+                    style={{ background: 'linear-gradient(to right, #dc2626 0%, #f97316 30%, #facc15 60%, #84cc16 85%, #16a34a 100%)' }}
+                  ></div>
+                  <div className="continuous-gradient-labels">
+                    <span>≤ 4,8 (Ácido)</span>
+                    <span>5,5</span>
+                    <span>≥ 6,0</span>
+                  </div>
+                </div>
+              )
+            )}
+
+            {layers.recursosMinerais && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Recursos Minerais (USGS / LNEG-DGGM)
+                </div>
+                {[
+                  ['#059669', 'Fosfato (Farim — Saliquinhé)'],
+                  ['#b91c1c', 'Bauxita & Gálio (Platôs de Boé)'],
+                  ['#334155', 'Areias Pesadas — Ti/Zr (Varela / Nhiquim)'],
+                  ['#ca8a04', 'Anomalias Auríferas / Metais (Gabu / Leste)'],
+                ].map(([bg, label], idx) => (
+                  <div key={idx} className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                    <span className="legend-symbol" style={{ backgroundColor: bg, border: '1.5px solid #ffffff', boxShadow: '0 0 0 1px ' + bg, transform: 'rotate(45deg)', width: '10px', height: '10px', marginRight: '8px' }}></span>
+                    {label}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {layers.temperaturaMedia && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Temperatura Média Anual (WorldClim v2.1)</span>
+                </div>
+                <div
+                  className="continuous-gradient-bar"
+                  style={{ background: 'linear-gradient(to right, #fef9c3 0%, #fde047 25%, #fb923c 50%, #ea580c 75%, #991b1b 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>25,8 °C</span>
+                  <span>27,0 °C</span>
+                  <span>28,2 °C</span>
+                </div>
+              </div>
+            )}
+
+            {layers.climaKoppen && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Zonas Climáticas Köppen-Geiger (WorldClim v2.1)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(245, 158, 11, 0.38)', border: '1.5px solid #b45309' }}></span>
+                  Aw — Tropical de Savana (~98%)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(2, 132, 199, 0.48)', border: '1.5px solid #0369a1' }}></span>
+                  Am — Tropical Monçônico (Sul / Tombali)
+                </div>
+              </div>
+            )}
+
             {/* Legenda de Biomas */}
             {layers.biomas && (
               <div className="legend-group" style={{ marginBottom: '8px' }}>
@@ -2972,6 +4268,151 @@ const WebGIS = () => {
               </div>
             )}
 
+            {/* Legendas de Energia e Conectividade Moderna */}
+            {layers.potencialSolar && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Potencial Solar PVOUT (GSA 2025)</span>
+                </div>
+                <div
+                  className="continuous-gradient-bar"
+                  style={{ background: 'linear-gradient(to right, #fef08a 0%, #fdba74 25%, #f97316 50%, #dc2626 75%, #7f1d1d 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>1.585</span>
+                  <span>1.635</span>
+                  <span>1.685 kWh/kWp/ano</span>
+                </div>
+              </div>
+            )}
+
+            {layers.potencialEolico && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Velocidade do Vento a 100 m (GWA v3)</span>
+                </div>
+                <div
+                  className="continuous-gradient-bar"
+                  style={{ background: 'linear-gradient(to right, #e0f2fe 0%, #7dd3fc 25%, #0ea5e9 50%, #2563eb 75%, #4c1d95 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>3,5 m/s</span>
+                  <span>4,8 m/s</span>
+                  <span>6,0 m/s</span>
+                </div>
+              </div>
+            )}
+
+            {layers.redeEletricaOmvg && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Rede Elétrica (OMVG / EAGB / Banco Mundial)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span style={{ display: 'inline-block', width: '22px', height: '3.5px', backgroundColor: '#ea580c', borderRadius: '2px', marginRight: '6px' }}></span>
+                  Linha de Alta Tensão OMVG (225 kV)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span style={{ display: 'inline-block', width: '22px', height: '0', borderTop: '2.5px dashed #f59e0b', marginRight: '6px' }}></span>
+                  Linha Regional Média Tensão (10–30 kV)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: '#d97706', border: '1.5px solid #ffffff', boxShadow: '0 0 0 1px #d97706' }}></span>
+                  Subestação OMVG (225/30 kV)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: '#eab308', borderRadius: '50%', border: '1.5px solid #ffffff', boxShadow: '0 0 0 1px #ca8a04' }}></span>
+                  Usina Solar (Bissorã) / Central EAGB
+                </div>
+              </div>
+            )}
+
+            {layers.caboSubmarinoAce && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Cabo Submarino ACE (TeleGeography)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span style={{ display: 'inline-block', width: '22px', height: '0', borderTop: '3px dashed #0284c7', marginRight: '6px' }}></span>
+                  Rota Fibra Ótica ACE (17.000 km)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: '#0284c7', borderRadius: '50%', border: '2px solid #ffffff', boxShadow: '0 0 0 1px #0284c7' }}></span>
+                  Estação de Pouso de Suro (Guiné-Bissau)
+                </div>
+              </div>
+            )}
+
+            {/* Legendas Fase 4: Dinâmica Humana, Urbanização e Cultura */}
+            {layers.luzesNoturnas && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Luzes Noturnas (NASA Black Marble / VIIRS)</span>
+                </div>
+                <div
+                  className="continuous-gradient-bar"
+                  style={{ background: 'linear-gradient(to right, #0f172a 0%, #78350f 25%, #d97706 50%, #facc15 78%, #fffff5 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>Baixa radiância</span>
+                  <span>Centros locais</span>
+                  <span>Núcleo urbano</span>
+                </div>
+              </div>
+            )}
+
+            {layers.densidadePopulacional && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Densidade Populacional 100 m (WorldPop 2026)</span>
+                </div>
+                <div
+                  className="continuous-gradient-bar"
+                  style={{ background: 'linear-gradient(to right, #581c87 0%, #c026d3 28%, #ef4444 55%, #f97316 80%, #fef08a 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>1 hab/ha</span>
+                  <span>25 hab/ha</span>
+                  <span>≥ 120 hab/ha</span>
+                </div>
+              </div>
+            )}
+
+            {layers.manchaUrbana && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Mancha Urbana / Edificações (GHSL 2025 · 102,8 km²)</span>
+                </div>
+                <div
+                  className="continuous-gradient-bar"
+                  style={{ background: 'linear-gradient(to right, #fdba74 0%, #f97316 35%, #dc2626 70%, #7f1d1d 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>Disperso</span>
+                  <span>Vilas</span>
+                  <span>Urbano denso</span>
+                </div>
+              </div>
+            )}
+
+            {layers.geografiaLinguistica && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Geografia Linguística — Manchas (GREG / Glottolog)
+                </div>
+                {[
+                  ['radial-gradient(circle, rgba(124,58,237,0.95) 20%, rgba(124,58,237,0.25) 85%)', 'Oficial & Língua Franca (Português / Kriyol · polos urbanos + Língua Gestual em Bissau)'],
+                  ['rgba(15, 118, 110, 0.82)', 'Família Atlântico-Congo (Balanta, Fula, Papel, Bijagó, Manjaco...)'],
+                  ['rgba(217, 119, 6, 0.82)', 'Família Mandê (Mandinga — centro-norte e leste)'],
+                ].map(([bg, label], idx) => (
+                  <div key={idx} className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                    <span className="legend-symbol" style={{ background: bg, border: '1px solid #334155' }}></span>
+                    {label}
+                  </div>
+                ))}
+              </div>
+            )}
+
             {/* Legenda de Riscos Naturais */}
             {(layers.riscoFL || layers.riscoUF || layers.riscoCF || layers.riscoEH || layers.riscoWF || layers.riscoDG || layers.riscoEQ || layers.riscoTS || layers.riscoLS) && (
               <div className="legend-group" style={{ marginBottom: '8px' }}>
@@ -2997,7 +4438,7 @@ const WebGIS = () => {
                 </div>
               </div>
             )}
-            {(!layers.pais && (!layers.regioes || layers.censo) && !layers.setores && !layers.censo && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.biomas && !layers.geologia && !layers.usoSolo && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.precipitacao && !layers.riscoInundacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
+            {(!layers.pais && (!layers.regioes || layers.censo) && !layers.setores && !layers.limitesMaritimos && !layers.censo && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.patrimonioUnescoRamsar && !layers.manguezais && !layers.esforcoPesqueiro && !layers.biodiversidadeFauna && !layers.biomas && !layers.geologia && !layers.pedologiaSolos && !layers.recursosMinerais && !layers.temperaturaMedia && !layers.climaKoppen && !layers.usoSolo && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.precipitacao && !layers.riscoInundacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.potencialSolar && !layers.potencialEolico && !layers.redeEletricaOmvg && !layers.caboSubmarinoAce && !layers.luzesNoturnas && !layers.densidadePopulacional && !layers.manchaUrbana && !layers.geografiaLinguistica && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
               <span className="legend-empty">{t.nenhumaCamada}</span>
             )}
           </div>
