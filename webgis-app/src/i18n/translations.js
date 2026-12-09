@@ -97,7 +97,7 @@ export const translations = {
     luzesNoturnas: 'Luzes Noturnas (NASA Black Marble / VIIRS)',
     densidadePopulacional: 'Densidade Populacional 100 m (WorldPop 2026)',
     manchaUrbana: 'Mancha Urbana e Edificações (GHSL 2025)',
-    geografiaLinguistica: 'Geografia Linguística (GREG / Glottolog)',
+    geografiaLinguistica: 'Distribuição Linguística (GREG / Glottolog)',
     energiaConectividade: 'Energia e Conectividade Moderna',
     potencialSolar: 'Potencial Solar Fotovoltaico (GSA 2025)',
     potencialEolico: 'Potencial Eólico a 100 m (GWA v3)',

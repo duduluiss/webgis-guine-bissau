@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom';
 import L from 'leaflet';
 import { MapContainer, TileLayer, ZoomControl, GeoJSON, LayersControl, ImageOverlay, useMap } from 'react-leaflet';
-import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor, Award, Compass, Bird, Feather, Zap, Wind, Cable, Thermometer, Sprout, FlaskConical, Moon, Languages, Ship } from 'lucide-react';
+import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor, Award, Compass, Bird, Feather, Zap, Wind, Cable, Thermometer, Sprout, FlaskConical, Moon, Languages, Ship, TrendingUp } from 'lucide-react';
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import { translations } from '../i18n/translations';
@@ -34,6 +34,7 @@ import {
   planeSvg 
 } from './mapIcons';
 import { getCensoThemes, center } from './censoThemes';
+import { getEconomiaThemes } from './economiaThemes';
 import './WebGIS.css';
 
 const LayerItem = ({ title, icon: Icon, active, onClick, downloadUrl, downloadTitle, badge = '.shp' }) => (
@@ -160,6 +161,7 @@ const WebGIS = () => {
 
   const t = translations.pt;
   const themes = getCensoThemes();
+  const economiaThemes = getEconomiaThemes();
 
   // Controle de visibilidade dos rótulos no mapa
   const [showLabels, setShowLabels] = useState(true);
@@ -203,8 +205,6 @@ const WebGIS = () => {
     batimetriaOpacity: 0.85,
     precipitacao: false,
     precipitacaoOpacity: 0.85,
-    riscoInundacao: false,
-    riscoInundacaoOpacity: 0.85,
     baciasHidrograficas: false,
     hidrografiaLinhas: false,
     hidrografiaPoligonos: false,
@@ -229,6 +229,8 @@ const WebGIS = () => {
     manchaUrbanaOpacity: 0.85,
     geografiaLinguistica: false,
     geografiaLinguisticaOpacity: 0.85,
+    // Bloco E: Economia e Inclusão Regional
+    economiaRegional: false,
     // Riscos Naturais (ThinkHazard - Setores)
     riscoFL: false,
     riscoUF: false,
@@ -242,6 +244,7 @@ const WebGIS = () => {
   });
 
   const [censoTheme, setCensoTheme] = useState('pessoas');
+  const [economiaTheme, setEconomiaTheme] = useState('conta_bancaria_pct');
   const [faunaSubtheme, setFaunaSubtheme] = useState('riqueza');
   const [solosSubtheme, setSolosSubtheme] = useState('wrb');
   const [nightDimMap, setNightDimMap] = useState(true);
@@ -340,20 +343,21 @@ const WebGIS = () => {
 
   const [expandedGroups, setExpandedGroups] = useState({
     admin: true,
+    populacaoEconomia: true,
+    urbanizacaoGroup: false,
     equipamentosSociais: true,
-    censo: true,
-    ambientais: false,
+    infraEnergia: false,
+    malhaRodoviaria: true,
+    energiaSubGroup: true,
+    biodiversidadeMar: false,
+    meioFisicoClima: false,
     relevoGroup: true,
     hidrografiaGroup: false,
-    infraestrutura: false,
-    malhaRodoviaria: true,
-    energiaConectividade: false,
-    dinamicaHumana: false,
     riscosGroup: true
   });
 
   const startTutorial = () => {
-    setExpandedGroups(prev => ({ ...prev, admin: true, censo: true }));
+    setExpandedGroups(prev => ({ ...prev, admin: true, populacaoEconomia: true }));
 
     const driverObj = driver({
       showProgress: true,
@@ -470,6 +474,8 @@ const WebGIS = () => {
     caboSubmarinoAce: '/dados/cabo_submarino_ace.geojson',
     // Dinâmica Humana e Cultura
     geografiaLinguistica: '/dados/geografia_linguistica.geojson',
+    // Bloco E: Economia e Inclusão Regional
+    economiaRegional: '/dados/economia_regional.geojson',
     // ThinkHazard: Riscos por Setores
     riscoFL: '/dados/riscos/risco_setores_fl.geojson',
     riscoUF: '/dados/riscos/risco_setores_uf.geojson',
@@ -514,6 +520,7 @@ const WebGIS = () => {
     redeEletricaOmvg: null,
     caboSubmarinoAce: null,
     geografiaLinguistica: null,
+    economiaRegional: null,
     riscoFL: null,
     riscoUF: null,
     riscoCF: null,
@@ -570,9 +577,17 @@ const WebGIS = () => {
         loadGeoData(geoKey);
       }
       const next = { ...prev, [key]: willBeActive };
-      // Ao ativar Luzes Noturnas, desativa automaticamente o preenchimento opaco do Censo para o modo noturno aparecer de imediato
+      // Ao ativar Luzes Noturnas, desativa automaticamente preenchimentos opacos regionais
       if (key === 'luzesNoturnas' && willBeActive) {
         next.censo = false;
+        next.economiaRegional = false;
+      }
+      // Evita sobreposição opaca entre Censo 2026 e Economia Regional
+      if (key === 'economiaRegional' && willBeActive) {
+        next.censo = false;
+      }
+      if (key === 'censo' && willBeActive) {
+        next.economiaRegional = false;
       }
       return next;
     });
@@ -596,9 +611,17 @@ const WebGIS = () => {
 
   const selectCensoTheme = (themeKey) => {
     setCensoTheme(themeKey);
-    setLayers(prev => ({ ...prev, censo: true }));
+    setLayers(prev => ({ ...prev, censo: true, economiaRegional: false }));
     if (!geoData.censo2026) {
       loadGeoData('censo2026');
+    }
+  };
+
+  const selectEconomiaTheme = (themeKey) => {
+    setEconomiaTheme(themeKey);
+    setLayers(prev => ({ ...prev, economiaRegional: true, censo: false }));
+    if (!geoData.economiaRegional) {
+      loadGeoData('economiaRegional');
     }
   };
 
@@ -891,6 +914,99 @@ const WebGIS = () => {
         const l = e.target;
         l.setStyle(estiloCenso(feature));
       }
+    });
+  };
+
+  // Estilização e popup para Bloco E: Economia & Inclusão Regional (INE-GB MICS6 + RGPH)
+  const getEconomiaColor = (themeId, val) => {
+    const cur = economiaThemes[themeId];
+    if (!cur) return '#10b981';
+    const found = cur.intervals.find(item => val >= item.min && val < item.max);
+    return found ? found.color : cur.intervals[0].color;
+  };
+
+  const estiloEconomia = (feature) => {
+    const props = feature?.properties;
+    if (!props) return estiloRegioes;
+    const val = props[economiaTheme] ?? 0;
+    return {
+      fillColor: getEconomiaColor(economiaTheme, val),
+      weight: 2,
+      opacity: 1,
+      color: '#0f172a',
+      fillOpacity: 0.74
+    };
+  };
+
+  const onEachEconomia = (feature, layer) => {
+    const props = feature?.properties;
+    if (!props) return;
+    const nome = props.nome_completo || props.regiao;
+    const cur = economiaThemes[economiaTheme] || economiaThemes.conta_bancaria_pct;
+    const val = props[economiaTheme] ?? 0;
+    const valFmt = `${val}${cur.unit}`;
+
+    layer.bindTooltip(`
+      <div class="censo-tooltip">
+        <strong>${nome}</strong>
+        <span>${cur.shortLabel}: <b>${valFmt}</b></span>
+      </div>
+    `, { permanent: false, direction: 'top', className: 'custom-tooltip-censo' });
+
+    const popupHtml = `
+      <div class="censo-popup-card">
+        <div class="censo-popup-header">
+          <div class="censo-badge-row">
+            <span class="censo-badge">Código ${props.codigo || ''}</span>
+            <span class="censo-nacional-tag">INE-GB · MICS6 & RGPH</span>
+          </div>
+          <h4>${nome}</h4>
+        </div>
+        <div class="censo-kpi-grid">
+          <div class="censo-kpi-item primary">
+            <span class="kpi-label">Conta Bancária</span>
+            <span class="kpi-value">${props.conta_bancaria_pct}%</span>
+          </div>
+          <div class="censo-kpi-item">
+            <span class="kpi-label">Eletricidade Total</span>
+            <span class="kpi-value">${props.eletricidade_total_pct}%</span>
+          </div>
+          <div class="censo-kpi-item">
+            <span class="kpi-label">Rede Pública / Solar</span>
+            <span class="kpi-value">${props.eletricidade_rede_pct}% / ${props.eletricidade_fora_rede_pct}%</span>
+          </div>
+          <div class="censo-kpi-item">
+            <span class="kpi-label">Telemóvel / PC</span>
+            <span class="kpi-value">${props.telemovel_pct}% / ${props.computador_pct}%</span>
+          </div>
+          <div class="censo-kpi-item">
+            <span class="kpi-label">Terra Agríc. / Gado</span>
+            <span class="kpi-value">${props.terra_agricola_pct}% / ${props.gado_aves_pct}%</span>
+          </div>
+          <div class="censo-kpi-item">
+            <span class="kpi-label">Motorizada / Carro</span>
+            <span class="kpi-value">${props.motorizada_pct}% / ${props.carro_camiao_pct}%</span>
+          </div>
+        </div>
+        <div class="censo-footer-grid" style="margin-top:8px;">
+          <div class="footer-stat">
+            <span class="footer-stat-label">Pop. Empregada (RGPH)</span>
+            <span class="footer-stat-val">${(props.pop_empregada || 0).toLocaleString('pt-BR')}</span>
+          </div>
+          <div class="footer-stat">
+            <span class="footer-stat-label">Ocupação / Desemp. (15+)</span>
+            <span class="footer-stat-val">${props.taxa_ocupacao_pct}% / ${props.taxa_desemprego_pct}%</span>
+          </div>
+        </div>
+        <div style="margin-top:6px; font-size:0.74rem; color:#475569;">
+          Quintis + Ricos (40%): <b>${props.bem_estar_top40_pct}%</b> · Dep. Económica: <b>${props.indice_dependencia_econ}</b>
+        </div>
+      </div>
+    `;
+    layer.bindPopup(popupHtml, { className: 'custom-popup-censo' });
+    layer.on({
+      mouseover: (e) => e.target.setStyle({ weight: 3, color: '#0f172a', fillOpacity: 0.88 }),
+      mouseout: (e) => e.target.setStyle(estiloEconomia(feature))
     });
   };
 
@@ -2226,7 +2342,190 @@ const WebGIS = () => {
             )}
           </div>
 
-          {/* Equipamentos e Serviços Públicos (Governo, Saúde, Educação, Cultura, Esporte) */}
+          {/* 2. População, Economia & Sociedade */}
+          <div className="layer-group tour-censo-group">
+            {renderGroupHeader('População, Economia & Sociedade', 'populacaoEconomia', ['censo', 'economiaRegional', 'densidadePopulacional', 'manchaUrbana', 'luzesNoturnas', 'geografiaLinguistica'])}
+            {expandedGroups.populacaoEconomia && (
+              <div className="group-items animate-fade-in">
+                <LayerItem 
+                  title={t.camadaCenso} 
+                  icon={BarChart3} 
+                  active={layers.censo} 
+                  onClick={() => toggleLayer('censo')} 
+                  downloadUrl="/downloads/shapefiles/censo2026_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+
+                {layers.censo && (
+                  <div className="censo-theme-selector animate-fade-in">
+                    <div className="censo-theme-label">{t.selecioneTema}</div>
+                    <div className="censo-theme-buttons">
+                      {Object.values(themes).map(tm => {
+                        const Icon = tm.icon;
+                        const isSelected = censoTheme === tm.id;
+                        return (
+                          <button
+                            key={tm.id}
+                            className={`censo-theme-btn ${isSelected ? 'active' : ''}`}
+                            onClick={() => selectCensoTheme(tm.id)}
+                            title={tm.label}
+                          >
+                            <Icon size={14} />
+                            <span>{tm.shortLabel}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                <LayerItem
+                  title="Estrutura Socioeconômica (INE-GB)"
+                  icon={TrendingUp}
+                  active={layers.economiaRegional}
+                  onClick={() => toggleLayer('economiaRegional')}
+                />
+                {layers.economiaRegional && (
+                  <div className="censo-theme-selector animate-fade-in">
+                    <div className="censo-theme-label">Indicador Económico / Inclusão:</div>
+                    <div className="censo-theme-buttons">
+                      {Object.values(economiaThemes).map(tm => {
+                        const Icon = tm.icon;
+                        const isSelected = economiaTheme === tm.id;
+                        return (
+                          <button
+                            key={tm.id}
+                            className={`censo-theme-btn ${isSelected ? 'active' : ''}`}
+                            onClick={() => selectEconomiaTheme(tm.id)}
+                            title={`${tm.label} — ${tm.source}`}
+                          >
+                            <Icon size={14} />
+                            <span>{tm.shortLabel}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Subgrupo: Urbanização & Pegada Humana */}
+                <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
+                  {renderGroupHeader('Urbanização & Pegada Humana', 'urbanizacaoGroup', ['densidadePopulacional', 'manchaUrbana', 'luzesNoturnas'], true)}
+                  {expandedGroups.urbanizacaoGroup && (
+                    <div className="group-items animate-fade-in" style={{ paddingLeft: '1rem', borderLeft: '1px solid var(--border-color)', marginLeft: '0.5rem' }}>
+                      <LayerItem 
+                        title={t.densidadePopulacional} 
+                        icon={Users} 
+                        active={layers.densidadePopulacional} 
+                        onClick={() => toggleLayer('densidadePopulacional')} 
+                      />
+                      {layers.densidadePopulacional && (
+                        <div className="opacity-control-box animate-fade-in">
+                          <div className="opacity-label-row">
+                            <span>{t.transparenciaWorldPop}</span>
+                            <b>{Math.round((1 - (layers.densidadePopulacionalOpacity !== undefined ? layers.densidadePopulacionalOpacity : 0.85)) * 100)}%</b>
+                          </div>
+                          <input 
+                            type="range" 
+                            min="0.1" 
+                            max="1" 
+                            step="0.05" 
+                            value={layers.densidadePopulacionalOpacity !== undefined ? layers.densidadePopulacionalOpacity : 0.85} 
+                            onChange={(e) => setLayers(prev => ({ ...prev, densidadePopulacionalOpacity: parseFloat(e.target.value) }))}
+                            className="opacity-slider"
+                          />
+                        </div>
+                      )}
+
+                      <LayerItem 
+                        title={t.manchaUrbana} 
+                        icon={Building2} 
+                        active={layers.manchaUrbana} 
+                        onClick={() => toggleLayer('manchaUrbana')} 
+                      />
+                      {layers.manchaUrbana && (
+                        <div className="opacity-control-box animate-fade-in">
+                          <div className="opacity-label-row">
+                            <span>{t.transparenciaGhsl}</span>
+                            <b>{Math.round((1 - (layers.manchaUrbanaOpacity !== undefined ? layers.manchaUrbanaOpacity : 0.85)) * 100)}%</b>
+                          </div>
+                          <input 
+                            type="range" 
+                            min="0.1" 
+                            max="1" 
+                            step="0.05" 
+                            value={layers.manchaUrbanaOpacity !== undefined ? layers.manchaUrbanaOpacity : 0.85} 
+                            onChange={(e) => setLayers(prev => ({ ...prev, manchaUrbanaOpacity: parseFloat(e.target.value) }))}
+                            className="opacity-slider"
+                          />
+                        </div>
+                      )}
+
+                      <LayerItem 
+                        title={t.luzesNoturnas} 
+                        icon={Moon} 
+                        active={layers.luzesNoturnas} 
+                        onClick={() => toggleLayer('luzesNoturnas')} 
+                      />
+                      {layers.luzesNoturnas && (
+                        <div className="opacity-control-box animate-fade-in" style={{ gap: '6px' }}>
+                          <div className="opacity-label-row">
+                            <span>{t.transparenciaLuzesNoturnas}</span>
+                            <b>{Math.round((layers.luzesNoturnasOpacity !== undefined ? layers.luzesNoturnasOpacity : 0.95) * 100)}%</b>
+                          </div>
+                          <input 
+                            type="range" 
+                            min="0.2" 
+                            max="1" 
+                            step="0.05" 
+                            value={layers.luzesNoturnasOpacity !== undefined ? layers.luzesNoturnasOpacity : 0.95} 
+                            onChange={(e) => setLayers(prev => ({ ...prev, luzesNoturnasOpacity: parseFloat(e.target.value) }))}
+                            className="opacity-slider"
+                          />
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.74rem', color: 'var(--text-main)', cursor: 'pointer', marginTop: '2px' }}>
+                            <input
+                              type="checkbox"
+                              checked={nightDimMap}
+                              onChange={(e) => setNightDimMap(e.target.checked)}
+                            />
+                            <span>Escurecer mapa base (Modo Noturno)</span>
+                          </label>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <LayerItem 
+                  title={t.geografiaLinguistica} 
+                  icon={Languages} 
+                  active={layers.geografiaLinguistica} 
+                  onClick={() => toggleLayer('geografiaLinguistica')} 
+                  downloadUrl="/downloads/shapefiles/geografia_linguistica_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+                {layers.geografiaLinguistica && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaLinguistica}</span>
+                      <b>{Math.round((1 - (layers.geografiaLinguisticaOpacity !== undefined ? layers.geografiaLinguisticaOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.geografiaLinguisticaOpacity !== undefined ? layers.geografiaLinguisticaOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, geografiaLinguisticaOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* 3. Equipamentos Sociais e Serviços */}
           <div className="layer-group">
             {renderGroupHeader(t.equipamentosSociais, 'equipamentosSociais', ['governo', 'saude', 'educacao', 'cultura', 'esportes'])}
             {expandedGroups.equipamentosSociais && (
@@ -2275,50 +2574,137 @@ const WebGIS = () => {
             )}
           </div>
 
-          {/* Censo Demográfico 2026 */}
-          <div className="layer-group tour-censo-group">
-            {renderGroupHeader(t.censoDemografico, 'censo', ['censo'])}
-            {expandedGroups.censo && (
+          {/* 4. Infraestrutura, Energia & Conectividade */}
+          <div className="layer-group">
+            {renderGroupHeader('Infraestrutura, Energia & Conectividade', 'infraEnergia', ['aeroportos', 'portos', 'rodoviasPrincipais', 'rodoviasSecundarias', 'rodoviasTerciarias', 'redeEletricaOmvg', 'caboSubmarinoAce', 'potencialSolar', 'potencialEolico'])}
+            {expandedGroups.infraEnergia && (
               <div className="group-items animate-fade-in">
                 <LayerItem 
-                  title={t.camadaCenso} 
-                  icon={BarChart3} 
-                  active={layers.censo} 
-                  onClick={() => toggleLayer('censo')} 
-                  downloadUrl="/downloads/shapefiles/censo2026_shp.zip"
+                  title={t.aeroportos} 
+                  icon={Plane} 
+                  active={layers.aeroportos} 
+                  onClick={() => toggleLayer('aeroportos')} 
+                  downloadUrl="/downloads/shapefiles/aeroportos_shp.zip"
+                  downloadTitle={t.baixarShapefile}
+                />
+                <LayerItem 
+                  title={t.portos} 
+                  icon={Anchor} 
+                  active={layers.portos} 
+                  onClick={() => toggleLayer('portos')} 
+                  downloadUrl="/downloads/shapefiles/portos_cais_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
 
-                {layers.censo && (
-                  <div className="censo-theme-selector animate-fade-in">
-                    <div className="censo-theme-label">{t.selecioneTema}</div>
-                    <div className="censo-theme-buttons">
-                      {Object.values(themes).map(tm => {
-                        const Icon = tm.icon;
-                        const isSelected = censoTheme === tm.id;
-                        return (
-                          <button
-                            key={tm.id}
-                            className={`censo-theme-btn ${isSelected ? 'active' : ''}`}
-                            onClick={() => selectCensoTheme(tm.id)}
-                            title={tm.label}
-                          >
-                            <Icon size={14} />
-                            <span>{tm.shortLabel}</span>
-                          </button>
-                        );
-                      })}
+                <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
+                  {renderGroupHeader(t.malhaRodoviaria, 'malhaRodoviaria', ['rodoviasPrincipais', 'rodoviasSecundarias', 'rodoviasTerciarias'], true)}
+                  {expandedGroups.malhaRodoviaria && (
+                    <div className="group-items animate-fade-in" style={{ paddingLeft: '1rem', borderLeft: '1px solid var(--border-color)', marginLeft: '0.5rem' }}>
+                      <LayerItem 
+                        title={t.primarias} 
+                        icon={Navigation} 
+                        active={layers.rodoviasPrincipais} 
+                        onClick={() => toggleLayer('rodoviasPrincipais')} 
+                        downloadUrl="/downloads/shapefiles/rodovias_principais_shp.zip"
+                        downloadTitle={t.baixarShapefile}
+                      />
+                      <LayerItem 
+                        title={t.secundarias} 
+                        icon={Navigation} 
+                        active={layers.rodoviasSecundarias} 
+                        onClick={() => toggleLayer('rodoviasSecundarias')} 
+                        downloadUrl="/downloads/shapefiles/rodovias_secundarias_shp.zip"
+                        downloadTitle={t.baixarShapefile}
+                      />
+                      <LayerItem 
+                        title={t.terciarias} 
+                        icon={Navigation} 
+                        active={layers.rodoviasTerciarias} 
+                        onClick={() => toggleLayer('rodoviasTerciarias')} 
+                        downloadUrl="/downloads/shapefiles/rodovias_terciarias_shp.zip"
+                        downloadTitle={t.baixarShapefile}
+                      />
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
+
+                <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
+                  {renderGroupHeader('Energia & Telecomunicações', 'energiaSubGroup', ['redeEletricaOmvg', 'caboSubmarinoAce', 'potencialSolar', 'potencialEolico'], true)}
+                  {expandedGroups.energiaSubGroup && (
+                    <div className="group-items animate-fade-in" style={{ paddingLeft: '1rem', borderLeft: '1px solid var(--border-color)', marginLeft: '0.5rem' }}>
+                      <LayerItem 
+                        title={t.redeEletricaOmvg} 
+                        icon={Zap} 
+                        active={layers.redeEletricaOmvg} 
+                        onClick={() => toggleLayer('redeEletricaOmvg')} 
+                        downloadUrl="/downloads/shapefiles/rede_eletrica_omvg_shp.zip"
+                        downloadTitle={t.baixarShapefile}
+                      />
+                      <LayerItem 
+                        title={t.caboSubmarinoAce} 
+                        icon={Cable} 
+                        active={layers.caboSubmarinoAce} 
+                        onClick={() => toggleLayer('caboSubmarinoAce')} 
+                        downloadUrl="/downloads/shapefiles/cabo_submarino_ace_shp.zip"
+                        downloadTitle={t.baixarShapefile}
+                      />
+                      <LayerItem 
+                        title={t.potencialSolar} 
+                        icon={Sun} 
+                        active={layers.potencialSolar} 
+                        onClick={() => toggleLayer('potencialSolar')} 
+                      />
+                      {layers.potencialSolar && (
+                        <div className="opacity-control-box animate-fade-in">
+                          <div className="opacity-label-row">
+                            <span>{t.transparenciaSolar}</span>
+                            <b>{Math.round((1 - (layers.potencialSolarOpacity !== undefined ? layers.potencialSolarOpacity : 0.85)) * 100)}%</b>
+                          </div>
+                          <input 
+                            type="range" 
+                            min="0.1" 
+                            max="1" 
+                            step="0.05" 
+                            value={layers.potencialSolarOpacity !== undefined ? layers.potencialSolarOpacity : 0.85} 
+                            onChange={(e) => setLayers(prev => ({ ...prev, potencialSolarOpacity: parseFloat(e.target.value) }))}
+                            className="opacity-slider"
+                          />
+                        </div>
+                      )}
+                      <LayerItem 
+                        title={t.potencialEolico} 
+                        icon={Wind} 
+                        active={layers.potencialEolico} 
+                        onClick={() => toggleLayer('potencialEolico')} 
+                      />
+                      {layers.potencialEolico && (
+                        <div className="opacity-control-box animate-fade-in">
+                          <div className="opacity-label-row">
+                            <span>{t.transparenciaEolico}</span>
+                            <b>{Math.round((1 - (layers.potencialEolicoOpacity !== undefined ? layers.potencialEolicoOpacity : 0.85)) * 100)}%</b>
+                          </div>
+                          <input 
+                            type="range" 
+                            min="0.1" 
+                            max="1" 
+                            step="0.05" 
+                            value={layers.potencialEolicoOpacity !== undefined ? layers.potencialEolicoOpacity : 0.85} 
+                            onChange={(e) => setLayers(prev => ({ ...prev, potencialEolicoOpacity: parseFloat(e.target.value) }))}
+                            className="opacity-slider"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>
 
-          {/* Temas Ambientais e Físicos */}
+          {/* 5. Biodiversidade, Mar & Patrimônio Natural */}
           <div className="layer-group">
-            {renderGroupHeader(t.temasAmbientais, 'ambientais', ['unidadesConservacao', 'patrimonioUnescoRamsar', 'manguezais', 'esforcoPesqueiro', 'biodiversidadeFauna', 'biomas', 'geologia', 'pedologiaSolos', 'recursosMinerais', 'usoSolo', 'hipsometria', 'hillshade', 'batimetria', 'precipitacao', 'temperaturaMedia', 'climaKoppen', 'riscoInundacao', 'baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos'])}
-            {expandedGroups.ambientais && (
+            {renderGroupHeader('Biodiversidade, Mar & Patrimônio Natural', 'biodiversidadeMar', ['unidadesConservacao', 'patrimonioUnescoRamsar', 'manguezais', 'esforcoPesqueiro', 'biodiversidadeFauna', 'biomas', 'usoSolo'])}
+            {expandedGroups.biodiversidadeMar && (
               <div className="group-items animate-fade-in">
                 <LayerItem 
                   title={t.unidadesConservacao} 
@@ -2422,6 +2808,38 @@ const WebGIS = () => {
                   downloadTitle={t.baixarShapefile}
                 />
                 <LayerItem 
+                  title={t.usoCoberturaSolo} 
+                  icon={Layers} 
+                  active={layers.usoSolo} 
+                  onClick={() => toggleLayer('usoSolo')} 
+                />
+                {layers.usoSolo && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>{t.transparenciaUsoSolo}</span>
+                      <b>{Math.round((1 - (layers.usoSoloOpacity !== undefined ? layers.usoSoloOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.usoSoloOpacity !== undefined ? layers.usoSoloOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, usoSoloOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* 6. Meio Físico & Clima */}
+          <div className="layer-group">
+            {renderGroupHeader('Meio Físico & Clima', 'meioFisicoClima', ['geologia', 'pedologiaSolos', 'recursosMinerais', 'hipsometria', 'hillshade', 'batimetria', 'precipitacao', 'temperaturaMedia', 'climaKoppen', 'baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos'])}
+            {expandedGroups.meioFisicoClima && (
+              <div className="group-items animate-fade-in">
+                <LayerItem 
                   title={t.geologia} 
                   icon={Gem} 
                   active={layers.geologia} 
@@ -2491,30 +2909,6 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/recursos_minerais_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
-                <LayerItem 
-                  title={t.usoCoberturaSolo} 
-                  icon={Layers} 
-                  active={layers.usoSolo} 
-                  onClick={() => toggleLayer('usoSolo')} 
-                />
-
-                {layers.usoSolo && (
-                  <div className="opacity-control-box animate-fade-in">
-                    <div className="opacity-label-row">
-                      <span>{t.transparenciaUsoSolo}</span>
-                      <b>{Math.round((1 - (layers.usoSoloOpacity !== undefined ? layers.usoSoloOpacity : 0.85)) * 100)}%</b>
-                    </div>
-                    <input 
-                      type="range" 
-                      min="0.1" 
-                      max="1" 
-                      step="0.05" 
-                      value={layers.usoSoloOpacity !== undefined ? layers.usoSoloOpacity : 0.85} 
-                      onChange={(e) => setLayers(prev => ({ ...prev, usoSoloOpacity: parseFloat(e.target.value) }))}
-                      className="opacity-slider"
-                    />
-                  </div>
-                )}
 
                 {/* Subgrupo de Relevo */}
                 <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
@@ -2527,7 +2921,6 @@ const WebGIS = () => {
                         active={layers.hipsometria} 
                         onClick={() => toggleLayer('hipsometria')} 
                       />
-
                       {layers.hipsometria && (
                         <div className="opacity-control-box animate-fade-in">
                           <div className="opacity-label-row">
@@ -2545,14 +2938,12 @@ const WebGIS = () => {
                           />
                         </div>
                       )}
-
                       <LayerItem 
                         title={t.hillshade} 
                         icon={Sun} 
                         active={layers.hillshade} 
                         onClick={() => toggleLayer('hillshade')} 
                       />
-
                       {layers.hillshade && (
                         <div className="opacity-control-box animate-fade-in">
                           <div className="opacity-label-row">
@@ -2570,14 +2961,12 @@ const WebGIS = () => {
                           />
                         </div>
                       )}
-
                       <LayerItem 
                         title={t.batimetria} 
                         icon={Waves} 
                         active={layers.batimetria} 
                         onClick={() => toggleLayer('batimetria')} 
                       />
-
                       {layers.batimetria && (
                         <div className="opacity-control-box animate-fade-in">
                           <div className="opacity-label-row">
@@ -2605,14 +2994,12 @@ const WebGIS = () => {
                   active={layers.precipitacao} 
                   onClick={() => toggleLayer('precipitacao')} 
                 />
-
                 {layers.precipitacao && (
                   <div className="opacity-control-box animate-fade-in" style={{ gap: '6px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.78rem' }}>
                       <span style={{ color: 'var(--text-muted)' }}>{t.mes}:</span>
                       <span style={{ fontWeight: 700, color: 'var(--primary)' }}>{t.meses[selectedMonth - 1]} / {selectedYear}</span>
                     </div>
-
                     <div className="opacity-label-row">
                       <span>{t.transparenciaPrecipitacao}</span>
                       <b>{Math.round((1 - (layers.precipitacaoOpacity !== undefined ? layers.precipitacaoOpacity : 0.85)) * 100)}%</b>
@@ -2662,31 +3049,6 @@ const WebGIS = () => {
                   downloadTitle={t.baixarShapefile}
                 />
 
-                <LayerItem 
-                  title={t.riscoInundacao} 
-                  icon={AlertTriangle} 
-                  active={layers.riscoInundacao} 
-                  onClick={() => toggleLayer('riscoInundacao')} 
-                />
-
-                {layers.riscoInundacao && (
-                  <div className="opacity-control-box animate-fade-in">
-                    <div className="opacity-label-row">
-                      <span>{t.transparenciaRiscoInundacao}</span>
-                      <b>{Math.round((1 - (layers.riscoInundacaoOpacity !== undefined ? layers.riscoInundacaoOpacity : 0.85)) * 100)}%</b>
-                    </div>
-                    <input 
-                      type="range" 
-                      min="0.1" 
-                      max="1" 
-                      step="0.05" 
-                      value={layers.riscoInundacaoOpacity !== undefined ? layers.riscoInundacaoOpacity : 0.85} 
-                      onChange={(e) => setLayers(prev => ({ ...prev, riscoInundacaoOpacity: parseFloat(e.target.value) }))}
-                      className="opacity-slider"
-                    />
-                  </div>
-                )}
-
                 {/* Subgrupo de Hidrografia Oficial */}
                 <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
                   {renderGroupHeader(t.hidrografia, 'hidrografiaGroup', ['baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos'], true)}
@@ -2722,253 +3084,8 @@ const WebGIS = () => {
               </div>
             )}
           </div>
-          
-          {/* Infraestrutura */}
-          <div className="layer-group">
-            {renderGroupHeader(t.infraestrutura, 'infraestrutura', ['aeroportos', 'portos', 'rodoviasPrincipais', 'rodoviasSecundarias', 'rodoviasTerciarias'])}
-            {expandedGroups.infraestrutura && (
-              <div className="group-items animate-fade-in">
-                <LayerItem 
-                  title={t.aeroportos} 
-                  icon={Plane} 
-                  active={layers.aeroportos} 
-                  onClick={() => toggleLayer('aeroportos')} 
-                  downloadUrl="/downloads/shapefiles/aeroportos_shp.zip"
-                  downloadTitle={t.baixarShapefile}
-                />
-                <LayerItem 
-                  title={t.portos} 
-                  icon={Anchor} 
-                  active={layers.portos} 
-                  onClick={() => toggleLayer('portos')} 
-                  downloadUrl="/downloads/shapefiles/portos_cais_shp.zip"
-                  downloadTitle={t.baixarShapefile}
-                />
-                
-                <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
-                  {renderGroupHeader(t.malhaRodoviaria, 'malhaRodoviaria', ['rodoviasPrincipais', 'rodoviasSecundarias', 'rodoviasTerciarias'], true)}
-                  {expandedGroups.malhaRodoviaria && (
-                    <div className="group-items animate-fade-in" style={{ paddingLeft: '1rem', borderLeft: '1px solid var(--border-color)', marginLeft: '0.5rem' }}>
-                      <LayerItem 
-                        title={t.primarias} 
-                        icon={Navigation} 
-                        active={layers.rodoviasPrincipais} 
-                        onClick={() => toggleLayer('rodoviasPrincipais')} 
-                        downloadUrl="/downloads/shapefiles/rodovias_principais_shp.zip"
-                        downloadTitle={t.baixarShapefile}
-                      />
-                      <LayerItem 
-                        title={t.secundarias} 
-                        icon={Navigation} 
-                        active={layers.rodoviasSecundarias} 
-                        onClick={() => toggleLayer('rodoviasSecundarias')} 
-                        downloadUrl="/downloads/shapefiles/rodovias_secundarias_shp.zip"
-                        downloadTitle={t.baixarShapefile}
-                      />
-                      <LayerItem 
-                        title={t.terciarias} 
-                        icon={Navigation} 
-                        active={layers.rodoviasTerciarias} 
-                        onClick={() => toggleLayer('rodoviasTerciarias')} 
-                        downloadUrl="/downloads/shapefiles/rodovias_terciarias_shp.zip"
-                        downloadTitle={t.baixarShapefile}
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-          
-          {/* Energia e Conectividade Moderna */}
-          <div className="layer-group">
-            {renderGroupHeader(t.energiaConectividade, 'energiaConectividade', ['potencialSolar', 'potencialEolico', 'redeEletricaOmvg', 'caboSubmarinoAce'])}
-            {expandedGroups.energiaConectividade && (
-              <div className="group-items animate-fade-in">
-                <LayerItem 
-                  title={t.potencialSolar} 
-                  icon={Sun} 
-                  active={layers.potencialSolar} 
-                  onClick={() => toggleLayer('potencialSolar')} 
-                />
-                {layers.potencialSolar && (
-                  <div className="opacity-control-box animate-fade-in">
-                    <div className="opacity-label-row">
-                      <span>{t.transparenciaSolar}</span>
-                      <b>{Math.round((1 - (layers.potencialSolarOpacity !== undefined ? layers.potencialSolarOpacity : 0.85)) * 100)}%</b>
-                    </div>
-                    <input 
-                      type="range" 
-                      min="0.1" 
-                      max="1" 
-                      step="0.05" 
-                      value={layers.potencialSolarOpacity !== undefined ? layers.potencialSolarOpacity : 0.85} 
-                      onChange={(e) => setLayers(prev => ({ ...prev, potencialSolarOpacity: parseFloat(e.target.value) }))}
-                      className="opacity-slider"
-                    />
-                  </div>
-                )}
 
-                <LayerItem 
-                  title={t.potencialEolico} 
-                  icon={Wind} 
-                  active={layers.potencialEolico} 
-                  onClick={() => toggleLayer('potencialEolico')} 
-                />
-                {layers.potencialEolico && (
-                  <div className="opacity-control-box animate-fade-in">
-                    <div className="opacity-label-row">
-                      <span>{t.transparenciaEolico}</span>
-                      <b>{Math.round((1 - (layers.potencialEolicoOpacity !== undefined ? layers.potencialEolicoOpacity : 0.85)) * 100)}%</b>
-                    </div>
-                    <input 
-                      type="range" 
-                      min="0.1" 
-                      max="1" 
-                      step="0.05" 
-                      value={layers.potencialEolicoOpacity !== undefined ? layers.potencialEolicoOpacity : 0.85} 
-                      onChange={(e) => setLayers(prev => ({ ...prev, potencialEolicoOpacity: parseFloat(e.target.value) }))}
-                      className="opacity-slider"
-                    />
-                  </div>
-                )}
-
-                <LayerItem 
-                  title={t.redeEletricaOmvg} 
-                  icon={Zap} 
-                  active={layers.redeEletricaOmvg} 
-                  onClick={() => toggleLayer('redeEletricaOmvg')} 
-                  downloadUrl="/downloads/shapefiles/rede_eletrica_omvg_shp.zip"
-                  downloadTitle={t.baixarShapefile}
-                />
-
-                <LayerItem 
-                  title={t.caboSubmarinoAce} 
-                  icon={Cable} 
-                  active={layers.caboSubmarinoAce} 
-                  onClick={() => toggleLayer('caboSubmarinoAce')} 
-                  downloadUrl="/downloads/shapefiles/cabo_submarino_ace_shp.zip"
-                  downloadTitle={t.baixarShapefile}
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Dinâmica Humana, Urbanização e Cultura */}
-          <div className="layer-group">
-            {renderGroupHeader(t.dinamicaHumanaCultura, 'dinamicaHumana', ['luzesNoturnas', 'densidadePopulacional', 'manchaUrbana', 'geografiaLinguistica'])}
-            {expandedGroups.dinamicaHumana && (
-              <div className="group-items animate-fade-in">
-                <LayerItem 
-                  title={t.luzesNoturnas} 
-                  icon={Moon} 
-                  active={layers.luzesNoturnas} 
-                  onClick={() => toggleLayer('luzesNoturnas')} 
-                />
-                {layers.luzesNoturnas && (
-                  <div className="opacity-control-box animate-fade-in" style={{ gap: '6px' }}>
-                    <div className="opacity-label-row">
-                      <span>{t.transparenciaLuzesNoturnas}</span>
-                      <b>{Math.round((layers.luzesNoturnasOpacity !== undefined ? layers.luzesNoturnasOpacity : 0.95) * 100)}%</b>
-                    </div>
-                    <input 
-                      type="range" 
-                      min="0.2" 
-                      max="1" 
-                      step="0.05" 
-                      value={layers.luzesNoturnasOpacity !== undefined ? layers.luzesNoturnasOpacity : 0.95} 
-                      onChange={(e) => setLayers(prev => ({ ...prev, luzesNoturnasOpacity: parseFloat(e.target.value) }))}
-                      className="opacity-slider"
-                    />
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.74rem', color: 'var(--text-main)', cursor: 'pointer', marginTop: '2px' }}>
-                      <input
-                        type="checkbox"
-                        checked={nightDimMap}
-                        onChange={(e) => setNightDimMap(e.target.checked)}
-                      />
-                      <span>Escurecer mapa base (Modo Noturno)</span>
-                    </label>
-                  </div>
-                )}
-
-                <LayerItem 
-                  title={t.densidadePopulacional} 
-                  icon={Users} 
-                  active={layers.densidadePopulacional} 
-                  onClick={() => toggleLayer('densidadePopulacional')} 
-                />
-                {layers.densidadePopulacional && (
-                  <div className="opacity-control-box animate-fade-in">
-                    <div className="opacity-label-row">
-                      <span>{t.transparenciaWorldPop}</span>
-                      <b>{Math.round((1 - (layers.densidadePopulacionalOpacity !== undefined ? layers.densidadePopulacionalOpacity : 0.85)) * 100)}%</b>
-                    </div>
-                    <input 
-                      type="range" 
-                      min="0.1" 
-                      max="1" 
-                      step="0.05" 
-                      value={layers.densidadePopulacionalOpacity !== undefined ? layers.densidadePopulacionalOpacity : 0.85} 
-                      onChange={(e) => setLayers(prev => ({ ...prev, densidadePopulacionalOpacity: parseFloat(e.target.value) }))}
-                      className="opacity-slider"
-                    />
-                  </div>
-                )}
-
-                <LayerItem 
-                  title={t.manchaUrbana} 
-                  icon={Building2} 
-                  active={layers.manchaUrbana} 
-                  onClick={() => toggleLayer('manchaUrbana')} 
-                />
-                {layers.manchaUrbana && (
-                  <div className="opacity-control-box animate-fade-in">
-                    <div className="opacity-label-row">
-                      <span>{t.transparenciaGhsl}</span>
-                      <b>{Math.round((1 - (layers.manchaUrbanaOpacity !== undefined ? layers.manchaUrbanaOpacity : 0.85)) * 100)}%</b>
-                    </div>
-                    <input 
-                      type="range" 
-                      min="0.1" 
-                      max="1" 
-                      step="0.05" 
-                      value={layers.manchaUrbanaOpacity !== undefined ? layers.manchaUrbanaOpacity : 0.85} 
-                      onChange={(e) => setLayers(prev => ({ ...prev, manchaUrbanaOpacity: parseFloat(e.target.value) }))}
-                      className="opacity-slider"
-                    />
-                  </div>
-                )}
-
-                <LayerItem 
-                  title={t.geografiaLinguistica} 
-                  icon={Languages} 
-                  active={layers.geografiaLinguistica} 
-                  onClick={() => toggleLayer('geografiaLinguistica')} 
-                  downloadUrl="/downloads/shapefiles/geografia_linguistica_shp.zip"
-                  downloadTitle={t.baixarShapefile}
-                />
-                {layers.geografiaLinguistica && (
-                  <div className="opacity-control-box animate-fade-in">
-                    <div className="opacity-label-row">
-                      <span>{t.transparenciaLinguistica}</span>
-                      <b>{Math.round((1 - (layers.geografiaLinguisticaOpacity !== undefined ? layers.geografiaLinguisticaOpacity : 0.85)) * 100)}%</b>
-                    </div>
-                    <input 
-                      type="range" 
-                      min="0.1" 
-                      max="1" 
-                      step="0.05" 
-                      value={layers.geografiaLinguisticaOpacity !== undefined ? layers.geografiaLinguisticaOpacity : 0.85} 
-                      onChange={(e) => setLayers(prev => ({ ...prev, geografiaLinguisticaOpacity: parseFloat(e.target.value) }))}
-                      className="opacity-slider"
-                    />
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Riscos Naturais */}
+          {/* 7. Riscos Naturais */}
           <div className="layer-group">
             {renderGroupHeader('Riscos Naturais', 'riscosGroup', ['riscoFL','riscoUF','riscoCF','riscoEH','riscoWF','riscoDG','riscoEQ','riscoTS','riscoLS'])}
             {expandedGroups.riscosGroup && (
@@ -3260,16 +3377,6 @@ const WebGIS = () => {
             />
           )}
 
-          {/* Overlay Raster de Risco de Inundações e Alagamentos */}
-          {layers.riscoInundacao && (
-            <ImageOverlay
-              url={assetUrl('/dados/risco_inundacao.png')}
-              bounds={[[10.860138899999992, -16.711527788888887], [12.680694455555546, -13.632083344444444]]}
-              opacity={layers.riscoInundacaoOpacity !== undefined ? layers.riscoInundacaoOpacity : 0.85}
-              zIndex={346}
-            />
-          )}
-
           {/* Camada Vetorial de Geologia e Litoestratigrafia */}
           {layers.geologia && geoData.geologia && (
             <GeoJSON 
@@ -3328,6 +3435,16 @@ const WebGIS = () => {
               data={geoData.censo2026} 
               style={estiloCenso} 
               onEachFeature={onEachCenso} 
+            />
+          )}
+
+          {/* Bloco E: Estrutura Socioeconômica & Inclusão Regional (INE-GB) */}
+          {layers.economiaRegional && geoData.economiaRegional && (
+            <GeoJSON
+              key={`economia-${economiaTheme}`}
+              data={geoData.economiaRegional}
+              style={estiloEconomia}
+              onEachFeature={onEachEconomia}
             />
           )}
 
@@ -3733,6 +3850,24 @@ const WebGIS = () => {
                     {item.label}
                   </div>
                 ))}
+              </div>
+            )}
+
+            {layers.economiaRegional && (
+              <div className="legend-group censo-legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '6px', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <TrendingUp size={14} color="var(--primary)" />
+                  <span>{economiaThemes[economiaTheme]?.label}</span>
+                </div>
+                {economiaThemes[economiaTheme]?.intervals.map((item, idx) => (
+                  <div key={idx} className="legend-item" style={{ marginLeft: '4px', fontSize: '0.75rem', marginBottom: '3px' }}>
+                    <span className="legend-symbol" style={{ backgroundColor: item.color, border: '1px solid rgba(0,0,0,0.2)' }}></span>
+                    {item.label}
+                  </div>
+                ))}
+                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '4px', marginLeft: '4px' }}>
+                  Fonte: {economiaThemes[economiaTheme]?.source}
+                </div>
               </div>
             )}
 
@@ -4248,26 +4383,6 @@ const WebGIS = () => {
               </div>
             )}
 
-            {/* Legenda de Gradiente Contínuo: Risco de Inundações e Alagamentos */}
-            {layers.riscoInundacao && (
-              <div className="legend-group continuous-legend-group">
-                <div className="continuous-legend-header">
-                  <span>Risco de Inundações e Alagamentos</span>
-                </div>
-                <div 
-                  className="continuous-gradient-bar" 
-                  style={{ background: 'linear-gradient(to right, #15803d 0%, #84cc16 22%, #eab308 42%, #ea580c 65%, #991b1b 85%, #581c87 100%)' }}
-                ></div>
-                <div className="continuous-gradient-labels">
-                  <span>M. Baixo</span>
-                  <span>Baixo</span>
-                  <span>Médio</span>
-                  <span>Alto</span>
-                  <span>Crítico</span>
-                </div>
-              </div>
-            )}
-
             {/* Legendas de Energia e Conectividade Moderna */}
             {layers.potencialSolar && (
               <div className="legend-group continuous-legend-group">
@@ -4398,7 +4513,7 @@ const WebGIS = () => {
             {layers.geografiaLinguistica && (
               <div className="legend-group" style={{ marginBottom: '8px' }}>
                 <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
-                  Geografia Linguística — Manchas (GREG / Glottolog)
+                  Distribuição Linguística — Famílias (GREG / Glottolog)
                 </div>
                 {[
                   ['radial-gradient(circle, rgba(124,58,237,0.95) 20%, rgba(124,58,237,0.25) 85%)', 'Oficial & Língua Franca (Português / Kriyol · polos urbanos + Língua Gestual em Bissau)'],
@@ -4438,7 +4553,7 @@ const WebGIS = () => {
                 </div>
               </div>
             )}
-            {(!layers.pais && (!layers.regioes || layers.censo) && !layers.setores && !layers.limitesMaritimos && !layers.censo && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.patrimonioUnescoRamsar && !layers.manguezais && !layers.esforcoPesqueiro && !layers.biodiversidadeFauna && !layers.biomas && !layers.geologia && !layers.pedologiaSolos && !layers.recursosMinerais && !layers.temperaturaMedia && !layers.climaKoppen && !layers.usoSolo && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.precipitacao && !layers.riscoInundacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.potencialSolar && !layers.potencialEolico && !layers.redeEletricaOmvg && !layers.caboSubmarinoAce && !layers.luzesNoturnas && !layers.densidadePopulacional && !layers.manchaUrbana && !layers.geografiaLinguistica && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
+            {(!layers.pais && (!layers.regioes || layers.censo || layers.economiaRegional) && !layers.setores && !layers.limitesMaritimos && !layers.censo && !layers.economiaRegional && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.patrimonioUnescoRamsar && !layers.manguezais && !layers.esforcoPesqueiro && !layers.biodiversidadeFauna && !layers.biomas && !layers.geologia && !layers.pedologiaSolos && !layers.recursosMinerais && !layers.temperaturaMedia && !layers.climaKoppen && !layers.usoSolo && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.precipitacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.potencialSolar && !layers.potencialEolico && !layers.redeEletricaOmvg && !layers.caboSubmarinoAce && !layers.luzesNoturnas && !layers.densidadePopulacional && !layers.manchaUrbana && !layers.geografiaLinguistica && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
               <span className="legend-empty">{t.nenhumaCamada}</span>
             )}
           </div>
