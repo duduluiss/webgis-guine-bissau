@@ -156,6 +156,39 @@ const MapPopup3DHandler = ({ onOpen3D }) => {
   return null;
 };
 
+// Controlador de voo suave (flyTo) para focar automaticamente planos históricos portuários/urbanos
+const MapFlyToHandler = ({ target }) => {
+  const map = useMap();
+  useEffect(() => {
+    if (!map || !target?.center) return;
+    map.flyTo(target.center, target.zoom || 13, { duration: 1.1 });
+  }, [map, target]);
+  return null;
+};
+
+// Catálogo cronológico das 11 cartas históricas nacionais e dos Bijagós (Pirâmides XYZ HiDPI)
+const HISTORICAL_CHARTS_CATALOG = [
+  { id: 'sec17_bijagos', label: 'Séc. XVII · Iles Bissagos (BnF)', title: 'Iles Bissagos (Séc. XVII)', source: 'BnF/Gallica · Manuscrito histórico rotacionado (TPS)', path: '/dados/tiles/bijagos_sec17/{z}/{x}/{y}.webp', bounds: [[10.90, -16.95], [12.50, -15.20]], minZoom: 6, maxNativeZoom: 10 },
+  { id: '1829_bijagos', label: '1829 · Archipel des Bissagos (Roussin)', title: 'Carte Réduite de l\'Archipel des Bissagos (1829)', source: 'Baron Roussin · Dépôt de la Marine · David Rumsey (Paris → WGS84)', path: '/dados/tiles/bijagos_1829/{z}/{x}/{y}.webp', bounds: [[10.35, -17.52], [12.55, -14.18]], minZoom: 6, maxNativeZoom: 11 },
+  { id: '1886', label: '1886 · Delimitação Franco-Portuguesa', title: 'Carte de la Délimitation Franco-Portugaise (1886)', source: 'E. Desbuissons · BnF/Gallica (Paris → WGS84)', path: '/dados/tiles/carta_1886/{z}/{x}/{y}.webp', bounds: [[10.02, -17.42], [13.22, -12.68]], minZoom: 6, maxNativeZoom: 11 },
+  { id: '1889', label: '1889 · Guiné Portugueza (1:500k)', title: 'Carta da Guiné Portugueza (1889)', source: 'Commissão de Cartographia (1:500.000 · BnF/Gallica · WGS84 TPS)', path: '/dados/tiles/carta_1889/{z}/{x}/{y}.webp', bounds: [[10.48, -17.03], [13.02, -13.14]], minZoom: 6, maxNativeZoom: 11 },
+  { id: 'costa', label: 'Séc. XIX · E. J. da Costa Oliveira', title: 'Carta da Guiné Portugueza (Séc. XIX)', source: 'E. J. da Costa Oliveira (1:400.000 · Paris → WGS84 · BnF/Gallica)', path: '/dados/tiles/carta_costa/{z}/{x}/{y}.webp', bounds: [[10.52, -17.02], [13.06, -13.22]], minZoom: 6, maxNativeZoom: 11 },
+  { id: '1891', label: '1891 · Comissão de Delimitação (1:1M)', title: 'Guinée Portugaise et Possessions Françaises (1891)', source: 'Cap. Brosselard-Faidherbe (1:1.000.000 · Paris → WGS84 · BnF)', path: '/dados/tiles/carta_1891/{z}/{x}/{y}.webp', bounds: [[10.35, -17.05], [13.35, -12.95]], minZoom: 6, maxNativeZoom: 11 },
+  { id: '1912', label: '1912 · Província da Guiné (Versalhes)', title: 'Carta da Província da Guiné — Esboço (1912)', source: 'Comissão de Cartografia (1:500.000 · Conf. Versalhes · UWM AGSL)', path: '/dados/tiles/carta_1912/{z}/{x}/{y}.webp', bounds: [[10.42, -16.95], [13.02, -13.38]], minZoom: 6, maxNativeZoom: 11 },
+  { id: '1933', label: '1933 · Colónia da Guiné (1:500k)', title: 'Carta da Colónia da Guiné — Esboço (1933)', source: 'Ministério das Colónias (1:500.000 · UWM AGSL)', path: '/dados/tiles/carta_1933/{z}/{x}/{y}.webp', bounds: [[10.65, -17.02], [13.02, -13.48]], minZoom: 6, maxNativeZoom: 11 },
+  { id: '1948', label: '1948 · Atlas Ultramarino (1:1M)', title: 'Colónia da Guiné — Esbôço (1948)', source: 'Atlas de Portugal Ultramarino (1:1.000.000 · David Rumsey)', path: '/dados/tiles/carta_1948/{z}/{x}/{y}.webp', bounds: [[10.65, -17.30], [12.96, -13.50]], minZoom: 6, maxNativeZoom: 11 },
+  { id: '1961', label: '1961 · Província da Guiné (1:500k)', title: 'Carta da Província da Guiné (1961)', source: 'Junta de Investigações do Ultramar (1:500.000 · UWM AGSL)', path: '/dados/tiles/carta_1961/{z}/{x}/{y}.webp', bounds: [[10.65, -16.95], [12.90, -13.40]], minZoom: 6, maxNativeZoom: 11 },
+  { id: '1980s', label: '~1980s · Guiné-Bissau (1:500k)', title: 'Guiné-Bissau — Mapa 1:500.000 (Pós-Independência)', source: 'Mapa Oficial 1:500.000 · UWM AGSL', path: '/dados/tiles/carta_1980s/{z}/{x}/{y}.webp', bounds: [[10.80, -17.00], [12.76, -13.48]], minZoom: 6, maxNativeZoom: 11 },
+];
+
+// Catálogo dos 4 planos hidrográficos e urbanos em alta escala (com foco automático)
+const LOCAL_PLANS_CATALOG = [
+  { id: 'bissau_1948', shortLabel: 'Bissau 1948', title: 'Plano Hidrográfico do Porto de Bissau (1948)', source: 'Missão Geo-Hidrográfica da Guiné (1:12.500 · UWM AGSL)', path: '/dados/tiles/porto_bissau_1948/{z}/{x}/{y}.webp', bounds: [[11.797914, -15.610408], [11.891705, -15.538259]], minZoom: 11, maxNativeZoom: 15, center: [11.848, -15.575], zoom: 13 },
+  { id: 'bolama_1920', shortLabel: 'Bolama 1920', title: 'Planta da Cidade de Bolama (1920–1921)', source: 'Câmara Municipal de Bolama · Cel. J. G. Quinhones (1:2.000 · Commons)', path: '/dados/tiles/cidade_bolama_1920/{z}/{x}/{y}.webp', bounds: [[11.5708, -15.4865], [11.5838, -15.4695]], minZoom: 12, maxNativeZoom: 16, center: [11.5775, -15.4775], zoom: 15 },
+  { id: 'bolama_1949', shortLabel: 'Bolama 1949', title: 'Plano Hidrográfico do Porto de Bolama (1949)', source: 'Missão Geo-Hidrográfica da Guiné (1:15.000 · UWM AGSL)', path: '/dados/tiles/porto_bolama_1949/{z}/{x}/{y}.webp', bounds: [[11.490487, -15.503169], [11.602226, -15.415864]], minZoom: 11, maxNativeZoom: 15, center: [11.546, -15.460], zoom: 13 },
+  { id: 'bubaque_1955', shortLabel: 'Bubaque 1955', title: 'Plano Hidrográfico do Porto de Bubaque (1955)', source: 'Missão Geo-Hidrográfica da Guiné (1:20.000 · UWM AGSL)', path: '/dados/tiles/porto_bubaque_1955/{z}/{x}/{y}.webp', bounds: [[11.244525, -15.858301], [11.321653, -15.739540]], minZoom: 11, maxNativeZoom: 15, center: [11.288, -15.805], zoom: 13 },
+];
+
 const WebGIS = () => {
   const navigate = useNavigate();
 
@@ -197,14 +230,21 @@ const WebGIS = () => {
     climaKoppen: false,
     usoSolo: false,
     usoSoloOpacity: 0.85,
+    queimadasFirms: false,
+    queimadasFirmsOpacity: 0.85,
     hipsometria: false,
     hipsometriaOpacity: 0.85,
     hillshade: false,
     hillshadeOpacity: 0.75,
     batimetria: false,
     batimetriaOpacity: 0.85,
+    ecossistemasMarinhosLme: false,
+    oceanografiaNasa: false,
+    oceanografiaNasaOpacity: 0.85,
     precipitacao: false,
     precipitacaoOpacity: 0.85,
+    raiosNasa: false,
+    raiosNasaOpacity: 0.85,
     baciasHidrograficas: false,
     hidrografiaLinhas: false,
     hidrografiaPoligonos: false,
@@ -240,13 +280,25 @@ const WebGIS = () => {
     riscoDG: false,
     riscoEQ: false,
     riscoTS: false,
-    riscoLS: false
+    riscoLS: false,
+    // Acervo Histórico (Satélites Ortorretificados & Cartas Históricas)
+    sateliteHistorico: false,
+    sateliteHistoricoOpacity: 1.0,
+    cartasHistoricas: false,
+    cartasHistoricasOpacity: 0.90,
+    planosLocais: false,
+    planosLocaisOpacity: 0.92,
   });
 
   const [censoTheme, setCensoTheme] = useState('pessoas');
   const [economiaTheme, setEconomiaTheme] = useState('conta_bancaria_pct');
   const [faunaSubtheme, setFaunaSubtheme] = useState('riqueza');
   const [solosSubtheme, setSolosSubtheme] = useState('wrb');
+  const [oceanSubtheme, setOceanSubtheme] = useState('clorofila');
+  const [sateliteHistoricoYear, setSateliteHistoricoYear] = useState('1972');
+  const [cartaHistoricaId, setCartaHistoricaId] = useState('1961');
+  const [planoLocalId, setPlanoLocalId] = useState('bissau_1948');
+  const [flyToTarget, setFlyToTarget] = useState(null);
   const [nightDimMap, setNightDimMap] = useState(true);
 
   // Estado da Série Temporal de Precipitação (CHIRPS)
@@ -353,7 +405,8 @@ const WebGIS = () => {
     meioFisicoClima: false,
     relevoGroup: true,
     hidrografiaGroup: false,
-    riscosGroup: true
+    riscosGroup: true,
+    acervoHistorico: true
   });
 
   const startTutorial = () => {
@@ -456,6 +509,7 @@ const WebGIS = () => {
     censo2026: '/dados/censo2026.geojson',
     unidadesConservacao: '/dados/unidades_conservacao.geojson',
     patrimonioUnescoRamsar: '/dados/patrimonio_unesco_ramsar.geojson',
+    ecossistemasMarinhosLme: '/dados/ecossistemas_marinhos_lme.geojson',
     biodiversidadeFauna: '/dados/biodiversidade_fauna_setores.geojson',
     biomas: '/dados/biomas.geojson',
     geologia: '/dados/geologia.geojson',
@@ -504,6 +558,7 @@ const WebGIS = () => {
     censo2026: null,
     unidadesConservacao: null,
     patrimonioUnescoRamsar: null,
+    ecossistemasMarinhosLme: null,
     biodiversidadeFauna: null,
     biomas: null,
     geologia: null,
@@ -637,6 +692,50 @@ const WebGIS = () => {
     setSolosSubtheme(subKey);
     setLayers(prev => ({ ...prev, pedologiaSolos: true }));
   };
+
+  const selectOceanSubtheme = (subKey) => {
+    setOceanSubtheme(subKey);
+    setLayers(prev => ({ ...prev, oceanografiaNasa: true }));
+  };
+
+  const selectSateliteHistoricoYear = (yr) => {
+    setSateliteHistoricoYear(yr);
+    setLayers(prev => ({ ...prev, sateliteHistorico: true }));
+  };
+
+  const selectCartaHistorica = (id) => {
+    setCartaHistoricaId(id);
+    setLayers(prev => ({ ...prev, cartasHistoricas: true }));
+  };
+
+  const stepCartaHistorica = (delta) => {
+    const idx = HISTORICAL_CHARTS_CATALOG.findIndex(c => c.id === cartaHistoricaId);
+    const nextIdx = (idx + delta + HISTORICAL_CHARTS_CATALOG.length) % HISTORICAL_CHARTS_CATALOG.length;
+    selectCartaHistorica(HISTORICAL_CHARTS_CATALOG[nextIdx].id);
+  };
+
+  const selectPlanoLocal = (id) => {
+    setPlanoLocalId(id);
+    setLayers(prev => ({ ...prev, planosLocais: true }));
+    const item = LOCAL_PLANS_CATALOG.find(p => p.id === id);
+    if (item) {
+      setFlyToTarget({ center: item.center, zoom: item.zoom, ts: Date.now() });
+    }
+  };
+
+  const togglePlanosLocais = () => {
+    const willBeActive = !layers.planosLocais;
+    setLayers(prev => ({ ...prev, planosLocais: willBeActive }));
+    if (willBeActive) {
+      const item = LOCAL_PLANS_CATALOG.find(p => p.id === planoLocalId);
+      if (item) {
+        setFlyToTarget({ center: item.center, zoom: item.zoom, ts: Date.now() });
+      }
+    }
+  };
+
+  const activeCartaHistorica = HISTORICAL_CHARTS_CATALOG.find(c => c.id === cartaHistoricaId) || HISTORICAL_CHARTS_CATALOG[0];
+  const activePlanoLocal = LOCAL_PLANS_CATALOG.find(p => p.id === planoLocalId) || LOCAL_PLANS_CATALOG[0];
 
   const isAllGroupSelected = (groupKeys) => groupKeys.every(key => layers[key]);
   const isSomeGroupSelected = (groupKeys) => groupKeys.some(key => layers[key]);
@@ -1089,39 +1188,36 @@ const WebGIS = () => {
     };
   };
 
-  // Estilos e Popups: Limites Marítimos (ZEE 200 NM, Zona Conjunta AGC e Mar Territorial 12 NM)
+  // Estilos e Popups: Limites Marítimos (Águas Interiores, 12 MN, 24 MN, ZEE 200 MN, AGC e Plataforma Estendida)
   const estiloLimitesMaritimos = (feature) => {
     const cod = feature.properties?.codigo || '';
-    if (cod === 'AGC_CONJUNTA') {
-      return {
-        color: '#0f766e',
-        weight: 2.2,
-        dashArray: '7, 5',
-        fillColor: '#14b8a6',
-        fillOpacity: 0.14
-      };
+    if (cod === 'AGUAS_INTERIORES') {
+      return { color: '#0891b2', weight: 1.8, fillColor: '#06b6d4', fillOpacity: 0.16 };
     }
     if (cod === 'MAR_12NM') {
-      return {
-        color: '#1d4ed8',
-        weight: 2,
-        fillColor: '#3b82f6',
-        fillOpacity: 0.14
-      };
+      return { color: '#1d4ed8', weight: 2, fillColor: '#3b82f6', fillOpacity: 0.14 };
     }
-    return {
-      color: '#0369a1',
-      weight: 2.4,
-      dashArray: '10, 6',
-      fillColor: '#0284c7',
-      fillOpacity: 0.09
-    };
+    if (cod === 'ZONA_24NM') {
+      return { color: '#4f46e5', weight: 2, dashArray: '5, 4', fillColor: '#6366f1', fillOpacity: 0.12 };
+    }
+    if (cod === 'AGC_CONJUNTA') {
+      return { color: '#0f766e', weight: 2.2, dashArray: '7, 5', fillColor: '#14b8a6', fillOpacity: 0.13 };
+    }
+    if (cod === 'ECS_CLCS') {
+      return { color: '#7c3aed', weight: 2, dashArray: '3, 5', fillColor: '#8b5cf6', fillOpacity: 0.09 };
+    }
+    return { color: '#0369a1', weight: 2.4, dashArray: '10, 6', fillColor: '#0284c7', fillOpacity: 0.08 };
   };
 
   const onEachLimiteMaritimo = (feature, layer) => {
     const p = feature.properties || {};
     const areaFmt = p.area_km2 ? Number(p.area_km2).toLocaleString('pt-BR') + ' km²' : '—';
-    const badgeColor = p.codigo === 'AGC_CONJUNTA' ? '#0f766e' : p.codigo === 'MAR_12NM' ? '#1d4ed8' : '#0369a1';
+    const badgeColor =
+      p.codigo === 'AGUAS_INTERIORES' ? '#0891b2' :
+      p.codigo === 'MAR_12NM' ? '#1d4ed8' :
+      p.codigo === 'ZONA_24NM' ? '#4f46e5' :
+      p.codigo === 'AGC_CONJUNTA' ? '#0f766e' :
+      p.codigo === 'ECS_CLCS' ? '#7c3aed' : '#0369a1';
     const popupContent = `
       <div class="uc-popup">
         <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${badgeColor};color:#fff;font-size:0.68rem;font-weight:700;margin-bottom:6px;letter-spacing:0.02em;">
@@ -1133,7 +1229,7 @@ const WebGIS = () => {
           <div><strong>Soberania / Gestão:</strong> ${p.soberania || 'Guiné-Bissau'}</div>
           <div><strong>Área estimada:</strong> ${areaFmt}</div>
           <div><strong>ID Marine Regions:</strong> MRGID ${p.mrgid || '—'}</div>
-          <div style="color:#64748b;font-size:0.71rem;margin-top:2px;"><strong>Fonte:</strong> ${p.fonte || 'VLIZ — Marine Regions v12'}</div>
+          <div style="color:#64748b;font-size:0.71rem;margin-top:2px;"><strong>Fonte:</strong> ${p.fonte || 'VLIZ — Marine Regions'}</div>
         </div>
       </div>
     `;
@@ -1145,6 +1241,41 @@ const WebGIS = () => {
       mouseout: (e) => {
         e.target.setStyle(estiloLimitesMaritimos(feature));
       }
+    });
+  };
+
+  // Estilos e Popups: Grandes Ecossistemas Marinhos (LME - Marine Regions / NOAA)
+  const estiloLME = (feature) => {
+    const isCanary = feature.properties?.codigo === 'LME_CANARY';
+    return {
+      color: isCanary ? '#0284c7' : '#059669',
+      weight: 2,
+      dashArray: '6, 4',
+      fillColor: isCanary ? '#38bdf8' : '#10b981',
+      fillOpacity: 0.16
+    };
+  };
+
+  const onEachLME = (feature, layer) => {
+    const p = feature.properties || {};
+    const isCanary = p.codigo === 'LME_CANARY';
+    const badgeColor = isCanary ? '#0284c7' : '#059669';
+    layer.bindPopup(`
+      <div class="uc-popup">
+        <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${badgeColor};color:#fff;font-size:0.68rem;font-weight:700;margin-bottom:6px;">
+          Large Marine Ecosystem (LME)
+        </div>
+        <strong>${p.nome_pt || p.lme_name}</strong>
+        <p style="margin:6px 0;">${p.descricao || ''}</p>
+        <div style="font-size:0.75rem;color:#334155;border-top:1px solid #e2e8f0;padding-top:6px;">
+          <div><strong>Nome Internacional:</strong> ${p.lme_name}</div>
+          <div style="color:#64748b;font-size:0.71rem;margin-top:2px;"><strong>Fonte:</strong> ${p.fonte}</div>
+        </div>
+      </div>
+    `, { className: 'custom-popup-uc' });
+    layer.on({
+      mouseover: (e) => e.target.setStyle({ fillOpacity: 0.30, weight: 3 }),
+      mouseout: (e) => e.target.setStyle(estiloLME(feature))
     });
   };
 
@@ -2703,7 +2834,7 @@ const WebGIS = () => {
 
           {/* 5. Biodiversidade, Mar & Patrimônio Natural */}
           <div className="layer-group">
-            {renderGroupHeader('Biodiversidade, Mar & Patrimônio Natural', 'biodiversidadeMar', ['unidadesConservacao', 'patrimonioUnescoRamsar', 'manguezais', 'esforcoPesqueiro', 'biodiversidadeFauna', 'biomas', 'usoSolo'])}
+            {renderGroupHeader('Biodiversidade, Mar & Patrimônio Natural', 'biodiversidadeMar', ['unidadesConservacao', 'patrimonioUnescoRamsar', 'manguezais', 'esforcoPesqueiro', 'ecossistemasMarinhosLme', 'oceanografiaNasa', 'biodiversidadeFauna', 'biomas', 'usoSolo', 'queimadasFirms'])}
             {expandedGroups.biodiversidadeMar && (
               <div className="group-items animate-fade-in">
                 <LayerItem 
@@ -2769,6 +2900,58 @@ const WebGIS = () => {
                   </div>
                 )}
                 <LayerItem 
+                  title="Ecossistemas Marinhos (LME · Marine Regions)" 
+                  icon={Waves} 
+                  active={layers.ecossistemasMarinhosLme} 
+                  onClick={() => toggleLayer('ecossistemasMarinhosLme')} 
+                />
+                <LayerItem 
+                  title="Oceanografia NASA (Clorofila-a & TSM)" 
+                  icon={Waves} 
+                  active={layers.oceanografiaNasa} 
+                  onClick={() => toggleLayer('oceanografiaNasa')} 
+                />
+                {layers.oceanografiaNasa && (
+                  <>
+                    <div className="censo-theme-selector animate-fade-in" style={{ marginTop: '4px', marginBottom: '4px' }}>
+                      <div className="censo-theme-label">Variável Oceanográfica (ZEE / AGC):</div>
+                      <div className="censo-theme-buttons">
+                        <button
+                          className={`censo-theme-btn ${oceanSubtheme === 'clorofila' ? 'active' : ''}`}
+                          onClick={() => selectOceanSubtheme('clorofila')}
+                          title="Concentração de Clorofila-a — NASA VIIRS NOAA-21 (1 km)"
+                        >
+                          <Sprout size={13} />
+                          <span>Clorofila-a (VIIRS)</span>
+                        </button>
+                        <button
+                          className={`censo-theme-btn ${oceanSubtheme === 'tsm' ? 'active' : ''}`}
+                          onClick={() => selectOceanSubtheme('tsm')}
+                          title="Temperatura da Superfície do Mar — NASA JPL GHRSST L4 MUR (1 km)"
+                        >
+                          <Thermometer size={13} />
+                          <span>TSM 1 km (MUR)</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div className="opacity-control-box animate-fade-in">
+                      <div className="opacity-label-row">
+                        <span>Transparência Oceanografia:</span>
+                        <b>{Math.round((1 - (layers.oceanografiaNasaOpacity !== undefined ? layers.oceanografiaNasaOpacity : 0.85)) * 100)}%</b>
+                      </div>
+                      <input 
+                        type="range" 
+                        min="0.1" 
+                        max="1" 
+                        step="0.05" 
+                        value={layers.oceanografiaNasaOpacity !== undefined ? layers.oceanografiaNasaOpacity : 0.85} 
+                        onChange={(e) => setLayers(prev => ({ ...prev, oceanografiaNasaOpacity: parseFloat(e.target.value) }))}
+                        className="opacity-slider"
+                      />
+                    </div>
+                  </>
+                )}
+                <LayerItem 
                   title={t.biodiversidadeFauna} 
                   icon={Bird} 
                   active={layers.biodiversidadeFauna} 
@@ -2830,13 +3013,37 @@ const WebGIS = () => {
                     />
                   </div>
                 )}
+
+                <LayerItem 
+                  title="Focos de Calor / Queimadas (NASA FIRMS 2025)" 
+                  icon={Flame} 
+                  active={layers.queimadasFirms} 
+                  onClick={() => toggleLayer('queimadasFirms')} 
+                />
+                {layers.queimadasFirms && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>Transparência Focos de Calor:</span>
+                      <b>{Math.round((1 - (layers.queimadasFirmsOpacity !== undefined ? layers.queimadasFirmsOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.queimadasFirmsOpacity !== undefined ? layers.queimadasFirmsOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, queimadasFirmsOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
               </div>
             )}
           </div>
 
           {/* 6. Meio Físico & Clima */}
           <div className="layer-group">
-            {renderGroupHeader('Meio Físico & Clima', 'meioFisicoClima', ['geologia', 'pedologiaSolos', 'recursosMinerais', 'hipsometria', 'hillshade', 'batimetria', 'precipitacao', 'temperaturaMedia', 'climaKoppen', 'baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos'])}
+            {renderGroupHeader('Meio Físico & Clima', 'meioFisicoClima', ['geologia', 'pedologiaSolos', 'recursosMinerais', 'hipsometria', 'hillshade', 'batimetria', 'precipitacao', 'temperaturaMedia', 'climaKoppen', 'raiosNasa', 'baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos'])}
             {expandedGroups.meioFisicoClima && (
               <div className="group-items animate-fade-in">
                 <LayerItem 
@@ -3049,6 +3256,30 @@ const WebGIS = () => {
                   downloadTitle={t.baixarShapefile}
                 />
 
+                <LayerItem 
+                  title="Densidade de Raios (NASA TRMM LIS)" 
+                  icon={Zap} 
+                  active={layers.raiosNasa} 
+                  onClick={() => toggleLayer('raiosNasa')} 
+                />
+                {layers.raiosNasa && (
+                  <div className="opacity-control-box animate-fade-in">
+                    <div className="opacity-label-row">
+                      <span>Transparência Densidade de Raios:</span>
+                      <b>{Math.round((1 - (layers.raiosNasaOpacity !== undefined ? layers.raiosNasaOpacity : 0.85)) * 100)}%</b>
+                    </div>
+                    <input 
+                      type="range" 
+                      min="0.1" 
+                      max="1" 
+                      step="0.05" 
+                      value={layers.raiosNasaOpacity !== undefined ? layers.raiosNasaOpacity : 0.85} 
+                      onChange={(e) => setLayers(prev => ({ ...prev, raiosNasaOpacity: parseFloat(e.target.value) }))}
+                      className="opacity-slider"
+                    />
+                  </div>
+                )}
+
                 {/* Subgrupo de Hidrografia Oficial */}
                 <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
                   {renderGroupHeader(t.hidrografia, 'hidrografiaGroup', ['baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos'], true)}
@@ -3099,6 +3330,179 @@ const WebGIS = () => {
                 <LayerItem title="Terremoto"          icon={AlertTriangle}  active={layers.riscoEQ} onClick={() => toggleLayer('riscoEQ')} />
                 <LayerItem title="Tsunami"            icon={Waves}         active={layers.riscoTS} onClick={() => toggleLayer('riscoTS')} />
                 <LayerItem title="Deslizamento"       icon={Mountain}      active={layers.riscoLS} onClick={() => toggleLayer('riscoLS')} />
+              </div>
+            )}
+          </div>
+
+          {/* 8. Acervo Histórico & Satélites */}
+          <div className="layer-group">
+            {renderGroupHeader('Acervo Histórico & Satélites', 'acervoHistorico', ['sateliteHistorico', 'cartasHistoricas', 'planosLocais'])}
+            {expandedGroups.acervoHistorico && (
+              <div className="group-items animate-fade-in">
+                <LayerItem
+                  title="Satélite Histórico (1972 / 1986 / 2014)"
+                  icon={Globe}
+                  active={layers.sateliteHistorico}
+                  onClick={() => toggleLayer('sateliteHistorico')}
+                />
+                {layers.sateliteHistorico && (
+                  <>
+                    <div className="censo-theme-selector animate-fade-in" style={{ marginTop: '4px', marginBottom: '4px' }}>
+                      <div className="censo-theme-label">Época do Mosaico Ortorretificado:</div>
+                      <div className="censo-theme-buttons">
+                        <button
+                          className={`censo-theme-btn ${sateliteHistoricoYear === '1972' ? 'active' : ''}`}
+                          onClick={() => selectSateliteHistoricoYear('1972')}
+                          title="NASA/USGS Landsat 1 MSS (Nov 1972, pré-independência · Falsa-Cor IR)"
+                        >
+                          <Calendar size={13} />
+                          <span>1972 · Landsat 1</span>
+                        </button>
+                        <button
+                          className={`censo-theme-btn ${sateliteHistoricoYear === '1986' ? 'active' : ''}`}
+                          onClick={() => selectSateliteHistoricoYear('1986')}
+                          title="NASA/USGS Landsat 5 TM (1985–1986 · Cor Verdadeira RGB 30 m)"
+                        >
+                          <Calendar size={13} />
+                          <span>1986 · Landsat 5</span>
+                        </button>
+                        <button
+                          className={`censo-theme-btn ${sateliteHistoricoYear === '2014' ? 'active' : ''}`}
+                          onClick={() => selectSateliteHistoricoYear('2014')}
+                          title="Esri World Imagery Wayback (20/02/2014 · Alta Resolução < 1 m)"
+                        >
+                          <Calendar size={13} />
+                          <span>2014 · Wayback</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div className="opacity-control-box animate-fade-in">
+                      <div className="opacity-label-row">
+                        <span>Transparência Satélite Histórico:</span>
+                        <b>{Math.round((1 - (layers.sateliteHistoricoOpacity !== undefined ? layers.sateliteHistoricoOpacity : 1.0)) * 100)}%</b>
+                      </div>
+                      <input
+                        type="range"
+                        min="0.1"
+                        max="1"
+                        step="0.05"
+                        value={layers.sateliteHistoricoOpacity !== undefined ? layers.sateliteHistoricoOpacity : 1.0}
+                        onChange={(e) => setLayers(prev => ({ ...prev, sateliteHistoricoOpacity: parseFloat(e.target.value) }))}
+                        className="opacity-slider"
+                      />
+                    </div>
+                  </>
+                )}
+
+                <LayerItem
+                  title="Cartas Históricas (Séc. XVII – 1980s · 11 cartas)"
+                  icon={MapIcon}
+                  active={layers.cartasHistoricas}
+                  onClick={() => toggleLayer('cartasHistoricas')}
+                />
+                {layers.cartasHistoricas && (
+                  <>
+                    <div className="censo-theme-selector animate-fade-in" style={{ marginTop: '4px', marginBottom: '4px' }}>
+                      <div className="censo-theme-label">Linha do Tempo Cartográfica (HiDPI):</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '4px' }}>
+                        <button
+                          type="button"
+                          className="censo-theme-btn"
+                          style={{ padding: '5px 7px', flex: '0 0 auto' }}
+                          onClick={() => stepCartaHistorica(-1)}
+                          title="Carta anterior"
+                        >
+                          <ChevronLeft size={14} />
+                        </button>
+                        <select
+                          value={cartaHistoricaId}
+                          onChange={(e) => selectCartaHistorica(e.target.value)}
+                          style={{
+                            flex: 1,
+                            minWidth: 0,
+                            padding: '5px 6px',
+                            fontSize: '0.75rem',
+                            borderRadius: '6px',
+                            border: '1px solid var(--border-color)',
+                            background: 'var(--bg-card)',
+                            color: 'var(--text-main)',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          {HISTORICAL_CHARTS_CATALOG.map((c) => (
+                            <option key={c.id} value={c.id}>{c.label}</option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          className="censo-theme-btn"
+                          style={{ padding: '5px 7px', flex: '0 0 auto' }}
+                          onClick={() => stepCartaHistorica(1)}
+                          title="Próxima carta"
+                        >
+                          <ChevronRight size={14} />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="opacity-control-box animate-fade-in">
+                      <div className="opacity-label-row">
+                        <span>Transparência Carta Histórica:</span>
+                        <b>{Math.round((1 - (layers.cartasHistoricasOpacity !== undefined ? layers.cartasHistoricasOpacity : 0.90)) * 100)}%</b>
+                      </div>
+                      <input
+                        type="range"
+                        min="0.1"
+                        max="1"
+                        step="0.05"
+                        value={layers.cartasHistoricasOpacity !== undefined ? layers.cartasHistoricasOpacity : 0.90}
+                        onChange={(e) => setLayers(prev => ({ ...prev, cartasHistoricasOpacity: parseFloat(e.target.value) }))}
+                        className="opacity-slider"
+                      />
+                    </div>
+                  </>
+                )}
+
+                <LayerItem
+                  title="Planos Portuários & Urbanos (1920–1955)"
+                  icon={Anchor}
+                  active={layers.planosLocais}
+                  onClick={togglePlanosLocais}
+                />
+                {layers.planosLocais && (
+                  <>
+                    <div className="censo-theme-selector animate-fade-in" style={{ marginTop: '4px', marginBottom: '4px' }}>
+                      <div className="censo-theme-label">Carta de Detalhe (zoom automático):</div>
+                      <div className="censo-theme-buttons">
+                        {LOCAL_PLANS_CATALOG.map((pl) => (
+                          <button
+                            key={pl.id}
+                            className={`censo-theme-btn ${planoLocalId === pl.id ? 'active' : ''}`}
+                            onClick={() => selectPlanoLocal(pl.id)}
+                            title={`${pl.title} — ${pl.source}`}
+                          >
+                            <Compass size={13} />
+                            <span>{pl.shortLabel}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="opacity-control-box animate-fade-in">
+                      <div className="opacity-label-row">
+                        <span>Transparência Plano Local:</span>
+                        <b>{Math.round((1 - (layers.planosLocaisOpacity !== undefined ? layers.planosLocaisOpacity : 0.92)) * 100)}%</b>
+                      </div>
+                      <input
+                        type="range"
+                        min="0.1"
+                        max="1"
+                        step="0.05"
+                        value={layers.planosLocaisOpacity !== undefined ? layers.planosLocaisOpacity : 0.92}
+                        onChange={(e) => setLayers(prev => ({ ...prev, planosLocaisOpacity: parseFloat(e.target.value) }))}
+                        className="opacity-slider"
+                      />
+                    </div>
+                  </>
+                )}
               </div>
             )}
           </div>
@@ -3197,6 +3601,7 @@ const WebGIS = () => {
           <MapPanesSetup />
           <MapNightModeSync active={layers.luzesNoturnas && nightDimMap} />
           <MapPopup3DHandler onOpen3D={openModel3D} />
+          <MapFlyToHandler target={flyToTarget} />
 
           <LayersControl position="topright">
             <LayersControl.BaseLayer checked name={t.satelite}>
@@ -3325,6 +3730,61 @@ const WebGIS = () => {
             />
           )}
 
+          {/* Overlay Satélite Histórico Ortorretificado (Pirâmide XYZ HiDPI: 1972 Landsat 1 / 1986 Landsat 5 / 2014 Esri Wayback) */}
+          {layers.sateliteHistorico && (sateliteHistoricoYear === '1972' || sateliteHistoricoYear === '1986') && (
+            <TileLayer
+              key={`sat-hist-tiles-${sateliteHistoricoYear}`}
+              url={assetUrl(sateliteHistoricoYear === '1972' ? '/dados/tiles/landsat_1972/{z}/{x}/{y}.webp' : '/dados/tiles/landsat_1986/{z}/{x}/{y}.webp')}
+              bounds={[[10.80, -16.80], [12.70, -13.60]]}
+              minZoom={6}
+              maxNativeZoom={11}
+              maxZoom={16}
+              opacity={layers.sateliteHistoricoOpacity !== undefined ? layers.sateliteHistoricoOpacity : 1.0}
+              zIndex={336}
+              errorTileUrl="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            />
+          )}
+          {layers.sateliteHistorico && sateliteHistoricoYear === '2014' && (
+            <TileLayer
+              key="sat-hist-wayback-2014"
+              url="https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/10/{z}/{y}/{x}"
+              attribution="Esri World Imagery Wayback (20/02/2014)"
+              maxZoom={19}
+              opacity={layers.sateliteHistoricoOpacity !== undefined ? layers.sateliteHistoricoOpacity : 1.0}
+              zIndex={335}
+            />
+          )}
+
+          {/* Overlay Cartas Históricas Georreferenciadas (Pirâmides XYZ HiDPI: 11 cartas · Séc. XVII – 1980s) */}
+          {layers.cartasHistoricas && activeCartaHistorica && (
+            <TileLayer
+              key={`carta-hist-tiles-${activeCartaHistorica.id}`}
+              url={assetUrl(activeCartaHistorica.path)}
+              bounds={activeCartaHistorica.bounds}
+              minZoom={activeCartaHistorica.minZoom}
+              maxNativeZoom={activeCartaHistorica.maxNativeZoom}
+              maxZoom={16}
+              opacity={layers.cartasHistoricasOpacity !== undefined ? layers.cartasHistoricasOpacity : 0.90}
+              zIndex={338}
+              errorTileUrl="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            />
+          )}
+
+          {/* Overlay Planos Hidrográficos & Urbanos Locais (Pirâmides XYZ HiDPI: Bissau 1948, Bolama 1920/1949, Bubaque 1955) */}
+          {layers.planosLocais && activePlanoLocal && (
+            <TileLayer
+              key={`plano-local-tiles-${activePlanoLocal.id}`}
+              url={assetUrl(activePlanoLocal.path)}
+              bounds={activePlanoLocal.bounds}
+              minZoom={activePlanoLocal.minZoom}
+              maxNativeZoom={activePlanoLocal.maxNativeZoom}
+              maxZoom={18}
+              opacity={layers.planosLocaisOpacity !== undefined ? layers.planosLocaisOpacity : 0.92}
+              zIndex={339}
+              errorTileUrl="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            />
+          )}
+
           {/* Overlay Raster de Luzes Noturnas (NASA Black Marble / VIIRS) */}
           {layers.luzesNoturnas && (
             <ImageOverlay
@@ -3366,6 +3826,27 @@ const WebGIS = () => {
             />
           )}
 
+          {/* Overlay Raster: Oceanografia NASA (Clorofila-a VIIRS & TSM MUR 1 km) */}
+          {layers.oceanografiaNasa && (
+            <ImageOverlay
+              key={`ocean-nasa-${oceanSubtheme}`}
+              url={assetUrl(oceanSubtheme === 'clorofila' ? '/dados/ocean_clorofila_nasa.png' : '/dados/ocean_tsm_mur_nasa.png')}
+              bounds={[[9.5, -19.6], [13.0, -14.8]]}
+              opacity={layers.oceanografiaNasaOpacity !== undefined ? layers.oceanografiaNasaOpacity : 0.85}
+              zIndex={343}
+            />
+          )}
+
+          {/* Overlay Raster: Focos de Calor e Queimadas (NASA FIRMS VIIRS 375 m - 2025) */}
+          {layers.queimadasFirms && (
+            <ImageOverlay
+              url={assetUrl('/dados/queimadas_firms_viirs.png')}
+              bounds={[[10.85, -16.75], [12.69, -13.62]]}
+              opacity={layers.queimadasFirmsOpacity !== undefined ? layers.queimadasFirmsOpacity : 0.85}
+              zIndex={346}
+            />
+          )}
+
           {/* Overlay Raster da Série Temporal de Precipitação (CHIRPS) */}
           {layers.precipitacao && (
             <ImageOverlay
@@ -3374,6 +3855,16 @@ const WebGIS = () => {
               bounds={chirpsIndex?.bounds || [[10.649999562650919, -16.8999999538064], [12.6999995931983, -13.599999904632568]]}
               opacity={layers.precipitacaoOpacity !== undefined ? layers.precipitacaoOpacity : 0.85}
               zIndex={345}
+            />
+          )}
+
+          {/* Overlay Raster: Climatologia de Descargas Atmosféricas (NASA TRMM LIS) */}
+          {layers.raiosNasa && (
+            <ImageOverlay
+              url={assetUrl('/dados/raios_nasa_lis.png')}
+              bounds={[[10.80, -16.80], [12.70, -13.60]]}
+              opacity={layers.raiosNasaOpacity !== undefined ? layers.raiosNasaOpacity : 0.85}
+              zIndex={347}
             />
           )}
 
@@ -3488,7 +3979,7 @@ const WebGIS = () => {
               filter={(feature) => !feature.geometry.type.includes('Point')}
             />
           )}
-          {/* Limites Marítimos (ZEE 200 NM, Zona Conjunta Guiné-Bissau/Senegal e Mar Territorial 12 NM) */}
+          {/* Limites Marítimos (Águas Interiores, 12 MN, 24 MN, ZEE 200 NM, AGC e Plataforma Estendida) */}
           {layers.limitesMaritimos && geoData.limitesMaritimos && (
             <GeoJSON 
               key="limites-maritimos"
@@ -3496,6 +3987,17 @@ const WebGIS = () => {
               data={geoData.limitesMaritimos} 
               style={estiloLimitesMaritimos} 
               onEachFeature={onEachLimiteMaritimo} 
+            />
+          )}
+
+          {/* Grandes Ecossistemas Marinhos (LME - Corrente das Canárias & Corrente da Guiné) */}
+          {layers.ecossistemasMarinhosLme && geoData.ecossistemasMarinhosLme && (
+            <GeoJSON
+              key="ecossistemas-marinhos-lme"
+              pane="maritimePane"
+              data={geoData.ecossistemasMarinhosLme}
+              style={estiloLME}
+              onEachFeature={onEachLME}
             />
           )}
 
@@ -3976,19 +4478,47 @@ const WebGIS = () => {
             {layers.limitesMaritimos && (
               <div className="legend-group" style={{ marginBottom: '8px' }}>
                 <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
-                  Limites Marítimos (VLIZ Marine Regions)
+                  Zonas Marítimas UNCLOS (VLIZ Marine Regions)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(6, 182, 212, 0.22)', border: '2px solid #0891b2' }}></span>
+                  Águas Interiores (13.688 km²)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(59, 130, 246, 0.22)', border: '2px solid #1d4ed8' }}></span>
+                  Mar Territorial — 12 MN (6.160 km²)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(99, 102, 241, 0.18)', border: '2px dashed #4f46e5' }}></span>
+                  Zona Contígua — 24 MN (5.574 km²)
                 </div>
                 <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
                   <span className="legend-symbol" style={{ backgroundColor: 'rgba(2, 132, 199, 0.15)', border: '2px dashed #0369a1' }}></span>
-                  ZEE — 200 milhas náuticas (106.870 km²)
+                  ZEE — 200 MN (106.870 km²)
                 </div>
                 <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
                   <span className="legend-symbol" style={{ backgroundColor: 'rgba(20, 184, 166, 0.22)', border: '2px dashed #0f766e' }}></span>
                   Zona Conjunta GB / Senegal — AGC (63.460 km²)
                 </div>
                 <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem' }}>
-                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(59, 130, 246, 0.22)', border: '2px solid #1d4ed8' }}></span>
-                  Mar Territorial — 12 milhas náuticas (6.160 km²)
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(139, 92, 246, 0.16)', border: '2px dotted #7c3aed' }}></span>
+                  Plataforma Estendida — CLCS (69.658 km²)
+                </div>
+              </div>
+            )}
+
+            {layers.ecossistemasMarinhosLme && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Grandes Ecossistemas Marinhos (LME)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(56, 189, 248, 0.25)', border: '2px dashed #0284c7' }}></span>
+                  Corrente das Canárias (Canary Current)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '8px', fontSize: '0.73rem' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(16, 185, 129, 0.25)', border: '2px dashed #059669' }}></span>
+                  Corrente da Guiné (Guinea Current)
                 </div>
               </div>
             )}
@@ -4383,6 +4913,83 @@ const WebGIS = () => {
               </div>
             )}
 
+            {/* Legenda de Gradiente Contínuo: Focos de Calor (NASA FIRMS VIIRS 2025) */}
+            {layers.queimadasFirms && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Focos de Calor / Queimadas (NASA FIRMS · VIIRS 2025)</span>
+                </div>
+                <div 
+                  className="continuous-gradient-bar" 
+                  style={{ background: 'linear-gradient(to right, #fef08a 0%, #fb923c 25%, #ef4444 55%, #b91c1c 80%, #7f1d1d 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>Baixa</span>
+                  <span>Moderada</span>
+                  <span>Alta</span>
+                  <span>Muito Alta (10.603 focos)</span>
+                </div>
+              </div>
+            )}
+
+            {/* Legenda de Gradiente Contínuo: Oceanografia NASA (Clorofila-a & TSM) */}
+            {layers.oceanografiaNasa && oceanSubtheme === 'clorofila' && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Clorofila-a (NASA VIIRS NOAA-21 · mg/m³)</span>
+                </div>
+                <div
+                  className="continuous-gradient-bar"
+                  style={{ background: 'linear-gradient(to right, #0c4a6e 0%, #06b6d4 25%, #10b981 50%, #eab308 75%, #dc2626 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>0,15</span>
+                  <span>0,45</span>
+                  <span>1,3</span>
+                  <span>4,0</span>
+                  <span>≥ 12 mg/m³</span>
+                </div>
+              </div>
+            )}
+
+            {layers.oceanografiaNasa && oceanSubtheme === 'tsm' && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Temp. da Superfície do Mar (NASA JPL MUR 1 km)</span>
+                </div>
+                <div
+                  className="continuous-gradient-bar"
+                  style={{ background: 'linear-gradient(to right, #1d4ed8 0%, #06b6d4 25%, #fde047 50%, #f97316 75%, #dc2626 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>26,5 °C</span>
+                  <span>27,0 °C</span>
+                  <span>27,5 °C</span>
+                  <span>28,0 °C</span>
+                  <span>28,5 °C+</span>
+                </div>
+              </div>
+            )}
+
+            {/* Legenda de Gradiente Contínuo: Densidade de Raios (NASA TRMM LIS) */}
+            {layers.raiosNasa && (
+              <div className="legend-group continuous-legend-group">
+                <div className="continuous-legend-header">
+                  <span>Densidade de Raios (NASA TRMM LIS Climatologia)</span>
+                </div>
+                <div
+                  className="continuous-gradient-bar"
+                  style={{ background: 'linear-gradient(to right, #312e81 0%, #7c3aed 25%, #ec4899 50%, #f59e0b 75%, #fef08a 100%)' }}
+                ></div>
+                <div className="continuous-gradient-labels">
+                  <span>0</span>
+                  <span>15</span>
+                  <span>30</span>
+                  <span>45 raios/km²/ano</span>
+                </div>
+              </div>
+            )}
+
             {/* Legendas de Energia e Conectividade Moderna */}
             {layers.potencialSolar && (
               <div className="legend-group continuous-legend-group">
@@ -4528,6 +5135,71 @@ const WebGIS = () => {
               </div>
             )}
 
+            {/* Legenda de Satélite Histórico Ortorretificado */}
+            {layers.sateliteHistorico && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  {sateliteHistoricoYear === '1972' && 'Satélite Histórico · 1972 (NASA/USGS Landsat 1 MSS)'}
+                  {sateliteHistoricoYear === '1986' && 'Satélite Histórico · 1985–1986 (NASA/USGS Landsat 5 TM)'}
+                  {sateliteHistoricoYear === '2014' && 'Satélite Histórico · 20/02/2014 (Esri World Imagery Wayback)'}
+                </div>
+                {sateliteHistoricoYear === '1972' && (
+                  <>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: '#b91c1c', border: '1px solid #334155' }}></span>
+                      <span>Vegetação densa / Manguezais (Infravermelho)</span>
+                    </div>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: '#67e8f9', border: '1px solid #334155' }}></span>
+                      <span>Solo exposto / Áreas urbanas / Savana seca</span>
+                    </div>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: '#1e3a8a', border: '1px solid #334155' }}></span>
+                      <span>Estuários, rios e águas costeiras (Nov 1972 · 0% nuvens)</span>
+                    </div>
+                  </>
+                )}
+                {sateliteHistoricoYear === '1986' && (
+                  <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem' }}>
+                    <span className="legend-symbol" style={{ background: 'linear-gradient(135deg, #166534 0%, #a16207 55%, #0369a1 100%)', border: '1px solid #334155' }}></span>
+                    <span>Cor verdadeira RGB · 30 m (Jan–Abr 1986 · 0% nuvens)</span>
+                  </div>
+                )}
+                {sateliteHistoricoYear === '2014' && (
+                  <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem' }}>
+                    <span className="legend-symbol" style={{ background: 'linear-gradient(135deg, #14532d 0%, #ca8a04 55%, #0284c7 100%)', border: '1px solid #334155' }}></span>
+                    <span>Alta resolução (&lt; 1 m) · Release 10 (20/02/2014)</span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Legenda de Cartas Históricas Georreferenciadas */}
+            {layers.cartasHistoricas && activeCartaHistorica && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  {activeCartaHistorica.title}
+                </div>
+                <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: '#d6c5a3', border: '1px solid #785a32' }}></span>
+                  <span>{activeCartaHistorica.source}</span>
+                </div>
+              </div>
+            )}
+
+            {/* Legenda de Planos Portuários e Urbanos Locais */}
+            {layers.planosLocais && activePlanoLocal && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  {activePlanoLocal.title}
+                </div>
+                <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: '#bfdbfe', border: '1px solid #1d4ed8' }}></span>
+                  <span>{activePlanoLocal.source}</span>
+                </div>
+              </div>
+            )}
+
             {/* Legenda de Riscos Naturais */}
             {(layers.riscoFL || layers.riscoUF || layers.riscoCF || layers.riscoEH || layers.riscoWF || layers.riscoDG || layers.riscoEQ || layers.riscoTS || layers.riscoLS) && (
               <div className="legend-group" style={{ marginBottom: '8px' }}>
@@ -4553,7 +5225,7 @@ const WebGIS = () => {
                 </div>
               </div>
             )}
-            {(!layers.pais && (!layers.regioes || layers.censo || layers.economiaRegional) && !layers.setores && !layers.limitesMaritimos && !layers.censo && !layers.economiaRegional && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.patrimonioUnescoRamsar && !layers.manguezais && !layers.esforcoPesqueiro && !layers.biodiversidadeFauna && !layers.biomas && !layers.geologia && !layers.pedologiaSolos && !layers.recursosMinerais && !layers.temperaturaMedia && !layers.climaKoppen && !layers.usoSolo && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.precipitacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.potencialSolar && !layers.potencialEolico && !layers.redeEletricaOmvg && !layers.caboSubmarinoAce && !layers.luzesNoturnas && !layers.densidadePopulacional && !layers.manchaUrbana && !layers.geografiaLinguistica && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
+            {(!layers.pais && (!layers.regioes || layers.censo || layers.economiaRegional) && !layers.setores && !layers.limitesMaritimos && !layers.censo && !layers.economiaRegional && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.patrimonioUnescoRamsar && !layers.manguezais && !layers.esforcoPesqueiro && !layers.biodiversidadeFauna && !layers.biomas && !layers.geologia && !layers.pedologiaSolos && !layers.recursosMinerais && !layers.temperaturaMedia && !layers.climaKoppen && !layers.raiosNasa && !layers.usoSolo && !layers.queimadasFirms && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.ecossistemasMarinhosLme && !layers.oceanografiaNasa && !layers.precipitacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.potencialSolar && !layers.potencialEolico && !layers.redeEletricaOmvg && !layers.caboSubmarinoAce && !layers.luzesNoturnas && !layers.densidadePopulacional && !layers.manchaUrbana && !layers.geografiaLinguistica && !layers.sateliteHistorico && !layers.cartasHistoricas && !layers.planosLocais && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
               <span className="legend-empty">{t.nenhumaCamada}</span>
             )}
           </div>
