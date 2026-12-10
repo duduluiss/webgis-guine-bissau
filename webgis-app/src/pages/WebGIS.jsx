@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom';
 import L from 'leaflet';
 import { MapContainer, TileLayer, ZoomControl, GeoJSON, LayersControl, ImageOverlay, useMap } from 'react-leaflet';
-import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor, Award, Compass, Bird, Feather, Zap, Wind, Cable, Thermometer, Sprout, FlaskConical, Moon, Languages, Ship, TrendingUp } from 'lucide-react';
+import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor, Award, Compass, Bird, Feather, Zap, Wind, Cable, Thermometer, Sprout, FlaskConical, Moon, Languages, Ship, TrendingUp, Columns } from 'lucide-react';
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import { translations } from '../i18n/translations';
@@ -73,6 +73,11 @@ const MapPanesSetup = () => {
   useEffect(() => {
     if (!map) return;
     
+    // -2. Pane dedicado às camadas históricas (suporta recorte em Modo Cortina / Split-Swipe)
+    if (!map.getPane('historicalSwipePane')) {
+      const p = map.createPane('historicalSwipePane');
+      p.style.zIndex = '345';
+    }
     // -1. Pane de Limites Marítimos (abaixo das unidades terrestres para não bloquear cliques em terra)
     if (!map.getPane('maritimePane')) {
       const p = map.createPane('maritimePane');
@@ -166,6 +171,46 @@ const MapFlyToHandler = ({ target }) => {
   return null;
 };
 
+// Controlador do Modo Cortina (Split / Swipe) — recorta dinamicamente o historicalSwipePane em tempo real
+const MapSwipeClipController = ({ active, position }) => {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!map) return;
+    const pane = map.getPane('historicalSwipePane');
+    if (!pane) return;
+
+    const updateClip = () => {
+      if (!active) {
+        pane.style.clip = '';
+        return;
+      }
+      const size = map.getSize();
+      const nw = map.containerPointToLayerPoint([0, 0]);
+      const se = map.containerPointToLayerPoint([size.x, size.y]);
+      const clipX = nw.x + (size.x * position) / 100;
+      pane.style.clip = `rect(${nw.y}px, ${clipX}px, ${se.y}px, ${nw.x}px)`;
+    };
+
+    updateClip();
+    if (!active) return;
+
+    map.on('move', updateClip);
+    map.on('zoom', updateClip);
+    map.on('resize', updateClip);
+    map.on('viewreset', updateClip);
+    return () => {
+      map.off('move', updateClip);
+      map.off('zoom', updateClip);
+      map.off('resize', updateClip);
+      map.off('viewreset', updateClip);
+      pane.style.clip = '';
+    };
+  }, [map, active, position]);
+
+  return null;
+};
+
 // Catálogo cronológico das 11 cartas históricas nacionais e dos Bijagós (Pirâmides XYZ HiDPI)
 const HISTORICAL_CHARTS_CATALOG = [
   { id: 'sec17_bijagos', label: 'Séc. XVII · Iles Bissagos (BnF)', title: 'Iles Bissagos (Séc. XVII)', source: 'BnF/Gallica · Manuscrito histórico rotacionado (TPS)', path: '/dados/tiles/bijagos_sec17/{z}/{x}/{y}.webp', bounds: [[10.90, -16.95], [12.50, -15.20]], minZoom: 6, maxNativeZoom: 10 },
@@ -181,12 +226,14 @@ const HISTORICAL_CHARTS_CATALOG = [
   { id: '1980s', label: '~1980s · Guiné-Bissau (1:500k)', title: 'Guiné-Bissau — Mapa 1:500.000 (Pós-Independência)', source: 'Mapa Oficial 1:500.000 · UWM AGSL', path: '/dados/tiles/carta_1980s/{z}/{x}/{y}.webp', bounds: [[10.80, -17.00], [12.76, -13.48]], minZoom: 6, maxNativeZoom: 11 },
 ];
 
-// Catálogo dos 4 planos hidrográficos e urbanos em alta escala (com foco automático)
+// Catálogo dos 6 planos hidrográficos e urbanos em alta escala (com foco automático)
 const LOCAL_PLANS_CATALOG = [
   { id: 'bissau_1948', shortLabel: 'Bissau 1948', title: 'Plano Hidrográfico do Porto de Bissau (1948)', source: 'Missão Geo-Hidrográfica da Guiné (1:12.500 · UWM AGSL)', path: '/dados/tiles/porto_bissau_1948/{z}/{x}/{y}.webp', bounds: [[11.797914, -15.610408], [11.891705, -15.538259]], minZoom: 11, maxNativeZoom: 15, center: [11.848, -15.575], zoom: 13 },
   { id: 'bolama_1920', shortLabel: 'Bolama 1920', title: 'Planta da Cidade de Bolama (1920–1921)', source: 'Câmara Municipal de Bolama · Cel. J. G. Quinhones (1:2.000 · Commons)', path: '/dados/tiles/cidade_bolama_1920/{z}/{x}/{y}.webp', bounds: [[11.5708, -15.4865], [11.5838, -15.4695]], minZoom: 12, maxNativeZoom: 16, center: [11.5775, -15.4775], zoom: 15 },
   { id: 'bolama_1949', shortLabel: 'Bolama 1949', title: 'Plano Hidrográfico do Porto de Bolama (1949)', source: 'Missão Geo-Hidrográfica da Guiné (1:15.000 · UWM AGSL)', path: '/dados/tiles/porto_bolama_1949/{z}/{x}/{y}.webp', bounds: [[11.490487, -15.503169], [11.602226, -15.415864]], minZoom: 11, maxNativeZoom: 15, center: [11.546, -15.460], zoom: 13 },
   { id: 'bubaque_1955', shortLabel: 'Bubaque 1955', title: 'Plano Hidrográfico do Porto de Bubaque (1955)', source: 'Missão Geo-Hidrográfica da Guiné (1:20.000 · UWM AGSL)', path: '/dados/tiles/porto_bubaque_1955/{z}/{x}/{y}.webp', bounds: [[11.244525, -15.858301], [11.321653, -15.739540]], minZoom: 11, maxNativeZoom: 15, center: [11.288, -15.805], zoom: 13 },
+  { id: 'cacheu_1954', shortLabel: 'Cacheu 1954', title: 'Plano Hidrográfico do Porto do Cacheu (1953–1954)', source: 'Missão Geo-Hidrográfica da Guiné (1:20.000 · UWM AGSL)', path: '/dados/tiles/porto_cacheu_1954/{z}/{x}/{y}.webp', bounds: [[12.26563, -16.18324], [12.29769, -16.14932]], minZoom: 12, maxNativeZoom: 15, center: [12.281, -16.166], zoom: 14 },
+  { id: 'farim_1955', shortLabel: 'Farim 1955', title: 'Rio Cacheu — Binta a Farim (1955)', source: 'Missão Geo-Hidrográfica da Guiné (1:20.000 · UWM AGSL)', path: '/dados/tiles/farim_binta_1955/{z}/{x}/{y}.webp', bounds: [[12.40116, -15.32369], [12.49137, -15.21767]], minZoom: 11, maxNativeZoom: 15, center: [12.456, -15.260], zoom: 13 },
 ];
 
 const WebGIS = () => {
@@ -269,8 +316,9 @@ const WebGIS = () => {
     manchaUrbanaOpacity: 0.85,
     geografiaLinguistica: false,
     geografiaLinguisticaOpacity: 0.85,
-    // Bloco E: Economia e Inclusão Regional
+    // Bloco E: Economia e Inclusão Regional & Religião (INE-GB)
     economiaRegional: false,
+    religiaoRegioes: false,
     // Riscos Naturais (ThinkHazard - Setores)
     riscoFL: false,
     riscoUF: false,
@@ -281,17 +329,19 @@ const WebGIS = () => {
     riscoEQ: false,
     riscoTS: false,
     riscoLS: false,
-    // Acervo Histórico (Satélites Ortorretificados & Cartas Históricas)
+    // Acervo Histórico (Satélites Ortorretificados, Cartas Históricas & Impérios Pré-Coloniais)
     sateliteHistorico: false,
     sateliteHistoricoOpacity: 1.0,
     cartasHistoricas: false,
     cartasHistoricasOpacity: 0.90,
     planosLocais: false,
     planosLocaisOpacity: 0.92,
+    imperiosPrecoloniais: false,
   });
 
   const [censoTheme, setCensoTheme] = useState('pessoas');
   const [economiaTheme, setEconomiaTheme] = useState('conta_bancaria_pct');
+  const [religiaoSubtheme, setReligiaoSubtheme] = useState('predominante');
   const [faunaSubtheme, setFaunaSubtheme] = useState('riqueza');
   const [solosSubtheme, setSolosSubtheme] = useState('wrb');
   const [oceanSubtheme, setOceanSubtheme] = useState('clorofila');
@@ -299,6 +349,10 @@ const WebGIS = () => {
   const [cartaHistoricaId, setCartaHistoricaId] = useState('1961');
   const [planoLocalId, setPlanoLocalId] = useState('bissau_1948');
   const [flyToTarget, setFlyToTarget] = useState(null);
+  const [swipeMode, setSwipeMode] = useState(false);
+  const [swipePercent, setSwipePercent] = useState(50);
+  const mapContainerElRef = useRef(null);
+  const swipeDraggingRef = useRef(false);
   const [nightDimMap, setNightDimMap] = useState(true);
 
   // Estado da Série Temporal de Precipitação (CHIRPS)
@@ -528,8 +582,11 @@ const WebGIS = () => {
     caboSubmarinoAce: '/dados/cabo_submarino_ace.geojson',
     // Dinâmica Humana e Cultura
     geografiaLinguistica: '/dados/geografia_linguistica.geojson',
-    // Bloco E: Economia e Inclusão Regional
+    // Bloco E: Economia e Inclusão Regional & Religião
     economiaRegional: '/dados/economia_regional.geojson',
+    religiaoRegioes: '/dados/religiao_regioes.geojson',
+    // Acervo Histórico: Impérios Pré-Coloniais (Mali & Kaabu)
+    imperiosPrecoloniais: '/dados/imperios_precoloniais.geojson',
     // ThinkHazard: Riscos por Setores
     riscoFL: '/dados/riscos/risco_setores_fl.geojson',
     riscoUF: '/dados/riscos/risco_setores_uf.geojson',
@@ -576,6 +633,8 @@ const WebGIS = () => {
     caboSubmarinoAce: null,
     geografiaLinguistica: null,
     economiaRegional: null,
+    religiaoRegioes: null,
+    imperiosPrecoloniais: null,
     riscoFL: null,
     riscoUF: null,
     riscoCF: null,
@@ -636,12 +695,19 @@ const WebGIS = () => {
       if (key === 'luzesNoturnas' && willBeActive) {
         next.censo = false;
         next.economiaRegional = false;
+        next.religiaoRegioes = false;
       }
-      // Evita sobreposição opaca entre Censo 2026 e Economia Regional
+      // Evita sobreposição opaca entre Censo 2026, Economia Regional e Religião por Região
       if (key === 'economiaRegional' && willBeActive) {
         next.censo = false;
+        next.religiaoRegioes = false;
       }
       if (key === 'censo' && willBeActive) {
+        next.economiaRegional = false;
+        next.religiaoRegioes = false;
+      }
+      if (key === 'religiaoRegioes' && willBeActive) {
+        next.censo = false;
         next.economiaRegional = false;
       }
       return next;
@@ -666,7 +732,7 @@ const WebGIS = () => {
 
   const selectCensoTheme = (themeKey) => {
     setCensoTheme(themeKey);
-    setLayers(prev => ({ ...prev, censo: true, economiaRegional: false }));
+    setLayers(prev => ({ ...prev, censo: true, economiaRegional: false, religiaoRegioes: false }));
     if (!geoData.censo2026) {
       loadGeoData('censo2026');
     }
@@ -674,9 +740,127 @@ const WebGIS = () => {
 
   const selectEconomiaTheme = (themeKey) => {
     setEconomiaTheme(themeKey);
-    setLayers(prev => ({ ...prev, economiaRegional: true, censo: false }));
+    setLayers(prev => ({ ...prev, economiaRegional: true, censo: false, religiaoRegioes: false }));
     if (!geoData.economiaRegional) {
       loadGeoData('economiaRegional');
+    }
+  };
+
+  const selectReligiaoSubtheme = (subKey) => {
+    setReligiaoSubtheme(subKey);
+    setLayers(prev => ({ ...prev, religiaoRegioes: true, censo: false, economiaRegional: false }));
+    if (!geoData.religiaoRegioes) {
+      loadGeoData('religiaoRegioes');
+    }
+  };
+
+  // Estilo e popup para Religião por Região (INE-GB III RGPH 2009 — Quadro nº 7)
+  const estiloReligiao = (feature) => {
+    const p = feature?.properties || {};
+    let fillColor = '#94a3b8';
+    if (religiaoSubtheme === 'predominante') {
+      if (p.predominante === 'Muçulmana') {
+        fillColor = (p.muculmana_pct || 0) >= 70 ? '#065f46' : '#10b981';
+      } else if (p.predominante === 'Cristã') {
+        fillColor = '#2563eb';
+      } else {
+        fillColor = '#d97706';
+      }
+    } else if (religiaoSubtheme === 'muculmana') {
+      const v = Number(p.muculmana_pct || 0);
+      fillColor = v >= 75 ? '#065f46' : v >= 45 ? '#059669' : v >= 30 ? '#34d399' : v >= 14 ? '#a7f3d0' : '#ecfdf5';
+    } else if (religiaoSubtheme === 'crista') {
+      const v = Number(p.crista_pct || 0);
+      fillColor = v >= 35 ? '#1e3a8a' : v >= 28 ? '#2563eb' : v >= 18 ? '#60a5fa' : v >= 10 ? '#bfdbfe' : '#eff6ff';
+    } else if (religiaoSubtheme === 'animista') {
+      const v = Number(p.animista_pct || 0);
+      fillColor = v >= 35 ? '#92400e' : v >= 25 ? '#d97706' : v >= 15 ? '#f59e0b' : v >= 5 ? '#fde68a' : '#fffbeb';
+    }
+    return {
+      fillColor,
+      weight: 1.5,
+      opacity: 1,
+      color: '#1e293b',
+      fillOpacity: 0.78,
+    };
+  };
+
+  const onEachReligiao = (feature, layer) => {
+    const p = feature?.properties || {};
+    const fmt = (n) => Number(n || 0).toLocaleString('pt-BR');
+    const barRow = (label, pct, count, color) => `
+      <div style="margin-bottom:5px;">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:2px;">
+          <span style="font-weight:600;color:#1e293b;">${label}</span>
+          <span><b>${String(pct).replace('.', ',')}%</b> <span style="color:#64748b;">(${fmt(count)})</span></span>
+        </div>
+        <div style="width:100%;height:7px;background:#e2e8f0;border-radius:4px;overflow:hidden;">
+          <div style="width:${Math.min(100, Number(pct || 0))}%;height:100%;background:${color};"></div>
+        </div>
+      </div>
+    `;
+    const html = `
+      <div style="font-family:Inter,sans-serif;min-width:240px;">
+        <div style="font-weight:700;font-size:13.5px;color:#0f172a;margin-bottom:2px;">${p.regiao_nome || 'Região'}</div>
+        <div style="font-size:11px;color:#475569;margin-bottom:8px;">
+          Predominante: <b>${p.predominante || '-'}</b> · Pop. guineense (2009): ${fmt(p.total_pop)}
+        </div>
+        ${barRow('Muçulmana', p.muculmana_pct, p.muculmana_n, '#059669')}
+        ${barRow('Cristã', p.crista_pct, p.crista_n, '#2563eb')}
+        ${barRow('Animista / Tradicional', p.animista_pct, p.animista_n, '#d97706')}
+        ${barRow('Sem religião / Outra', Number(((p.sem_religiao_pct || 0) + (p.outra_pct || 0)).toFixed(1)), (p.sem_religiao_n || 0) + (p.outra_n || 0), '#64748b')}
+        ${barRow('Não declarado (ND)', p.nd_pct, p.nd_n, '#94a3b8')}
+        <div style="margin-top:6px;padding-top:5px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b;">
+          Fonte: ${p.fonte || 'INE-GB · III RGPH 2009'}
+        </div>
+      </div>
+    `;
+    layer.bindPopup(html);
+  };
+
+  // Estilo e popup para Reinos Pré-Coloniais (Império do Mali & Confederação de Kaabu)
+  const estiloImperioPrecolonial = (feature) => {
+    const tipo = feature?.properties?.tipo;
+    if (tipo === 'imperio_mali') {
+      return {
+        color: '#a16207',
+        weight: 2.2,
+        dashArray: '8 5',
+        fillColor: '#eab308',
+        fillOpacity: 0.14,
+      };
+    }
+    return {
+      color: '#991b1b',
+      weight: 2.6,
+      dashArray: '6 4',
+      fillColor: '#dc2626',
+      fillOpacity: 0.22,
+    };
+  };
+
+  const onEachImperioPrecolonial = (feature, layer) => {
+    const p = feature?.properties || {};
+    const isCapital = p.tipo === 'capital_kaabu';
+    const isPoint = feature?.geometry?.type === 'Point';
+    const html = `
+      <div style="font-family:Inter,sans-serif;max-width:270px;">
+        <div style="font-weight:700;font-size:13px;color:${isCapital ? '#991b1b' : '#0f172a'};margin-bottom:3px;">${p.nome || ''}</div>
+        <div style="font-size:11px;font-weight:600;color:#b45309;margin-bottom:6px;">${p.periodo || ''}${p.capital ? ` · Capital: ${p.capital}` : ''}</div>
+        <div style="font-size:11.5px;color:#334155;line-height:1.45;">${p.resumo || ''}</div>
+        <div style="margin-top:6px;padding-top:5px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b;">
+          Fonte: ${p.fonte || 'Reconstrução historiográfica'}
+        </div>
+      </div>
+    `;
+    layer.bindPopup(html);
+    if (isPoint && showLabels) {
+      layer.bindTooltip(isCapital ? 'Kansala (Capital Kaabu)' : (p.nome || '').split(' (')[0], {
+        permanent: isCapital,
+        direction: 'top',
+        offset: [0, -8],
+        className: 'custom-label-tooltip',
+      });
     }
   };
 
@@ -736,6 +920,67 @@ const WebGIS = () => {
 
   const activeCartaHistorica = HISTORICAL_CHARTS_CATALOG.find(c => c.id === cartaHistoricaId) || HISTORICAL_CHARTS_CATALOG[0];
   const activePlanoLocal = LOCAL_PLANS_CATALOG.find(p => p.id === planoLocalId) || LOCAL_PLANS_CATALOG[0];
+  const hasAnyHistoricalActive = Boolean(layers.sateliteHistorico || layers.cartasHistoricas || layers.planosLocais);
+
+  const activeHistoricalSwipeLabel = useMemo(() => {
+    if (layers.planosLocais && activePlanoLocal) return activePlanoLocal.shortLabel;
+    if (layers.cartasHistoricas && activeCartaHistorica) return activeCartaHistorica.label;
+    if (layers.sateliteHistorico) {
+      if (sateliteHistoricoYear === '1972') return '1972 · Landsat 1';
+      if (sateliteHistoricoYear === '1986') return '1986 · Landsat 5';
+      return '2014 · Esri Wayback';
+    }
+    return 'Acervo Histórico';
+  }, [layers.planosLocais, layers.cartasHistoricas, layers.sateliteHistorico, activePlanoLocal, activeCartaHistorica, sateliteHistoricoYear]);
+
+  const toggleSwipeMode = () => {
+    setSwipeMode(prev => {
+      const next = !prev;
+      if (next && !layers.sateliteHistorico && !layers.cartasHistoricas && !layers.planosLocais) {
+        setLayers(l => ({ ...l, sateliteHistorico: true }));
+      }
+      return next;
+    });
+  };
+
+  // Desativa o modo cortina se o usuário desligar todas as camadas históricas
+  useEffect(() => {
+    if (swipeMode && !hasAnyHistoricalActive) {
+      setSwipeMode(false);
+    }
+  }, [swipeMode, hasAnyHistoricalActive]);
+
+  const updateSwipeFromClientX = useCallback((clientX) => {
+    const el = mapContainerElRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width) return;
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSwipePercent(Math.max(4, Math.min(96, pct)));
+  }, []);
+
+  const handleSwipePointerDown = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    swipeDraggingRef.current = true;
+    if (e.currentTarget.setPointerCapture) {
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    updateSwipeFromClientX(e.clientX);
+  };
+
+  const handleSwipePointerMove = (e) => {
+    if (!swipeDraggingRef.current) return;
+    e.preventDefault();
+    e.stopPropagation();
+    updateSwipeFromClientX(e.clientX);
+  };
+
+  const handleSwipePointerUp = (e) => {
+    if (!swipeDraggingRef.current) return;
+    e.stopPropagation();
+    swipeDraggingRef.current = false;
+  };
 
   const isAllGroupSelected = (groupKeys) => groupKeys.every(key => layers[key]);
   const isSomeGroupSelected = (groupKeys) => groupKeys.some(key => layers[key]);
@@ -2475,7 +2720,7 @@ const WebGIS = () => {
 
           {/* 2. População, Economia & Sociedade */}
           <div className="layer-group tour-censo-group">
-            {renderGroupHeader('População, Economia & Sociedade', 'populacaoEconomia', ['censo', 'economiaRegional', 'densidadePopulacional', 'manchaUrbana', 'luzesNoturnas', 'geografiaLinguistica'])}
+            {renderGroupHeader('População, Economia & Sociedade', 'populacaoEconomia', ['censo', 'economiaRegional', 'religiaoRegioes', 'densidadePopulacional', 'manchaUrbana', 'luzesNoturnas', 'geografiaLinguistica'])}
             {expandedGroups.populacaoEconomia && (
               <div className="group-items animate-fade-in">
                 <LayerItem 
@@ -2535,6 +2780,36 @@ const WebGIS = () => {
                           </button>
                         );
                       })}
+                    </div>
+                  </div>
+                )}
+
+                <LayerItem
+                  title="Religião por Região (INE-GB RGPH 2009)"
+                  icon={Landmark}
+                  active={layers.religiaoRegioes}
+                  onClick={() => toggleLayer('religiaoRegioes')}
+                />
+                {layers.religiaoRegioes && (
+                  <div className="censo-theme-selector animate-fade-in">
+                    <div className="censo-theme-label">Recorte Religioso (RGPH 2009 · Quadro 7):</div>
+                    <div className="censo-theme-buttons">
+                      {[
+                        { id: 'predominante', label: 'Predominante', title: 'Religião predominante por região (INE-GB RGPH 2009)' },
+                        { id: 'muculmana', label: 'Muçulmana (%)', title: 'Percentagem da população muçulmana por região' },
+                        { id: 'crista', label: 'Cristã (%)', title: 'Percentagem da população cristã por região' },
+                        { id: 'animista', label: 'Animista (%)', title: 'Percentagem de religiões tradicionais/animistas por região' },
+                      ].map(rt => (
+                        <button
+                          key={rt.id}
+                          className={`censo-theme-btn ${religiaoSubtheme === rt.id ? 'active' : ''}`}
+                          onClick={() => selectReligiaoSubtheme(rt.id)}
+                          title={rt.title}
+                        >
+                          <Landmark size={13} />
+                          <span>{rt.label}</span>
+                        </button>
+                      ))}
                     </div>
                   </div>
                 )}
@@ -3336,9 +3611,18 @@ const WebGIS = () => {
 
           {/* 8. Acervo Histórico & Satélites */}
           <div className="layer-group">
-            {renderGroupHeader('Acervo Histórico & Satélites', 'acervoHistorico', ['sateliteHistorico', 'cartasHistoricas', 'planosLocais'])}
+            {renderGroupHeader('Acervo Histórico & Satélites', 'acervoHistorico', ['sateliteHistorico', 'cartasHistoricas', 'planosLocais', 'imperiosPrecoloniais'])}
             {expandedGroups.acervoHistorico && (
               <div className="group-items animate-fade-in">
+                <button
+                  type="button"
+                  className={`swipe-sidebar-toggle ${swipeMode ? 'active' : ''}`}
+                  onClick={toggleSwipeMode}
+                  title="Arraste uma cortina vertical no mapa para comparar camadas históricas com a imagem atual"
+                >
+                  <Columns size={14} />
+                  <span>{swipeMode ? 'Cortina Ativa (Antes ↔ Hoje)' : 'Modo Cortina (Antes ↔ Hoje)'}</span>
+                </button>
                 <LayerItem
                   title="Satélite Histórico (1972 / 1986 / 2014)"
                   icon={Globe}
@@ -3463,7 +3747,7 @@ const WebGIS = () => {
                 )}
 
                 <LayerItem
-                  title="Planos Portuários & Urbanos (1920–1955)"
+                  title="Planos Portuários & Urbanos (6 cartas · 1920–1955)"
                   icon={Anchor}
                   active={layers.planosLocais}
                   onClick={togglePlanosLocais}
@@ -3503,6 +3787,13 @@ const WebGIS = () => {
                     </div>
                   </>
                 )}
+
+                <LayerItem
+                  title="Reinos Pré-Coloniais (Mali & Kaabu)"
+                  icon={Landmark}
+                  active={layers.imperiosPrecoloniais}
+                  onClick={() => toggleLayer('imperiosPrecoloniais')}
+                />
               </div>
             )}
           </div>
@@ -3537,7 +3828,7 @@ const WebGIS = () => {
         </div>
       </aside>
 
-      <main className={`map-container ${layers.precipitacao && showTemporalBar ? 'temporal-open' : ''}`}>
+      <main ref={mapContainerElRef} className={`map-container ${layers.precipitacao && showTemporalBar ? 'temporal-open' : ''}`}>
         {/* Barra flutuante compacta para mobile */}
         <div className="mobile-top-bar">
           <div className="mobile-top-group">
@@ -3602,6 +3893,7 @@ const WebGIS = () => {
           <MapNightModeSync active={layers.luzesNoturnas && nightDimMap} />
           <MapPopup3DHandler onOpen3D={openModel3D} />
           <MapFlyToHandler target={flyToTarget} />
+          <MapSwipeClipController active={swipeMode && hasAnyHistoricalActive} position={swipePercent} />
 
           <LayersControl position="topright">
             <LayersControl.BaseLayer checked name={t.satelite}>
@@ -3734,6 +4026,7 @@ const WebGIS = () => {
           {layers.sateliteHistorico && (sateliteHistoricoYear === '1972' || sateliteHistoricoYear === '1986') && (
             <TileLayer
               key={`sat-hist-tiles-${sateliteHistoricoYear}`}
+              pane="historicalSwipePane"
               url={assetUrl(sateliteHistoricoYear === '1972' ? '/dados/tiles/landsat_1972/{z}/{x}/{y}.webp' : '/dados/tiles/landsat_1986/{z}/{x}/{y}.webp')}
               bounds={[[10.80, -16.80], [12.70, -13.60]]}
               minZoom={6}
@@ -3747,6 +4040,7 @@ const WebGIS = () => {
           {layers.sateliteHistorico && sateliteHistoricoYear === '2014' && (
             <TileLayer
               key="sat-hist-wayback-2014"
+              pane="historicalSwipePane"
               url="https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/10/{z}/{y}/{x}"
               attribution="Esri World Imagery Wayback (20/02/2014)"
               maxZoom={19}
@@ -3759,6 +4053,7 @@ const WebGIS = () => {
           {layers.cartasHistoricas && activeCartaHistorica && (
             <TileLayer
               key={`carta-hist-tiles-${activeCartaHistorica.id}`}
+              pane="historicalSwipePane"
               url={assetUrl(activeCartaHistorica.path)}
               bounds={activeCartaHistorica.bounds}
               minZoom={activeCartaHistorica.minZoom}
@@ -3770,10 +4065,11 @@ const WebGIS = () => {
             />
           )}
 
-          {/* Overlay Planos Hidrográficos & Urbanos Locais (Pirâmides XYZ HiDPI: Bissau 1948, Bolama 1920/1949, Bubaque 1955) */}
+          {/* Overlay Planos Hidrográficos & Urbanos Locais (Pirâmides XYZ HiDPI: 6 cartas · 1920–1955) */}
           {layers.planosLocais && activePlanoLocal && (
             <TileLayer
               key={`plano-local-tiles-${activePlanoLocal.id}`}
+              pane="historicalSwipePane"
               url={assetUrl(activePlanoLocal.path)}
               bounds={activePlanoLocal.bounds}
               minZoom={activePlanoLocal.minZoom}
@@ -3937,6 +4233,47 @@ const WebGIS = () => {
               style={estiloEconomia}
               onEachFeature={onEachEconomia}
             />
+          )}
+
+          {/* Religião por Região (INE-GB III RGPH 2009 — Quadro nº 7) */}
+          {layers.religiaoRegioes && geoData.religiaoRegioes && (
+            <GeoJSON
+              key={`religiao-${religiaoSubtheme}`}
+              data={geoData.religiaoRegioes}
+              style={estiloReligiao}
+              onEachFeature={onEachReligiao}
+            />
+          )}
+
+          {/* Reinos Pré-Coloniais: Império do Mali (c. 1300) & Confederação de Kaabu (c. 1537–1867) */}
+          {layers.imperiosPrecoloniais && geoData.imperiosPrecoloniais && (
+            <>
+              <GeoJSON
+                key="imperios-precoloniais-poly"
+                data={geoData.imperiosPrecoloniais}
+                filter={(feature) => feature.geometry.type !== 'Point'}
+                style={estiloImperioPrecolonial}
+                onEachFeature={onEachImperioPrecolonial}
+              />
+              <GeoJSON
+                key={`imperios-precoloniais-pts-${showLabels}`}
+                pane="infraPointsPane"
+                data={geoData.imperiosPrecoloniais}
+                filter={(feature) => feature.geometry.type === 'Point'}
+                pointToLayer={(feature, latlng) => {
+                  const isCap = feature?.properties?.tipo === 'capital_kaabu';
+                  return L.circleMarker(latlng, {
+                    radius: isCap ? 9 : 6,
+                    fillColor: isCap ? '#991b1b' : '#d97706',
+                    color: isCap ? '#fde047' : '#ffffff',
+                    weight: isCap ? 2.5 : 1.8,
+                    opacity: 1,
+                    fillOpacity: 0.95,
+                  });
+                }}
+                onEachFeature={onEachImperioPrecolonial}
+              />
+            </>
           )}
 
           {/* Camada Coroplética: Biodiversidade & Fauna por Setor (GBIF — 2 subtemas) */}
@@ -4240,6 +4577,63 @@ const WebGIS = () => {
             <GeoJSON key="th-ls" data={geoData.riscoLS} style={estiloThinkHazard} onEachFeature={onEachThinkHazard} />
           )}
         </MapContainer>
+
+        {/* Botão flutuante rápido para ativar o Modo Cortina quando houver camada histórica ativa */}
+        {hasAnyHistoricalActive && !swipeMode && (
+          <button
+            type="button"
+            className="swipe-quick-pill animate-fade-in"
+            onClick={toggleSwipeMode}
+            title="Comparar camada histórica com o mapa atual usando cortina deslizante"
+          >
+            <Columns size={15} />
+            <span>Comparar com Cortina (Antes ↔ Hoje)</span>
+          </button>
+        )}
+
+        {/* Interface Interativa do Modo Cortina (Split / Swipe) */}
+        {swipeMode && hasAnyHistoricalActive && (
+          <div className="swipe-overlay-layer">
+            <div className="swipe-top-badges animate-fade-in">
+              <span className="swipe-badge-left">{activeHistoricalSwipeLabel}</span>
+              <span className="swipe-badge-sep">↔</span>
+              <span className="swipe-badge-right">Hoje · Mapa Base</span>
+              <button
+                type="button"
+                className="swipe-close-btn"
+                onClick={() => setSwipeMode(false)}
+                title="Desativar Modo Cortina"
+                aria-label="Desativar Modo Cortina"
+              >
+                <X size={14} />
+              </button>
+            </div>
+            <div
+              className="swipe-divider-track"
+              style={{ left: `${swipePercent}%` }}
+              onPointerDown={handleSwipePointerDown}
+              onPointerMove={handleSwipePointerMove}
+              onPointerUp={handleSwipePointerUp}
+              onPointerCancel={handleSwipePointerUp}
+              role="slider"
+              aria-label="Divisor do Modo Cortina"
+              aria-valuemin={4}
+              aria-valuemax={96}
+              aria-valuenow={Math.round(swipePercent)}
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') setSwipePercent(p => Math.max(4, p - 3));
+                if (e.key === 'ArrowRight') setSwipePercent(p => Math.min(96, p + 3));
+              }}
+            >
+              <div className="swipe-divider-line" />
+              <div className="swipe-handle" title="Arraste para os lados para comparar">
+                <ChevronLeft size={16} strokeWidth={2.6} />
+                <ChevronRight size={16} strokeWidth={2.6} />
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Legenda Dinâmica */}
         <div className={`map-legend ${isMobileLegendOpen ? 'mobile-open' : ''}`}>
@@ -5200,6 +5594,90 @@ const WebGIS = () => {
               </div>
             )}
 
+            {/* Legenda de Religião por Região (INE-GB RGPH 2009) */}
+            {layers.religiaoRegioes && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  {religiaoSubtheme === 'predominante' && 'Religião Predominante (INE-GB RGPH 2009)'}
+                  {religiaoSubtheme === 'muculmana' && 'População Muçulmana % (RGPH 2009)'}
+                  {religiaoSubtheme === 'crista' && 'População Cristã % (RGPH 2009)'}
+                  {religiaoSubtheme === 'animista' && 'Religiões Tradicionais / Animista % (RGPH 2009)'}
+                </div>
+                {religiaoSubtheme === 'predominante' && [
+                  ['#065f46', 'Maioria Muçulmana forte (Gabú 86,5% · Bafatá 77,1%)'],
+                  ['#10b981', 'Pluralidade Muçulmana (Quinara, Tombali, Oio: 42–46%)'],
+                  ['#2563eb', 'Pluralidade Cristã (Bissau 40,2% · Bolama 30,7%)'],
+                  ['#d97706', 'Pluralidade Animista / Tradicional (Biombo 40,1% · Cacheu 34,0%)'],
+                ].map(([bg, label], idx) => (
+                  <div key={idx} className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                    <span className="legend-symbol" style={{ backgroundColor: bg, border: '1px solid #1e293b' }}></span>
+                    <span>{label}</span>
+                  </div>
+                ))}
+                {religiaoSubtheme === 'muculmana' && [
+                  ['#065f46', '≥ 75% (Gabú, Bafatá)'],
+                  ['#059669', '45 – 74% (Quinara)'],
+                  ['#34d399', '30 – 44% (Tombali, Oio, Bissau)'],
+                  ['#a7f3d0', '14 – 29% (Bolama, Cacheu)'],
+                  ['#ecfdf5', '< 14% (Biombo · 6,3%)'],
+                ].map(([bg, label], idx) => (
+                  <div key={idx} className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                    <span className="legend-symbol" style={{ backgroundColor: bg, border: '1px solid #1e293b' }}></span>
+                    <span>{label}</span>
+                  </div>
+                ))}
+                {religiaoSubtheme === 'crista' && [
+                  ['#1e3a8a', '≥ 35% (Bissau · 40,2%)'],
+                  ['#2563eb', '28 – 34% (Bolama, Cacheu, Biombo)'],
+                  ['#60a5fa', '18 – 27% (Quinara)'],
+                  ['#bfdbfe', '10 – 17% (Oio, Tombali)'],
+                  ['#eff6ff', '< 10% (Bafatá, Gabú)'],
+                ].map(([bg, label], idx) => (
+                  <div key={idx} className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                    <span className="legend-symbol" style={{ backgroundColor: bg, border: '1px solid #1e293b' }}></span>
+                    <span>{label}</span>
+                  </div>
+                ))}
+                {religiaoSubtheme === 'animista' && [
+                  ['#92400e', '≥ 35% (Biombo · 40,1%)'],
+                  ['#d97706', '25 – 34% (Cacheu · 34,0%)'],
+                  ['#f59e0b', '15 – 24% (Bolama, Tombali, Oio)'],
+                  ['#fde68a', '5 – 14% (Bissau, Quinara)'],
+                  ['#fffbeb', '< 5% (Bafatá 3,9% · Gabú 0,3%)'],
+                ].map(([bg, label], idx) => (
+                  <div key={idx} className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                    <span className="legend-symbol" style={{ backgroundColor: bg, border: '1px solid #1e293b' }}></span>
+                    <span>{label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Legenda de Reinos Pré-Coloniais (Mali & Kaabu) */}
+            {layers.imperiosPrecoloniais && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Reinos Pré-Coloniais (Reconstrução Historiográfica)
+                </div>
+                <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(234, 179, 8, 0.28)', border: '2px dashed #a16207' }}></span>
+                  <span>Império do Mali (auge ~1300–1400 · historical-basemaps)</span>
+                </div>
+                <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: 'rgba(220, 38, 38, 0.28)', border: '2px dashed #991b1b' }}></span>
+                  <span>Império / Confederação de Kaabu (c. 1537–1867 · fronteiras fluidas)</span>
+                </div>
+                <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: '#991b1b', borderRadius: '50%', border: '2px solid #fde047' }}></span>
+                  <span>Kansala (Capital Imperial · Batalha de 1867)</span>
+                </div>
+                <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: '#d97706', borderRadius: '50%', border: '1.5px solid #ffffff', boxShadow: '0 0 0 1px #b45309' }}></span>
+                  <span>Províncias históricas (kabilolu) &amp; entrepostos de Kaabu</span>
+                </div>
+              </div>
+            )}
+
             {/* Legenda de Riscos Naturais */}
             {(layers.riscoFL || layers.riscoUF || layers.riscoCF || layers.riscoEH || layers.riscoWF || layers.riscoDG || layers.riscoEQ || layers.riscoTS || layers.riscoLS) && (
               <div className="legend-group" style={{ marginBottom: '8px' }}>
@@ -5225,7 +5703,7 @@ const WebGIS = () => {
                 </div>
               </div>
             )}
-            {(!layers.pais && (!layers.regioes || layers.censo || layers.economiaRegional) && !layers.setores && !layers.limitesMaritimos && !layers.censo && !layers.economiaRegional && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.patrimonioUnescoRamsar && !layers.manguezais && !layers.esforcoPesqueiro && !layers.biodiversidadeFauna && !layers.biomas && !layers.geologia && !layers.pedologiaSolos && !layers.recursosMinerais && !layers.temperaturaMedia && !layers.climaKoppen && !layers.raiosNasa && !layers.usoSolo && !layers.queimadasFirms && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.ecossistemasMarinhosLme && !layers.oceanografiaNasa && !layers.precipitacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.potencialSolar && !layers.potencialEolico && !layers.redeEletricaOmvg && !layers.caboSubmarinoAce && !layers.luzesNoturnas && !layers.densidadePopulacional && !layers.manchaUrbana && !layers.geografiaLinguistica && !layers.sateliteHistorico && !layers.cartasHistoricas && !layers.planosLocais && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
+            {(!layers.pais && (!layers.regioes || layers.censo || layers.economiaRegional || layers.religiaoRegioes) && !layers.setores && !layers.limitesMaritimos && !layers.censo && !layers.economiaRegional && !layers.religiaoRegioes && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.patrimonioUnescoRamsar && !layers.manguezais && !layers.esforcoPesqueiro && !layers.biodiversidadeFauna && !layers.biomas && !layers.geologia && !layers.pedologiaSolos && !layers.recursosMinerais && !layers.temperaturaMedia && !layers.climaKoppen && !layers.raiosNasa && !layers.usoSolo && !layers.queimadasFirms && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.ecossistemasMarinhosLme && !layers.oceanografiaNasa && !layers.precipitacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.potencialSolar && !layers.potencialEolico && !layers.redeEletricaOmvg && !layers.caboSubmarinoAce && !layers.luzesNoturnas && !layers.densidadePopulacional && !layers.manchaUrbana && !layers.geografiaLinguistica && !layers.sateliteHistorico && !layers.cartasHistoricas && !layers.planosLocais && !layers.imperiosPrecoloniais && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
               <span className="legend-empty">{t.nenhumaCamada}</span>
             )}
           </div>

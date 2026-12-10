@@ -2214,3 +2214,193 @@ input:checked + .slider:before {
   mix-blend-mode: screen;
   filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.72));
 }
+
+/* ==========================================================================
+   Modo Cortina (Split / Swipe — Comparação Histórica Antes ↔ Hoje)
+   ========================================================================== */
+.swipe-sidebar-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 0.45rem;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 118, 110, 0.35);
+  background: rgba(15, 118, 110, 0.08);
+  color: #0f766e;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.swipe-sidebar-toggle:hover {
+  background: rgba(15, 118, 110, 0.16);
+  border-color: #0f766e;
+}
+
+.swipe-sidebar-toggle.active {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.32);
+}
+
+.swipe-quick-pill {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: all 0.18s ease;
+}
+
+.swipe-quick-pill:hover {
+  background: #0f766e;
+  transform: translateX(-50%) translateY(-1px);
+}
+
+.swipe-overlay-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 960;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.swipe-top-badges {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.55rem 0.38rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.90);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 600;
+  max-width: calc(100% - 140px);
+  white-space: nowrap;
+}
+
+.swipe-badge-left {
+  color: #fde68a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.swipe-badge-sep {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.swipe-badge-right {
+  color: #6ee7b7;
+}
+
+.swipe-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 0.2rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.swipe-close-btn:hover {
+  background: #dc2626;
+}
+
+.swipe-divider-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.swipe-divider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.55), 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
+.swipe-handle {
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.swipe-divider-track:hover .swipe-handle,
+.swipe-divider-track:active .swipe-handle {
+  background: #0f766e;
+  transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+  .swipe-quick-pill,
+  .swipe-top-badges {
+    top: 60px;
+    font-size: 0.7rem;
+    max-width: calc(100% - 24px);
+  }
+  .swipe-badge-left {
+    max-width: 130px;
+  }
+  .swipe-handle {
+    width: 40px;
+    height: 40px;
+  }
+}
