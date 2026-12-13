@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom';
 import L from 'leaflet';
 import { MapContainer, TileLayer, ZoomControl, GeoJSON, LayersControl, ImageOverlay, useMap } from 'react-leaflet';
-import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor, Award, Compass, Bird, Feather, Zap, Wind, Cable, Thermometer, Sprout, FlaskConical, Moon, Languages, Ship, TrendingUp, Columns } from 'lucide-react';
+import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor, Award, Compass, Bird, Feather, Zap, Wind, Cable, Thermometer, Sprout, FlaskConical, Moon, Languages, Ship, TrendingUp, Columns, Flag } from 'lucide-react';
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import { translations } from '../i18n/translations';
@@ -337,11 +337,13 @@ const WebGIS = () => {
     planosLocais: false,
     planosLocaisOpacity: 0.92,
     imperiosPrecoloniais: false,
+    guerraIndependencia: false,
   });
 
   const [censoTheme, setCensoTheme] = useState('pessoas');
   const [economiaTheme, setEconomiaTheme] = useState('conta_bancaria_pct');
   const [religiaoSubtheme, setReligiaoSubtheme] = useState('predominante');
+  const [guerraFase, setGuerraFase] = useState('evolucao');
   const [faunaSubtheme, setFaunaSubtheme] = useState('riqueza');
   const [solosSubtheme, setSolosSubtheme] = useState('wrb');
   const [oceanSubtheme, setOceanSubtheme] = useState('clorofila');
@@ -585,8 +587,9 @@ const WebGIS = () => {
     // Bloco E: Economia e Inclusão Regional & Religião
     economiaRegional: '/dados/economia_regional.geojson',
     religiaoRegioes: '/dados/religiao_regioes.geojson',
-    // Acervo Histórico: Impérios Pré-Coloniais (Mali & Kaabu)
+    // Acervo Histórico: Impérios Pré-Coloniais (Mali & Kaabu) & Guerra de Independência (1963–1974)
     imperiosPrecoloniais: '/dados/imperios_precoloniais.geojson',
+    guerraIndependencia: '/dados/guerra_independencia.geojson',
     // ThinkHazard: Riscos por Setores
     riscoFL: '/dados/riscos/risco_setores_fl.geojson',
     riscoUF: '/dados/riscos/risco_setores_uf.geojson',
@@ -635,6 +638,7 @@ const WebGIS = () => {
     economiaRegional: null,
     religiaoRegioes: null,
     imperiosPrecoloniais: null,
+    guerraIndependencia: null,
     riscoFL: null,
     riscoUF: null,
     riscoCF: null,
@@ -862,6 +866,111 @@ const WebGIS = () => {
         className: 'custom-label-tooltip',
       });
     }
+  };
+
+  // Estilo, filtro cronológico e popup: Guerra de Independência da Guiné-Bissau (1963–1974)
+  const selectGuerraFase = (faseKey) => {
+    setGuerraFase(faseKey);
+    setLayers(prev => ({ ...prev, guerraIndependencia: true }));
+    if (!geoData.guerraIndependencia) {
+      loadGeoData('guerraIndependencia');
+    }
+  };
+
+  const estiloGuerraIndependencia = (feature) => {
+    const fase = feature?.properties?.fase || '';
+    let fillColor = '#2563eb';
+    let color = '#1e3a8a';
+    let fillOpacity = 0.46;
+
+    if (guerraFase === 'evolucao') {
+      if (fase === 'paigc_1969') { fillColor = '#dc2626'; color = '#7f1d1d'; fillOpacity = 0.56; }
+      else if (fase === 'paigc_1973') { fillColor = '#f97316'; color = '#9a3412'; fillOpacity = 0.56; }
+      else if (fase === 'paigc_1974') { fillColor = '#eab308'; color = '#854d0e'; fillOpacity = 0.58; }
+      else { fillColor = '#2563eb'; color = '#1e3a8a'; fillOpacity = 0.46; }
+    } else if (guerraFase === '1969') {
+      if (fase === 'paigc_1969') { fillColor = '#dc2626'; color = '#7f1d1d'; fillOpacity = 0.58; }
+      else { fillColor = '#2563eb'; color = '#1e3a8a'; fillOpacity = 0.44; }
+    } else if (guerraFase === '1973') {
+      if (fase === 'paigc_1969') { fillColor = '#dc2626'; color = '#7f1d1d'; fillOpacity = 0.58; }
+      else if (fase === 'paigc_1973') { fillColor = '#f97316'; color = '#9a3412'; fillOpacity = 0.58; }
+      else { fillColor = '#2563eb'; color = '#1e3a8a'; fillOpacity = 0.44; }
+    } else if (guerraFase === '1974') {
+      if (fase === 'paigc_1969' || fase === 'paigc_1973' || fase === 'paigc_1974') {
+        fillColor = '#dc2626'; color = '#7f1d1d'; fillOpacity = 0.56;
+      } else {
+        fillColor = '#2563eb'; color = '#1e3a8a'; fillOpacity = 0.46;
+      }
+    }
+
+    return {
+      color,
+      weight: 1.2,
+      opacity: 0.85,
+      fillColor,
+      fillOpacity,
+    };
+  };
+
+  const onEachGuerraIndependencia = (feature, layer) => {
+    const p = feature?.properties || {};
+    const isPoint = feature?.geometry?.type === 'Point';
+    if (isPoint) {
+      const isDestaque = Boolean(p.destaque);
+      const html = `
+        <div style="font-family:Inter,sans-serif;max-width:280px;">
+          <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${isDestaque ? '#991b1b' : '#b45309'};color:#fff;font-size:10px;font-weight:700;margin-bottom:5px;letter-spacing:0.02em;">
+            ${p.categoria || 'Marco Histórico'} · ${p.data || ''}
+          </div>
+          <div style="font-weight:700;font-size:13.5px;color:#0f172a;margin-bottom:5px;">${p.nome || ''}</div>
+          <div style="font-size:11.5px;color:#334155;line-height:1.45;">${p.descricao || ''}</div>
+          <div style="margin-top:6px;padding-top:5px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b;">
+            Fonte: ${p.fonte || 'Historiografia da Guerra de Independência'}
+          </div>
+        </div>
+      `;
+      layer.bindPopup(html);
+      if (showLabels) {
+        layer.bindTooltip(p.titulo_curto || p.nome || '', {
+          permanent: isDestaque,
+          direction: 'top',
+          offset: [0, -9],
+          className: 'custom-label-tooltip',
+        });
+      }
+      return;
+    }
+
+    const areaFmt = p.area_km2 ? `${Number(p.area_km2).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km²` : '—';
+    const pctFmt = p.pct_pais !== undefined ? `${String(p.pct_pais).replace('.', ',')}%` : '—';
+    const badgeBg = p.controle === 'PAIGC' ? (p.cor_evolucao || '#dc2626') : '#2563eb';
+    const html = `
+      <div style="font-family:Inter,sans-serif;max-width:290px;">
+        <div style="display:inline-block;padding:2px 7px;border-radius:999px;background:${badgeBg};color:#fff;font-size:10px;font-weight:700;margin-bottom:5px;">
+          Guerra de Independência (1963–1974)
+        </div>
+        <div style="font-weight:700;font-size:13.5px;color:#0f172a;margin-bottom:4px;">${p.nome || ''}</div>
+        <div style="display:flex;gap:8px;margin-bottom:6px;font-size:11.5px;">
+          <span style="background:#f1f5f9;padding:2px 7px;border-radius:5px;color:#0f172a;"><b>${areaFmt}</b></span>
+          <span style="background:#f1f5f9;padding:2px 7px;border-radius:5px;color:#0f172a;"><b>${pctFmt}</b> do território terrestre</span>
+        </div>
+        <div style="font-size:11.5px;color:#334155;line-height:1.45;">${p.resumo || ''}</div>
+        <div style="margin-top:6px;padding-top:5px;border-top:1px solid #e2e8f0;font-size:10px;color:#64748b;line-height:1.35;">
+          <em>Nota: reconstrução histórica de zonas de controlo e influência em guerra de guerrilha.</em><br/>
+          Fonte: ${p.fonte || 'Historiografia militar / mapas históricos'}
+        </div>
+      </div>
+    `;
+    layer.bindPopup(html);
+    layer.on({
+      mouseover: (e) => {
+        const st = estiloGuerraIndependencia(feature);
+        e.target.setStyle({ ...st, fillOpacity: Math.min(0.82, st.fillOpacity + 0.16), weight: 2.2 });
+      },
+      mouseout: (e) => {
+        e.target.setStyle(estiloGuerraIndependencia(feature));
+      },
+    });
   };
 
   const selectFaunaSubtheme = (subKey) => {
@@ -3611,7 +3720,7 @@ const WebGIS = () => {
 
           {/* 8. Acervo Histórico & Satélites */}
           <div className="layer-group">
-            {renderGroupHeader('Acervo Histórico & Satélites', 'acervoHistorico', ['sateliteHistorico', 'cartasHistoricas', 'planosLocais', 'imperiosPrecoloniais'])}
+            {renderGroupHeader('Acervo Histórico & Satélites', 'acervoHistorico', ['sateliteHistorico', 'cartasHistoricas', 'planosLocais', 'imperiosPrecoloniais', 'guerraIndependencia'])}
             {expandedGroups.acervoHistorico && (
               <div className="group-items animate-fade-in">
                 <button
@@ -3794,6 +3903,51 @@ const WebGIS = () => {
                   active={layers.imperiosPrecoloniais}
                   onClick={() => toggleLayer('imperiosPrecoloniais')}
                 />
+                <LayerItem
+                  title="Guerra de Independência (1963–1974)"
+                  icon={Flag}
+                  active={layers.guerraIndependencia}
+                  onClick={() => toggleLayer('guerraIndependencia')}
+                />
+                {layers.guerraIndependencia && (
+                  <div className="censo-theme-selector animate-fade-in" style={{ marginTop: '4px', marginBottom: '4px' }}>
+                    <div className="censo-theme-label">Fase das Áreas Libertadas (PAIGC):</div>
+                    <div className="censo-theme-buttons">
+                      <button
+                        className={`censo-theme-btn ${guerraFase === 'evolucao' ? 'active' : ''}`}
+                        onClick={() => selectGuerraFase('evolucao')}
+                        title="Exibir simultaneamente todas as fases de expansão (1969, 1970–73, 1974 e controlo português)"
+                      >
+                        <Calendar size={12} />
+                        <span>Evolução 69–74</span>
+                      </button>
+                      <button
+                        className={`censo-theme-btn ${guerraFase === '1969' ? 'active' : ''}`}
+                        onClick={() => selectGuerraFase('1969')}
+                        title="Situação territorial até 1969 (60,9% sob controlo/influência do PAIGC)"
+                      >
+                        <Calendar size={12} />
+                        <span>Até 1969 (61%)</span>
+                      </button>
+                      <button
+                        className={`censo-theme-btn ${guerraFase === '1973' ? 'active' : ''}`}
+                        onClick={() => selectGuerraFase('1973')}
+                        title="Situação na Proclamação da Independência em Madina do Boé (Set/1973 · 71,3% PAIGC)"
+                      >
+                        <Calendar size={12} />
+                        <span>1973 · Boé (71%)</span>
+                      </button>
+                      <button
+                        className={`censo-theme-btn ${guerraFase === '1974' ? 'active' : ''}`}
+                        onClick={() => selectGuerraFase('1974')}
+                        title="Situação final em 1974 (74,7% PAIGC vs 25,3% Portugal)"
+                      >
+                        <Calendar size={12} />
+                        <span>1974 Final (75%)</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -4272,6 +4426,42 @@ const WebGIS = () => {
                   });
                 }}
                 onEachFeature={onEachImperioPrecolonial}
+              />
+            </>
+          )}
+
+          {/* Guerra de Independência da Guiné-Bissau (1963–1974): Áreas Libertadas & Marcos Históricos */}
+          {layers.guerraIndependencia && geoData.guerraIndependencia && (
+            <>
+              <GeoJSON
+                key={`guerra-indep-poly-${guerraFase}`}
+                data={geoData.guerraIndependencia}
+                filter={(feature) => feature.geometry.type !== 'Point'}
+                style={estiloGuerraIndependencia}
+                onEachFeature={onEachGuerraIndependencia}
+              />
+              <GeoJSON
+                key={`guerra-indep-pts-${guerraFase}-${showLabels}`}
+                pane="infraPointsPane"
+                data={geoData.guerraIndependencia}
+                filter={(feature) => {
+                  if (feature.geometry.type !== 'Point') return false;
+                  const ano = Number(feature?.properties?.ano || 0);
+                  if (guerraFase === '1969') return ano <= 1969;
+                  return true;
+                }}
+                pointToLayer={(feature, latlng) => {
+                  const isDestaque = Boolean(feature?.properties?.destaque);
+                  return L.circleMarker(latlng, {
+                    radius: isDestaque ? 8.5 : 6,
+                    fillColor: isDestaque ? '#991b1b' : '#dc2626',
+                    color: isDestaque ? '#fde047' : '#ffffff',
+                    weight: isDestaque ? 2.6 : 1.8,
+                    opacity: 1,
+                    fillOpacity: 0.96,
+                  });
+                }}
+                onEachFeature={onEachGuerraIndependencia}
               />
             </>
           )}
@@ -5678,6 +5868,86 @@ const WebGIS = () => {
               </div>
             )}
 
+            {/* Legenda: Guerra de Independência da Guiné-Bissau (1963–1974) */}
+            {layers.guerraIndependencia && (
+              <div className="legend-group" style={{ marginBottom: '8px' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: '4px', color: 'var(--text-main)' }}>
+                  Guerra de Independência (1963–1974)
+                </div>
+                {guerraFase === 'evolucao' && (
+                  <>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(220, 38, 38, 0.72)', border: '1px solid #7f1d1d' }}></span>
+                      <span>PAIGC — Áreas libertadas até 1969 (60,9%)</span>
+                    </div>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(249, 115, 22, 0.72)', border: '1px solid #9a3412' }}></span>
+                      <span>PAIGC — Avanço 1970–1973 (+10,4% · acum. 71,3%)</span>
+                    </div>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(234, 179, 8, 0.75)', border: '1px solid #854d0e' }}></span>
+                      <span>PAIGC — Avanço final 1974 (+3,4% · total 74,7%)</span>
+                    </div>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '3px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(37, 99, 235, 0.65)', border: '1px solid #1e3a8a' }}></span>
+                      <span>Controlo Português em 1974 (25,3% · cidades, eixos e Bijagós)</span>
+                    </div>
+                  </>
+                )}
+                {guerraFase === '1969' && (
+                  <>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(220, 38, 38, 0.72)', border: '1px solid #7f1d1d' }}></span>
+                      <span>PAIGC — Zonas libertadas até 1969 (60,9%)</span>
+                    </div>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '3px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(37, 99, 235, 0.65)', border: '1px solid #1e3a8a' }}></span>
+                      <span>Áreas ainda sob controlo português em 1969 (39,1%)</span>
+                    </div>
+                  </>
+                )}
+                {guerraFase === '1973' && (
+                  <>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(220, 38, 38, 0.72)', border: '1px solid #7f1d1d' }}></span>
+                      <span>PAIGC — Consolidado desde 1969 (60,9%)</span>
+                    </div>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(249, 115, 22, 0.72)', border: '1px solid #9a3412' }}></span>
+                      <span>PAIGC — Expansão 1970–1973 (total 71,3% em Set/1973)</span>
+                    </div>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '3px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(37, 99, 235, 0.65)', border: '1px solid #1e3a8a' }}></span>
+                      <span>Controlo Português em 1973 (28,7%)</span>
+                    </div>
+                  </>
+                )}
+                {guerraFase === '1974' && (
+                  <>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(220, 38, 38, 0.72)', border: '1px solid #7f1d1d' }}></span>
+                      <span>Território Libertado pelo PAIGC em 1974 (74,7%)</span>
+                    </div>
+                    <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '3px' }}>
+                      <span className="legend-symbol" style={{ backgroundColor: 'rgba(37, 99, 235, 0.65)', border: '1px solid #1e3a8a' }}></span>
+                      <span>Controlo Português em 1974 (25,3% · cidades, eixos e Bijagós)</span>
+                    </div>
+                  </>
+                )}
+                <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '2px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: '#991b1b', borderRadius: '50%', border: '2px solid #fde047' }}></span>
+                  <span>Marcos decisivos (Tite 1963 · Madina do Boé 24/09/1973)</span>
+                </div>
+                <div className="legend-item" style={{ marginLeft: '6px', fontSize: '0.73rem', marginBottom: '3px' }}>
+                  <span className="legend-symbol" style={{ backgroundColor: '#dc2626', borderRadius: '50%', border: '1.5px solid #ffffff', boxShadow: '0 0 0 1px #991b1b' }}></span>
+                  <span>Outros marcos (Pindjiguiti, Como, Morés, Chéché, Guileje)</span>
+                </div>
+                <div style={{ marginLeft: '6px', fontSize: '0.67rem', color: 'var(--text-muted)', lineHeight: 1.3 }}>
+                  <em>Reconstrução histórica das zonas de controlo e influência em guerra de guerrilha; não representa fronteiras militares rígidas.</em>
+                </div>
+              </div>
+            )}
+
             {/* Legenda de Riscos Naturais */}
             {(layers.riscoFL || layers.riscoUF || layers.riscoCF || layers.riscoEH || layers.riscoWF || layers.riscoDG || layers.riscoEQ || layers.riscoTS || layers.riscoLS) && (
               <div className="legend-group" style={{ marginBottom: '8px' }}>
@@ -5703,7 +5973,7 @@ const WebGIS = () => {
                 </div>
               </div>
             )}
-            {(!layers.pais && (!layers.regioes || layers.censo || layers.economiaRegional || layers.religiaoRegioes) && !layers.setores && !layers.limitesMaritimos && !layers.censo && !layers.economiaRegional && !layers.religiaoRegioes && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.patrimonioUnescoRamsar && !layers.manguezais && !layers.esforcoPesqueiro && !layers.biodiversidadeFauna && !layers.biomas && !layers.geologia && !layers.pedologiaSolos && !layers.recursosMinerais && !layers.temperaturaMedia && !layers.climaKoppen && !layers.raiosNasa && !layers.usoSolo && !layers.queimadasFirms && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.ecossistemasMarinhosLme && !layers.oceanografiaNasa && !layers.precipitacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.potencialSolar && !layers.potencialEolico && !layers.redeEletricaOmvg && !layers.caboSubmarinoAce && !layers.luzesNoturnas && !layers.densidadePopulacional && !layers.manchaUrbana && !layers.geografiaLinguistica && !layers.sateliteHistorico && !layers.cartasHistoricas && !layers.planosLocais && !layers.imperiosPrecoloniais && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
+            {(!layers.pais && (!layers.regioes || layers.censo || layers.economiaRegional || layers.religiaoRegioes) && !layers.setores && !layers.limitesMaritimos && !layers.censo && !layers.economiaRegional && !layers.religiaoRegioes && !layers.governo && !layers.saude && !layers.educacao && !layers.cultura && !layers.esportes && !layers.unidadesConservacao && !layers.patrimonioUnescoRamsar && !layers.manguezais && !layers.esforcoPesqueiro && !layers.biodiversidadeFauna && !layers.biomas && !layers.geologia && !layers.pedologiaSolos && !layers.recursosMinerais && !layers.temperaturaMedia && !layers.climaKoppen && !layers.raiosNasa && !layers.usoSolo && !layers.queimadasFirms && !layers.hipsometria && !layers.hillshade && !layers.batimetria && !layers.ecossistemasMarinhosLme && !layers.oceanografiaNasa && !layers.precipitacao && !layers.baciasHidrograficas && !layers.hidrografiaLinhas && !layers.hidrografiaPoligonos && !layers.aeroportos && !layers.portos && !layers.rodoviasPrincipais && !layers.rodoviasSecundarias && !layers.rodoviasTerciarias && !layers.potencialSolar && !layers.potencialEolico && !layers.redeEletricaOmvg && !layers.caboSubmarinoAce && !layers.luzesNoturnas && !layers.densidadePopulacional && !layers.manchaUrbana && !layers.geografiaLinguistica && !layers.sateliteHistorico && !layers.cartasHistoricas && !layers.planosLocais && !layers.imperiosPrecoloniais && !layers.guerraIndependencia && !layers.riscoFL && !layers.riscoUF && !layers.riscoCF && !layers.riscoEH && !layers.riscoWF && !layers.riscoDG && !layers.riscoEQ && !layers.riscoTS && !layers.riscoLS) && (
               <span className="legend-empty">{t.nenhumaCamada}</span>
             )}
           </div>
