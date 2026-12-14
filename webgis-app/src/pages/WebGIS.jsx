@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import L from 'leaflet';
 import { MapContainer, TileLayer, ZoomControl, GeoJSON, LayersControl, ImageOverlay, useMap } from 'react-leaflet';
-import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor, Award, Compass, Bird, Feather, Zap, Wind, Cable, Thermometer, Sprout, FlaskConical, Moon, Languages, Ship, TrendingUp, Columns, Flag } from 'lucide-react';
+import { Map as MapIcon, Home, CheckCircle2, Circle, Navigation, Mountain, Droplet, MapPin, ChevronDown, ChevronRight, Plane, CheckSquare, Square, Users, Building2, Home as HomeIcon, Users2, Landmark, Warehouse, Percent, BarChart3, Download, HelpCircle, Globe, Layers, Trees, Gem, Waves, Sun, AlertTriangle, Star, CircleDot, Tag, HeartPulse, GraduationCap, Trophy, Library, Building, CloudRain, Play, Pause, SkipBack, SkipForward, Calendar, Flame, Droplets, X, ChevronLeft, Box, Menu, List, Anchor, Award, Compass, Bird, Feather, Zap, Wind, Cable, Thermometer, Sprout, FlaskConical, Moon, Languages, Ship, TrendingUp, Columns, Flag, Database, RotateCcw } from 'lucide-react';
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import { translations } from '../i18n/translations';
 import { assetUrl } from '../utils/assetUrl';
+import { PORTAL_THEMES, COMPLETE_EXPLORER_THEME, getThemeProfile } from '../data/portalCatalog';
 import Model3DModal from '../components/Model3DModal';
 import ClusteredGeoJSON from '../components/ClusteredGeoJSON';
 import { 
@@ -236,8 +237,129 @@ const LOCAL_PLANS_CATALOG = [
   { id: 'farim_1955', shortLabel: 'Farim 1955', title: 'Rio Cacheu — Binta a Farim (1955)', source: 'Missão Geo-Hidrográfica da Guiné (1:20.000 · UWM AGSL)', path: '/dados/tiles/farim_binta_1955/{z}/{x}/{y}.webp', bounds: [[12.40116, -15.32369], [12.49137, -15.21767]], minZoom: 11, maxNativeZoom: 15, center: [12.456, -15.260], zoom: 13 },
 ];
 
+const BASE_LAYERS_OFF = {
+  pais: false,
+  regioes: false,
+  setores: false,
+  limitesMaritimos: false,
+  capitalNacional: false,
+  capitaisRegionais: false,
+  sedesSetores: false,
+  governo: false,
+  saude: false,
+  educacao: false,
+  cultura: false,
+  esportes: false,
+  censo: false,
+  unidadesConservacao: false,
+  patrimonioUnescoRamsar: false,
+  manguezais: false,
+  manguezaisOpacity: 0.85,
+  esforcoPesqueiro: false,
+  esforcoPesqueiroOpacity: 0.90,
+  biodiversidadeFauna: false,
+  biomas: false,
+  geologia: false,
+  pedologiaSolos: false,
+  pedologiaSolosOpacity: 0.85,
+  recursosMinerais: false,
+  temperaturaMedia: false,
+  temperaturaMediaOpacity: 0.85,
+  climaKoppen: false,
+  usoSolo: false,
+  usoSoloOpacity: 0.85,
+  queimadasFirms: false,
+  queimadasFirmsOpacity: 0.85,
+  hipsometria: false,
+  hipsometriaOpacity: 0.85,
+  hillshade: false,
+  hillshadeOpacity: 0.75,
+  batimetria: false,
+  batimetriaOpacity: 0.85,
+  ecossistemasMarinhosLme: false,
+  oceanografiaNasa: false,
+  oceanografiaNasaOpacity: 0.85,
+  precipitacao: false,
+  precipitacaoOpacity: 0.85,
+  raiosNasa: false,
+  raiosNasaOpacity: 0.85,
+  baciasHidrograficas: false,
+  hidrografiaLinhas: false,
+  hidrografiaPoligonos: false,
+  aeroportos: false,
+  portos: false,
+  rodoviasPrincipais: false,
+  rodoviasSecundarias: false,
+  rodoviasTerciarias: false,
+  potencialSolar: false,
+  potencialSolarOpacity: 0.85,
+  potencialEolico: false,
+  potencialEolicoOpacity: 0.85,
+  redeEletricaOmvg: false,
+  caboSubmarinoAce: false,
+  luzesNoturnas: false,
+  luzesNoturnasOpacity: 0.95,
+  densidadePopulacional: false,
+  densidadePopulacionalOpacity: 0.85,
+  manchaUrbana: false,
+  manchaUrbanaOpacity: 0.85,
+  geografiaLinguistica: false,
+  geografiaLinguisticaOpacity: 0.85,
+  economiaRegional: false,
+  religiaoRegioes: false,
+  riscoFL: false,
+  riscoUF: false,
+  riscoCF: false,
+  riscoEH: false,
+  riscoWF: false,
+  riscoDG: false,
+  riscoEQ: false,
+  riscoTS: false,
+  riscoLS: false,
+  sateliteHistorico: false,
+  sateliteHistoricoOpacity: 1.0,
+  cartasHistoricas: false,
+  cartasHistoricasOpacity: 0.90,
+  planosLocais: false,
+  planosLocaisOpacity: 0.92,
+  imperiosPrecoloniais: false,
+  guerraIndependencia: false,
+};
+
+const BASE_EXPANDED_OFF = {
+  admin: false,
+  populacaoEconomia: false,
+  urbanizacaoGroup: false,
+  equipamentosSociais: false,
+  infraEnergia: false,
+  malhaRodoviaria: false,
+  energiaSubGroup: false,
+  biodiversidadeMar: false,
+  meioFisicoClima: false,
+  relevoGroup: false,
+  hidrografiaGroup: false,
+  riscosGroup: false,
+  acervoHistorico: false,
+};
+
+const buildLayersForProfile = (profile) => {
+  const next = { ...BASE_LAYERS_OFF };
+  (profile?.defaultActive || []).forEach((key) => {
+    if (key in next) next[key] = true;
+  });
+  return next;
+};
+
+const buildExpandedForProfile = (profile) => ({
+  ...BASE_EXPANDED_OFF,
+  ...(profile?.defaultExpanded || {}),
+});
+
 const WebGIS = () => {
   const navigate = useNavigate();
+  const { tema } = useParams();
+  const activeProfile = useMemo(() => getThemeProfile(tema), [tema]);
+  const prevThemeIdRef = useRef(activeProfile.id);
 
   const t = translations.pt;
   const themes = getCensoThemes();
@@ -246,99 +368,7 @@ const WebGIS = () => {
   // Controle de visibilidade dos rótulos no mapa
   const [showLabels, setShowLabels] = useState(true);
 
-  const [layers, setLayers] = useState({
-    pais: true,
-    regioes: true,
-    setores: false,
-    limitesMaritimos: false,
-    capitalNacional: true,
-    capitaisRegionais: true,
-    sedesSetores: false,
-    governo: true,
-    saude: false,
-    educacao: false,
-    cultura: false,
-    esportes: false,
-    censo: true,
-    unidadesConservacao: false,
-    patrimonioUnescoRamsar: false,
-    manguezais: false,
-    manguezaisOpacity: 0.85,
-    esforcoPesqueiro: false,
-    esforcoPesqueiroOpacity: 0.90,
-    biodiversidadeFauna: false,
-    biomas: false,
-    geologia: false,
-    pedologiaSolos: false,
-    pedologiaSolosOpacity: 0.85,
-    recursosMinerais: false,
-    temperaturaMedia: false,
-    temperaturaMediaOpacity: 0.85,
-    climaKoppen: false,
-    usoSolo: false,
-    usoSoloOpacity: 0.85,
-    queimadasFirms: false,
-    queimadasFirmsOpacity: 0.85,
-    hipsometria: false,
-    hipsometriaOpacity: 0.85,
-    hillshade: false,
-    hillshadeOpacity: 0.75,
-    batimetria: false,
-    batimetriaOpacity: 0.85,
-    ecossistemasMarinhosLme: false,
-    oceanografiaNasa: false,
-    oceanografiaNasaOpacity: 0.85,
-    precipitacao: false,
-    precipitacaoOpacity: 0.85,
-    raiosNasa: false,
-    raiosNasaOpacity: 0.85,
-    baciasHidrograficas: false,
-    hidrografiaLinhas: false,
-    hidrografiaPoligonos: false,
-    aeroportos: false,
-    portos: false,
-    rodoviasPrincipais: false,
-    rodoviasSecundarias: false,
-    rodoviasTerciarias: false,
-    // Fase 2: Energia e Conectividade Moderna
-    potencialSolar: false,
-    potencialSolarOpacity: 0.85,
-    potencialEolico: false,
-    potencialEolicoOpacity: 0.85,
-    redeEletricaOmvg: false,
-    caboSubmarinoAce: false,
-    // Fase 4: Dinâmica Humana, Urbanização e Cultura
-    luzesNoturnas: false,
-    luzesNoturnasOpacity: 0.95,
-    densidadePopulacional: false,
-    densidadePopulacionalOpacity: 0.85,
-    manchaUrbana: false,
-    manchaUrbanaOpacity: 0.85,
-    geografiaLinguistica: false,
-    geografiaLinguisticaOpacity: 0.85,
-    // Bloco E: Economia e Inclusão Regional & Religião (INE-GB)
-    economiaRegional: false,
-    religiaoRegioes: false,
-    // Riscos Naturais (ThinkHazard - Setores)
-    riscoFL: false,
-    riscoUF: false,
-    riscoCF: false,
-    riscoEH: false,
-    riscoWF: false,
-    riscoDG: false,
-    riscoEQ: false,
-    riscoTS: false,
-    riscoLS: false,
-    // Acervo Histórico (Satélites Ortorretificados, Cartas Históricas & Impérios Pré-Coloniais)
-    sateliteHistorico: false,
-    sateliteHistoricoOpacity: 1.0,
-    cartasHistoricas: false,
-    cartasHistoricasOpacity: 0.90,
-    planosLocais: false,
-    planosLocaisOpacity: 0.92,
-    imperiosPrecoloniais: false,
-    guerraIndependencia: false,
-  });
+  const [layers, setLayers] = useState(() => buildLayersForProfile(getThemeProfile(tema)));
 
   const [censoTheme, setCensoTheme] = useState('pessoas');
   const [economiaTheme, setEconomiaTheme] = useState('conta_bancaria_pct');
@@ -449,21 +479,7 @@ const WebGIS = () => {
     return () => clearInterval(interval);
   }, [isPlaying, layers.precipitacao]);
 
-  const [expandedGroups, setExpandedGroups] = useState({
-    admin: true,
-    populacaoEconomia: true,
-    urbanizacaoGroup: false,
-    equipamentosSociais: true,
-    infraEnergia: false,
-    malhaRodoviaria: true,
-    energiaSubGroup: true,
-    biodiversidadeMar: false,
-    meioFisicoClima: false,
-    relevoGroup: true,
-    hidrografiaGroup: false,
-    riscosGroup: true,
-    acervoHistorico: true
-  });
+  const [expandedGroups, setExpandedGroups] = useState(() => buildExpandedForProfile(getThemeProfile(tema)));
 
   const startTutorial = () => {
     setExpandedGroups(prev => ({ ...prev, admin: true, populacaoEconomia: true }));
@@ -529,21 +545,21 @@ const WebGIS = () => {
             align: 'start'
           }
         }
-      ]
+      ].filter((step) => Boolean(document.querySelector(step.element)))
     });
     driverObj.drive();
   };
 
   useEffect(() => {
     const seen = localStorage.getItem('webgis_tutorial_seen');
-    if (!seen) {
+    if (!seen && activeProfile.id === 'completo') {
       const timer = setTimeout(() => {
         startTutorial();
         localStorage.setItem('webgis_tutorial_seen', 'true');
       }, 1000);
       return () => clearTimeout(timer);
     }
-  }, []);
+  }, [activeProfile.id]);
 
   const toggleGroup = (group) => {
     setExpandedGroups(prev => ({ ...prev, [group]: !prev[group] }));
@@ -674,18 +690,44 @@ const WebGIS = () => {
     }
   }, [GEOJSON_URLS]);
 
-  // Pré-carrega apenas as camadas visíveis na inicialização
+  // Sincroniza camadas iniciais e dados GeoJSON sempre que o eixo temático da rota muda
   useEffect(() => {
-    const initialKeys = ['pais', 'regioes', 'capitalNacional', 'capitaisRegionais', 'governo', 'censo2026'];
-    initialKeys.forEach(key => {
-      fetch(assetUrl(GEOJSON_URLS[key]))
-        .then(res => res.ok ? res.json() : null)
-        .then(data => {
-          if (data) setGeoData(prev => ({ ...prev, [key]: data }));
-        })
-        .catch(err => console.warn(`Falha no preload de ${key}:`, err));
+    const isRouteChange = prevThemeIdRef.current !== activeProfile.id;
+    prevThemeIdRef.current = activeProfile.id;
+
+    if (isRouteChange) {
+      setLayers(buildLayersForProfile(activeProfile));
+      setExpandedGroups(buildExpandedForProfile(activeProfile));
+      setSwipeMode(false);
+      setIsPlaying(false);
+      if (activeProfile.defaultView) {
+        setFlyToTarget({ ...activeProfile.defaultView, ts: Date.now() });
+      }
+    }
+
+    (activeProfile.defaultActive || []).forEach((key) => {
+      const geoKey = key === 'censo' ? 'censo2026' : key;
+      if (GEOJSON_URLS[geoKey]) {
+        loadGeoData(geoKey);
+      }
     });
-  }, [GEOJSON_URLS]);
+  }, [activeProfile, GEOJSON_URLS, loadGeoData]);
+
+  const isLayerVisible = useCallback(
+    (key) => !activeProfile.allowedLayers || activeProfile.allowedLayers.includes(key),
+    [activeProfile]
+  );
+
+  const hasVisibleLayers = useCallback(
+    (keys) => keys.some((k) => isLayerVisible(k)),
+    [isLayerVisible]
+  );
+
+  const handleClearAllLayers = useCallback(() => {
+    setLayers({ ...BASE_LAYERS_OFF });
+    setSwipeMode(false);
+    setIsPlaying(false);
+  }, []);
 
   const toggleLayer = useCallback((key) => {
     setLayers(prev => {
@@ -1094,23 +1136,27 @@ const WebGIS = () => {
   const isAllGroupSelected = (groupKeys) => groupKeys.every(key => layers[key]);
   const isSomeGroupSelected = (groupKeys) => groupKeys.some(key => layers[key]);
 
-  const renderGroupHeader = (title, expandKey, layerKeys, isSubGroup = false) => (
-    <div className={`group-header ${isSubGroup ? 'sub-group-header' : ''}`}>
-      <div 
-        className="group-header-select" 
-        onClick={(e) => { e.stopPropagation(); toggleSelectAllGroup(layerKeys); }}
-        title="Selecionar/Desmarcar Todos"
-      >
-        {isAllGroupSelected(layerKeys) ? <CheckSquare size={16} color="var(--primary)" /> : 
-         isSomeGroupSelected(layerKeys) ? <CheckSquare size={16} color="var(--text-muted)" opacity={0.5} /> : 
-         <Square size={16} color="var(--text-muted)" />}
+  const renderGroupHeader = (title, expandKey, layerKeys, isSubGroup = false) => {
+    const visibleKeys = layerKeys.filter(isLayerVisible);
+    if (visibleKeys.length === 0) return null;
+    return (
+      <div className={`group-header ${isSubGroup ? 'sub-group-header' : ''}`}>
+        <div 
+          className="group-header-select" 
+          onClick={(e) => { e.stopPropagation(); toggleSelectAllGroup(visibleKeys); }}
+          title="Selecionar/Desmarcar Todos"
+        >
+          {isAllGroupSelected(visibleKeys) ? <CheckSquare size={16} color="var(--primary)" /> : 
+           isSomeGroupSelected(visibleKeys) ? <CheckSquare size={16} color="var(--text-muted)" opacity={0.5} /> : 
+           <Square size={16} color="var(--text-muted)" />}
+        </div>
+        <h3 onClick={() => toggleGroup(expandKey)} style={{ flex: 1, cursor: 'pointer', margin: 0, fontSize: isSubGroup ? '0.75rem' : '0.8rem', color: isSubGroup ? 'var(--text-main)' : 'inherit' }}>{title}</h3>
+        <div onClick={() => toggleGroup(expandKey)} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+          {expandedGroups[expandKey] ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+        </div>
       </div>
-      <h3 onClick={() => toggleGroup(expandKey)} style={{ flex: 1, cursor: 'pointer', margin: 0, fontSize: isSubGroup ? '0.75rem' : '0.8rem', color: isSubGroup ? 'var(--text-main)' : 'inherit' }}>{title}</h3>
-      <div onClick={() => toggleGroup(expandKey)} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
-        {expandedGroups[expandKey] ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-      </div>
-    </div>
-  );
+    );
+  };
 
   // Estilos das camadas
   const estiloPais = {
@@ -2735,10 +2781,55 @@ const WebGIS = () => {
           </div>
         </div>
         
+        <div className="sidebar-theme-banner" style={{ borderLeft: `4px solid ${activeProfile.accent}` }}>
+          <div className="theme-banner-top">
+            <span className="theme-banner-badge" style={{ color: activeProfile.accent, background: activeProfile.accentBg }}>
+              {activeProfile.badge}
+            </span>
+            <div className="theme-banner-actions">
+              <button
+                type="button"
+                className="theme-mini-btn"
+                onClick={handleClearAllLayers}
+                title="Desativar todas as camadas ativas"
+              >
+                <RotateCcw size={12} />
+                <span>Limpar</span>
+              </button>
+              <button
+                type="button"
+                className="theme-mini-btn"
+                onClick={() => navigate('/dados')}
+                title="Abrir Central de Dados Abertos & URLs QGIS"
+              >
+                <Database size={12} />
+                <span>Dados</span>
+              </button>
+            </div>
+          </div>
+
+          <select
+            className="theme-switcher-select"
+            value={activeProfile.id}
+            onChange={(e) => navigate(`/mapa/${e.target.value}`)}
+            aria-label="Alternar eixo temático do mapa"
+          >
+            {PORTAL_THEMES.map((pt) => (
+              <option key={pt.id} value={pt.id}>
+                {pt.shortTitle}
+              </option>
+            ))}
+            <option value={COMPLETE_EXPLORER_THEME.id}>
+              {COMPLETE_EXPLORER_THEME.shortTitle}
+            </option>
+          </select>
+        </div>
+
         <div className="sidebar-content">
           {/* Limites e Sedes Administrativas */}
+          {hasVisibleLayers(['pais', 'regioes', 'setores', 'limitesMaritimos', 'capitalNacional', 'capitaisRegionais', 'sedesSetores']) && (
           <div className="layer-group tour-admin-group">
-            {renderGroupHeader(t.limitesAdministrativos, 'admin', ['pais', 'regioes', 'setores', 'limitesMaritimos', 'capitalNacional', 'capitaisRegionais', 'sedesSetores'])}
+            {renderGroupHeader(activeProfile.id === 'completo' ? t.limitesAdministrativos : 'Referência Territorial', 'admin', ['pais', 'regioes', 'setores', 'limitesMaritimos', 'capitalNacional', 'capitaisRegionais', 'sedesSetores'])}
             {expandedGroups.admin && (
               <div className="group-items animate-fade-in">
                 {/* Interruptor de Rótulos no Mapa */}
@@ -2757,6 +2848,7 @@ const WebGIS = () => {
                   </label>
                 </div>
 
+                {isLayerVisible('pais') && (
                 <LayerItem 
                   title={t.pais} 
                   icon={MapPin} 
@@ -2765,6 +2857,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/pais_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('regioes') && (
                 <LayerItem 
                   title={t.regioes} 
                   icon={MapPin} 
@@ -2773,6 +2867,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/regioes_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('setores') && (
                 <LayerItem 
                   title={t.setores} 
                   icon={MapPin} 
@@ -2781,6 +2877,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/setores_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('limitesMaritimos') && (
                 <LayerItem 
                   title={t.limitesMaritimos} 
                   icon={Compass} 
@@ -2789,6 +2887,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/limites_maritimos_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('capitalNacional') && (
                 <LayerItem 
                   title={t.capitalNacional} 
                   icon={Star} 
@@ -2797,6 +2897,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/capital_nacional_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('capitaisRegionais') && (
                 <LayerItem 
                   title={t.capitaisRegionais} 
                   icon={Building2} 
@@ -2805,6 +2907,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/capitais_regionais_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('sedesSetores') && (
                 <LayerItem 
                   title={t.sedesSetores} 
                   icon={CircleDot} 
@@ -2813,6 +2917,7 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/sedes_setores_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
 
                 <button
                   type="button"
@@ -2826,12 +2931,16 @@ const WebGIS = () => {
               </div>
             )}
           </div>
+          )}
 
           {/* 2. População, Economia & Sociedade */}
+          {hasVisibleLayers(['censo', 'economiaRegional', 'religiaoRegioes', 'densidadePopulacional', 'manchaUrbana', 'luzesNoturnas', 'geografiaLinguistica']) && (
           <div className="layer-group tour-censo-group">
             {renderGroupHeader('População, Economia & Sociedade', 'populacaoEconomia', ['censo', 'economiaRegional', 'religiaoRegioes', 'densidadePopulacional', 'manchaUrbana', 'luzesNoturnas', 'geografiaLinguistica'])}
             {expandedGroups.populacaoEconomia && (
               <div className="group-items animate-fade-in">
+                {isLayerVisible('censo') && (
+                <>
                 <LayerItem 
                   title={t.camadaCenso} 
                   icon={BarChart3} 
@@ -2863,7 +2972,11 @@ const WebGIS = () => {
                     </div>
                   </div>
                 )}
+                </>
+                )}
 
+                {isLayerVisible('economiaRegional') && (
+                <>
                 <LayerItem
                   title="Estrutura Socioeconômica (INE-GB)"
                   icon={TrendingUp}
@@ -2892,7 +3005,11 @@ const WebGIS = () => {
                     </div>
                   </div>
                 )}
+                </>
+                )}
 
+                {isLayerVisible('religiaoRegioes') && (
+                <>
                 <LayerItem
                   title="Religião por Região (INE-GB RGPH 2009)"
                   icon={Landmark}
@@ -2922,12 +3039,17 @@ const WebGIS = () => {
                     </div>
                   </div>
                 )}
+                </>
+                )}
 
                 {/* Subgrupo: Urbanização & Pegada Humana */}
+                {hasVisibleLayers(['densidadePopulacional', 'manchaUrbana', 'luzesNoturnas']) && (
                 <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
                   {renderGroupHeader('Urbanização & Pegada Humana', 'urbanizacaoGroup', ['densidadePopulacional', 'manchaUrbana', 'luzesNoturnas'], true)}
                   {expandedGroups.urbanizacaoGroup && (
                     <div className="group-items animate-fade-in" style={{ paddingLeft: '1rem', borderLeft: '1px solid var(--border-color)', marginLeft: '0.5rem' }}>
+                      {isLayerVisible('densidadePopulacional') && (
+                      <>
                       <LayerItem 
                         title={t.densidadePopulacional} 
                         icon={Users} 
@@ -2951,7 +3073,11 @@ const WebGIS = () => {
                           />
                         </div>
                       )}
+                      </>
+                      )}
 
+                      {isLayerVisible('manchaUrbana') && (
+                      <>
                       <LayerItem 
                         title={t.manchaUrbana} 
                         icon={Building2} 
@@ -2975,7 +3101,11 @@ const WebGIS = () => {
                           />
                         </div>
                       )}
+                      </>
+                      )}
 
+                      {isLayerVisible('luzesNoturnas') && (
+                      <>
                       <LayerItem 
                         title={t.luzesNoturnas} 
                         icon={Moon} 
@@ -3007,10 +3137,15 @@ const WebGIS = () => {
                           </label>
                         </div>
                       )}
+                      </>
+                      )}
                     </div>
                   )}
                 </div>
+                )}
 
+                {isLayerVisible('geografiaLinguistica') && (
+                <>
                 <LayerItem 
                   title={t.geografiaLinguistica} 
                   icon={Languages} 
@@ -3036,15 +3171,20 @@ const WebGIS = () => {
                     />
                   </div>
                 )}
+                </>
+                )}
               </div>
             )}
           </div>
+          )}
 
           {/* 3. Equipamentos Sociais e Serviços */}
+          {hasVisibleLayers(['governo', 'saude', 'educacao', 'cultura', 'esportes']) && (
           <div className="layer-group">
             {renderGroupHeader(t.equipamentosSociais, 'equipamentosSociais', ['governo', 'saude', 'educacao', 'cultura', 'esportes'])}
             {expandedGroups.equipamentosSociais && (
               <div className="group-items animate-fade-in">
+                {isLayerVisible('governo') && (
                 <LayerItem 
                   title={t.governo} 
                   icon={Landmark} 
@@ -3053,6 +3193,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/governo_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('saude') && (
                 <LayerItem 
                   title={t.saude} 
                   icon={HeartPulse} 
@@ -3061,6 +3203,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/saude_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('educacao') && (
                 <LayerItem 
                   title={t.educacao} 
                   icon={GraduationCap} 
@@ -3069,6 +3213,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/educacao_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('cultura') && (
                 <LayerItem 
                   title={t.cultura} 
                   icon={Library} 
@@ -3077,6 +3223,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/cultura_patrimonio_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('esportes') && (
                 <LayerItem 
                   title={t.esportes} 
                   icon={Trophy} 
@@ -3085,15 +3233,19 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/esportes_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
               </div>
             )}
           </div>
+          )}
 
           {/* 4. Infraestrutura, Energia & Conectividade */}
+          {hasVisibleLayers(['aeroportos', 'portos', 'rodoviasPrincipais', 'rodoviasSecundarias', 'rodoviasTerciarias', 'redeEletricaOmvg', 'caboSubmarinoAce', 'potencialSolar', 'potencialEolico']) && (
           <div className="layer-group">
             {renderGroupHeader('Infraestrutura, Energia & Conectividade', 'infraEnergia', ['aeroportos', 'portos', 'rodoviasPrincipais', 'rodoviasSecundarias', 'rodoviasTerciarias', 'redeEletricaOmvg', 'caboSubmarinoAce', 'potencialSolar', 'potencialEolico'])}
             {expandedGroups.infraEnergia && (
               <div className="group-items animate-fade-in">
+                {isLayerVisible('aeroportos') && (
                 <LayerItem 
                   title={t.aeroportos} 
                   icon={Plane} 
@@ -3102,6 +3254,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/aeroportos_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('portos') && (
                 <LayerItem 
                   title={t.portos} 
                   icon={Anchor} 
@@ -3110,11 +3264,14 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/portos_cais_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
 
+                {hasVisibleLayers(['rodoviasPrincipais', 'rodoviasSecundarias', 'rodoviasTerciarias']) && (
                 <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
                   {renderGroupHeader(t.malhaRodoviaria, 'malhaRodoviaria', ['rodoviasPrincipais', 'rodoviasSecundarias', 'rodoviasTerciarias'], true)}
                   {expandedGroups.malhaRodoviaria && (
                     <div className="group-items animate-fade-in" style={{ paddingLeft: '1rem', borderLeft: '1px solid var(--border-color)', marginLeft: '0.5rem' }}>
+                      {isLayerVisible('rodoviasPrincipais') && (
                       <LayerItem 
                         title={t.primarias} 
                         icon={Navigation} 
@@ -3123,6 +3280,8 @@ const WebGIS = () => {
                         downloadUrl="/downloads/shapefiles/rodovias_principais_shp.zip"
                         downloadTitle={t.baixarShapefile}
                       />
+                      )}
+                      {isLayerVisible('rodoviasSecundarias') && (
                       <LayerItem 
                         title={t.secundarias} 
                         icon={Navigation} 
@@ -3131,6 +3290,8 @@ const WebGIS = () => {
                         downloadUrl="/downloads/shapefiles/rodovias_secundarias_shp.zip"
                         downloadTitle={t.baixarShapefile}
                       />
+                      )}
+                      {isLayerVisible('rodoviasTerciarias') && (
                       <LayerItem 
                         title={t.terciarias} 
                         icon={Navigation} 
@@ -3139,14 +3300,18 @@ const WebGIS = () => {
                         downloadUrl="/downloads/shapefiles/rodovias_terciarias_shp.zip"
                         downloadTitle={t.baixarShapefile}
                       />
+                      )}
                     </div>
                   )}
                 </div>
+                )}
 
+                {hasVisibleLayers(['redeEletricaOmvg', 'caboSubmarinoAce', 'potencialSolar', 'potencialEolico']) && (
                 <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
                   {renderGroupHeader('Energia & Telecomunicações', 'energiaSubGroup', ['redeEletricaOmvg', 'caboSubmarinoAce', 'potencialSolar', 'potencialEolico'], true)}
                   {expandedGroups.energiaSubGroup && (
                     <div className="group-items animate-fade-in" style={{ paddingLeft: '1rem', borderLeft: '1px solid var(--border-color)', marginLeft: '0.5rem' }}>
+                      {isLayerVisible('redeEletricaOmvg') && (
                       <LayerItem 
                         title={t.redeEletricaOmvg} 
                         icon={Zap} 
@@ -3155,6 +3320,8 @@ const WebGIS = () => {
                         downloadUrl="/downloads/shapefiles/rede_eletrica_omvg_shp.zip"
                         downloadTitle={t.baixarShapefile}
                       />
+                      )}
+                      {isLayerVisible('caboSubmarinoAce') && (
                       <LayerItem 
                         title={t.caboSubmarinoAce} 
                         icon={Cable} 
@@ -3163,6 +3330,9 @@ const WebGIS = () => {
                         downloadUrl="/downloads/shapefiles/cabo_submarino_ace_shp.zip"
                         downloadTitle={t.baixarShapefile}
                       />
+                      )}
+                      {isLayerVisible('potencialSolar') && (
+                      <>
                       <LayerItem 
                         title={t.potencialSolar} 
                         icon={Sun} 
@@ -3186,6 +3356,10 @@ const WebGIS = () => {
                           />
                         </div>
                       )}
+                      </>
+                      )}
+                      {isLayerVisible('potencialEolico') && (
+                      <>
                       <LayerItem 
                         title={t.potencialEolico} 
                         icon={Wind} 
@@ -3209,18 +3383,24 @@ const WebGIS = () => {
                           />
                         </div>
                       )}
+                      </>
+                      )}
                     </div>
                   )}
                 </div>
+                )}
               </div>
             )}
           </div>
+          )}
 
           {/* 5. Biodiversidade, Mar & Patrimônio Natural */}
+          {hasVisibleLayers(['unidadesConservacao', 'patrimonioUnescoRamsar', 'manguezais', 'esforcoPesqueiro', 'ecossistemasMarinhosLme', 'oceanografiaNasa', 'biodiversidadeFauna', 'biomas', 'usoSolo', 'queimadasFirms']) && (
           <div className="layer-group">
             {renderGroupHeader('Biodiversidade, Mar & Patrimônio Natural', 'biodiversidadeMar', ['unidadesConservacao', 'patrimonioUnescoRamsar', 'manguezais', 'esforcoPesqueiro', 'ecossistemasMarinhosLme', 'oceanografiaNasa', 'biodiversidadeFauna', 'biomas', 'usoSolo', 'queimadasFirms'])}
             {expandedGroups.biodiversidadeMar && (
               <div className="group-items animate-fade-in">
+                {isLayerVisible('unidadesConservacao') && (
                 <LayerItem 
                   title={t.unidadesConservacao} 
                   icon={Mountain} 
@@ -3229,6 +3409,8 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/unidades_conservacao_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('patrimonioUnescoRamsar') && (
                 <LayerItem 
                   title={t.patrimonioUnescoRamsar} 
                   icon={Award} 
@@ -3237,6 +3419,9 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/patrimonio_unesco_ramsar_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('manguezais') && (
+                <>
                 <LayerItem 
                   title={t.manguezais} 
                   icon={Trees} 
@@ -3260,6 +3445,10 @@ const WebGIS = () => {
                     />
                   </div>
                 )}
+                </>
+                )}
+                {isLayerVisible('esforcoPesqueiro') && (
+                <>
                 <LayerItem 
                   title={t.esforcoPesqueiro} 
                   icon={Ship} 
@@ -3283,12 +3472,18 @@ const WebGIS = () => {
                     />
                   </div>
                 )}
+                </>
+                )}
+                {isLayerVisible('ecossistemasMarinhosLme') && (
                 <LayerItem 
                   title="Ecossistemas Marinhos (LME · Marine Regions)" 
                   icon={Waves} 
                   active={layers.ecossistemasMarinhosLme} 
                   onClick={() => toggleLayer('ecossistemasMarinhosLme')} 
                 />
+                )}
+                {isLayerVisible('oceanografiaNasa') && (
+                <>
                 <LayerItem 
                   title="Oceanografia NASA (Clorofila-a & TSM)" 
                   icon={Waves} 
@@ -3335,6 +3530,10 @@ const WebGIS = () => {
                     </div>
                   </>
                 )}
+                </>
+                )}
+                {isLayerVisible('biodiversidadeFauna') && (
+                <>
                 <LayerItem 
                   title={t.biodiversidadeFauna} 
                   icon={Bird} 
@@ -3366,6 +3565,9 @@ const WebGIS = () => {
                     </div>
                   </div>
                 )}
+                </>
+                )}
+                {isLayerVisible('biomas') && (
                 <LayerItem 
                   title={t.biomas} 
                   icon={Globe} 
@@ -3374,6 +3576,9 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/biomas_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('usoSolo') && (
+                <>
                 <LayerItem 
                   title={t.usoCoberturaSolo} 
                   icon={Layers} 
@@ -3397,7 +3602,11 @@ const WebGIS = () => {
                     />
                   </div>
                 )}
+                </>
+                )}
 
+                {isLayerVisible('queimadasFirms') && (
+                <>
                 <LayerItem 
                   title="Focos de Calor / Queimadas (NASA FIRMS 2025)" 
                   icon={Flame} 
@@ -3421,15 +3630,20 @@ const WebGIS = () => {
                     />
                   </div>
                 )}
+                </>
+                )}
               </div>
             )}
           </div>
+          )}
 
           {/* 6. Meio Físico & Clima */}
+          {hasVisibleLayers(['geologia', 'pedologiaSolos', 'recursosMinerais', 'hipsometria', 'hillshade', 'batimetria', 'precipitacao', 'temperaturaMedia', 'climaKoppen', 'raiosNasa', 'baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos']) && (
           <div className="layer-group">
             {renderGroupHeader('Meio Físico & Clima', 'meioFisicoClima', ['geologia', 'pedologiaSolos', 'recursosMinerais', 'hipsometria', 'hillshade', 'batimetria', 'precipitacao', 'temperaturaMedia', 'climaKoppen', 'raiosNasa', 'baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos'])}
             {expandedGroups.meioFisicoClima && (
               <div className="group-items animate-fade-in">
+                {isLayerVisible('geologia') && (
                 <LayerItem 
                   title={t.geologia} 
                   icon={Gem} 
@@ -3438,6 +3652,9 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/geologia_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
+                {isLayerVisible('pedologiaSolos') && (
+                <>
                 <LayerItem 
                   title={t.pedologiaSolos} 
                   icon={Sprout} 
@@ -3492,6 +3709,9 @@ const WebGIS = () => {
                     </div>
                   </>
                 )}
+                </>
+                )}
+                {isLayerVisible('recursosMinerais') && (
                 <LayerItem 
                   title={t.recursosMinerais} 
                   icon={Gem} 
@@ -3500,12 +3720,16 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/recursos_minerais_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
 
                 {/* Subgrupo de Relevo */}
+                {hasVisibleLayers(['hipsometria', 'hillshade', 'batimetria']) && (
                 <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
                   {renderGroupHeader(t.relevo, 'relevoGroup', ['hipsometria', 'hillshade', 'batimetria'], true)}
                   {expandedGroups.relevoGroup && (
                     <div className="group-items animate-fade-in" style={{ paddingLeft: '1rem', borderLeft: '1px solid var(--border-color)', marginLeft: '0.5rem' }}>
+                      {isLayerVisible('hipsometria') && (
+                      <>
                       <LayerItem 
                         title={t.hipsometria} 
                         icon={Mountain} 
@@ -3529,6 +3753,10 @@ const WebGIS = () => {
                           />
                         </div>
                       )}
+                      </>
+                      )}
+                      {isLayerVisible('hillshade') && (
+                      <>
                       <LayerItem 
                         title={t.hillshade} 
                         icon={Sun} 
@@ -3552,6 +3780,10 @@ const WebGIS = () => {
                           />
                         </div>
                       )}
+                      </>
+                      )}
+                      {isLayerVisible('batimetria') && (
+                      <>
                       <LayerItem 
                         title={t.batimetria} 
                         icon={Waves} 
@@ -3575,10 +3807,15 @@ const WebGIS = () => {
                           />
                         </div>
                       )}
+                      </>
+                      )}
                     </div>
                   )}
                 </div>
+                )}
 
+                {isLayerVisible('precipitacao') && (
+                <>
                 <LayerItem 
                   title={`${t.precipitacao} (${selectedYear})`} 
                   icon={CloudRain} 
@@ -3606,7 +3843,11 @@ const WebGIS = () => {
                     />
                   </div>
                 )}
+                </>
+                )}
 
+                {isLayerVisible('temperaturaMedia') && (
+                <>
                 <LayerItem 
                   title={t.temperaturaMedia} 
                   icon={Thermometer} 
@@ -3630,7 +3871,10 @@ const WebGIS = () => {
                     />
                   </div>
                 )}
+                </>
+                )}
 
+                {isLayerVisible('climaKoppen') && (
                 <LayerItem 
                   title={t.climaKoppen} 
                   icon={Sun} 
@@ -3639,7 +3883,10 @@ const WebGIS = () => {
                   downloadUrl="/downloads/shapefiles/clima_koppen_geiger_shp.zip"
                   downloadTitle={t.baixarShapefile}
                 />
+                )}
 
+                {isLayerVisible('raiosNasa') && (
+                <>
                 <LayerItem 
                   title="Densidade de Raios (NASA TRMM LIS)" 
                   icon={Zap} 
@@ -3663,12 +3910,16 @@ const WebGIS = () => {
                     />
                   </div>
                 )}
+                </>
+                )}
 
                 {/* Subgrupo de Hidrografia Oficial */}
+                {hasVisibleLayers(['baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos']) && (
                 <div className="sub-layer-group" style={{ marginTop: '0.5rem' }}>
                   {renderGroupHeader(t.hidrografia, 'hidrografiaGroup', ['baciasHidrograficas', 'hidrografiaLinhas', 'hidrografiaPoligonos'], true)}
                   {expandedGroups.hidrografiaGroup && (
                     <div className="group-items animate-fade-in" style={{ paddingLeft: '1rem', borderLeft: '1px solid var(--border-color)', marginLeft: '0.5rem' }}>
+                      {isLayerVisible('baciasHidrograficas') && (
                       <LayerItem 
                         title={t.baciasHidrograficas} 
                         icon={Droplets} 
@@ -3677,6 +3928,8 @@ const WebGIS = () => {
                         downloadUrl="/downloads/shapefiles/bacias_hidrograficas_shp.zip"
                         downloadTitle={t.baixarShapefile}
                       />
+                      )}
+                      {isLayerVisible('hidrografiaLinhas') && (
                       <LayerItem 
                         title={t.hidrografiaLinhas} 
                         icon={Waves} 
@@ -3685,6 +3938,8 @@ const WebGIS = () => {
                         downloadUrl="/downloads/shapefiles/hidrografia_linhas_shp.zip"
                         downloadTitle={t.baixarShapefile}
                       />
+                      )}
+                      {isLayerVisible('hidrografiaPoligonos') && (
                       <LayerItem 
                         title={t.hidrografiaPoligonos} 
                         icon={Droplet} 
@@ -3693,36 +3948,43 @@ const WebGIS = () => {
                         downloadUrl="/downloads/shapefiles/hidrografia_poligonos_shp.zip"
                         downloadTitle={t.baixarShapefile}
                       />
+                      )}
                     </div>
                   )}
                 </div>
+                )}
               </div>
             )}
           </div>
+          )}
 
           {/* 7. Riscos Naturais */}
+          {hasVisibleLayers(['riscoFL','riscoUF','riscoCF','riscoEH','riscoWF','riscoDG','riscoEQ','riscoTS','riscoLS']) && (
           <div className="layer-group">
             {renderGroupHeader('Riscos Naturais', 'riscosGroup', ['riscoFL','riscoUF','riscoCF','riscoEH','riscoWF','riscoDG','riscoEQ','riscoTS','riscoLS'])}
             {expandedGroups.riscosGroup && (
               <div className="group-items animate-fade-in">
-                <LayerItem title="Enchente Fluvial"   icon={Waves}         active={layers.riscoFL} onClick={() => toggleLayer('riscoFL')} />
-                <LayerItem title="Enchente Urbana"    icon={Building}      active={layers.riscoUF} onClick={() => toggleLayer('riscoUF')} />
-                <LayerItem title="Enchente Costeira"  icon={Waves}         active={layers.riscoCF} onClick={() => toggleLayer('riscoCF')} />
-                <LayerItem title="Calor Extremo"      icon={Sun}           active={layers.riscoEH} onClick={() => toggleLayer('riscoEH')} />
-                <LayerItem title="Incêndio Florestal" icon={Flame}         active={layers.riscoWF} onClick={() => toggleLayer('riscoWF')} />
-                <LayerItem title="Escassez Hídrica"   icon={Droplets}      active={layers.riscoDG} onClick={() => toggleLayer('riscoDG')} />
-                <LayerItem title="Terremoto"          icon={AlertTriangle}  active={layers.riscoEQ} onClick={() => toggleLayer('riscoEQ')} />
-                <LayerItem title="Tsunami"            icon={Waves}         active={layers.riscoTS} onClick={() => toggleLayer('riscoTS')} />
-                <LayerItem title="Deslizamento"       icon={Mountain}      active={layers.riscoLS} onClick={() => toggleLayer('riscoLS')} />
+                {isLayerVisible('riscoFL') && <LayerItem title="Enchente Fluvial"   icon={Waves}         active={layers.riscoFL} onClick={() => toggleLayer('riscoFL')} />}
+                {isLayerVisible('riscoUF') && <LayerItem title="Enchente Urbana"    icon={Building}      active={layers.riscoUF} onClick={() => toggleLayer('riscoUF')} />}
+                {isLayerVisible('riscoCF') && <LayerItem title="Enchente Costeira"  icon={Waves}         active={layers.riscoCF} onClick={() => toggleLayer('riscoCF')} />}
+                {isLayerVisible('riscoEH') && <LayerItem title="Calor Extremo"      icon={Sun}           active={layers.riscoEH} onClick={() => toggleLayer('riscoEH')} />}
+                {isLayerVisible('riscoWF') && <LayerItem title="Incêndio Florestal" icon={Flame}         active={layers.riscoWF} onClick={() => toggleLayer('riscoWF')} />}
+                {isLayerVisible('riscoDG') && <LayerItem title="Escassez Hídrica"   icon={Droplets}      active={layers.riscoDG} onClick={() => toggleLayer('riscoDG')} />}
+                {isLayerVisible('riscoEQ') && <LayerItem title="Terremoto"          icon={AlertTriangle} active={layers.riscoEQ} onClick={() => toggleLayer('riscoEQ')} />}
+                {isLayerVisible('riscoTS') && <LayerItem title="Tsunami"            icon={Waves}         active={layers.riscoTS} onClick={() => toggleLayer('riscoTS')} />}
+                {isLayerVisible('riscoLS') && <LayerItem title="Deslizamento"       icon={Mountain}      active={layers.riscoLS} onClick={() => toggleLayer('riscoLS')} />}
               </div>
             )}
           </div>
+          )}
 
           {/* 8. Acervo Histórico & Satélites */}
+          {hasVisibleLayers(['sateliteHistorico', 'cartasHistoricas', 'planosLocais', 'imperiosPrecoloniais', 'guerraIndependencia']) && (
           <div className="layer-group">
             {renderGroupHeader('Acervo Histórico & Satélites', 'acervoHistorico', ['sateliteHistorico', 'cartasHistoricas', 'planosLocais', 'imperiosPrecoloniais', 'guerraIndependencia'])}
             {expandedGroups.acervoHistorico && (
               <div className="group-items animate-fade-in">
+                {hasVisibleLayers(['sateliteHistorico', 'cartasHistoricas', 'planosLocais']) && (
                 <button
                   type="button"
                   className={`swipe-sidebar-toggle ${swipeMode ? 'active' : ''}`}
@@ -3732,6 +3994,9 @@ const WebGIS = () => {
                   <Columns size={14} />
                   <span>{swipeMode ? 'Cortina Ativa (Antes ↔ Hoje)' : 'Modo Cortina (Antes ↔ Hoje)'}</span>
                 </button>
+                )}
+                {isLayerVisible('sateliteHistorico') && (
+                <>
                 <LayerItem
                   title="Satélite Histórico (1972 / 1986 / 2014)"
                   icon={Globe}
@@ -3786,7 +4051,11 @@ const WebGIS = () => {
                     </div>
                   </>
                 )}
+                </>
+                )}
 
+                {isLayerVisible('cartasHistoricas') && (
+                <>
                 <LayerItem
                   title="Cartas Históricas (Séc. XVII – 1980s · 11 cartas)"
                   icon={MapIcon}
@@ -3854,7 +4123,11 @@ const WebGIS = () => {
                     </div>
                   </>
                 )}
+                </>
+                )}
 
+                {isLayerVisible('planosLocais') && (
+                <>
                 <LayerItem
                   title="Planos Portuários & Urbanos (6 cartas · 1920–1955)"
                   icon={Anchor}
@@ -3896,13 +4169,19 @@ const WebGIS = () => {
                     </div>
                   </>
                 )}
+                </>
+                )}
 
+                {isLayerVisible('imperiosPrecoloniais') && (
                 <LayerItem
                   title="Reinos Pré-Coloniais (Mali & Kaabu)"
                   icon={Landmark}
                   active={layers.imperiosPrecoloniais}
                   onClick={() => toggleLayer('imperiosPrecoloniais')}
                 />
+                )}
+                {isLayerVisible('guerraIndependencia') && (
+                <>
                 <LayerItem
                   title="Guerra de Independência (1963–1974)"
                   icon={Flag}
@@ -3948,11 +4227,14 @@ const WebGIS = () => {
                     </div>
                   </div>
                 )}
+                </>
+                )}
               </div>
             )}
           </div>
+          )}
 
-          {/* Download de Dados (Shapefile Master Package) */}
+          {/* Download de Dados (Shapefile Master Package + Central de Dados Abertos) */}
           <div className="sidebar-download-section">
             <div className="sidebar-download-header">
               <Download size={15} color="var(--primary)" />
@@ -3967,6 +4249,16 @@ const WebGIS = () => {
               <Download size={16} />
               <span>{t.baixarTodasCamadas}</span>
             </a>
+            <button
+              type="button"
+              className="btn-sidebar-3d"
+              style={{ marginTop: '0.5rem' }}
+              onClick={() => navigate('/dados')}
+              title="Pesquisar bases, baixar GeoJSON/SHP e copiar URLs para QGIS"
+            >
+              <Database size={15} color="var(--secondary)" />
+              <span>Catálogo de Dados &amp; QGIS</span>
+            </button>
           </div>
           
         </div>
@@ -4037,8 +4329,8 @@ const WebGIS = () => {
           </div>
         </div>
         <MapContainer 
-          center={center} 
-          zoom={8} 
+          center={activeProfile.defaultView?.center || center} 
+          zoom={activeProfile.defaultView?.zoom || 8} 
           zoomControl={false}
           className={layers.luzesNoturnas && nightDimMap ? 'map-night-mode' : ''}
         >
